@@ -1,0 +1,2983 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
+  <title>Physics Studio — ParaLab Gerak Parabola (Fisika Kelas 11)</title>
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#060911',
+              900: '#090D16',
+              850: '#0D1322',
+              800: '#111827',
+            },
+            electric: {
+              cyan: '#38BDF8',
+              emerald: '#34D399',
+              rose: '#FB7185',
+              amber: '#FBBF24',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #090D16;
+      --bg-card: #111827;
+      --bg-canvas: #060911;
+      --ink-primary: #F8FAFC;
+      --ink-secondary: #94A3B8;
+      --accent-cyan: #38BDF8;
+      --accent-emerald: #34D399;
+      --accent-rose: #FB7185;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-obsidian);
+      color: var(--ink-primary);
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: "Space Grotesk", sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup {
+      top: -0.45em;
+    }
+    sub {
+      bottom: -0.22em;
+    }
+
+    /* Gaya Kartu PhysicsHub Dark Observatory */
+    .hub-card {
+      background-color: #111827;
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hub-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.12);
+    }
+
+    .hub-module-hero {
+      background: linear-gradient(135deg, #111827 0%, #0D1424 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-left: 4px solid #38BDF8;
+      border-radius: 1rem;
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.4);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hub-module-hero:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.12);
+    }
+
+    .hub-readout {
+      background-color: #090D16;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 0.75rem;
+    }
+
+    /* Tactile Vernier Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #1E293B;
+      border-radius: 9999px;
+      outline: none;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #FB7185;
+      cursor: pointer;
+      border: 2px solid #090D16;
+      box-shadow: 0 0 12px rgba(251, 113, 133, 0.65);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+      background: #F43F5E;
+    }
+    input[type="range"].slider-emerald::-webkit-slider-thumb {
+      background: #34D399;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.65);
+    }
+    input[type="range"].slider-emerald::-webkit-slider-thumb:hover {
+      background: #10B981;
+    }
+    input[type="range"].slider-cyan::-webkit-slider-thumb {
+      background: #38BDF8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
+    input[type="range"].slider-cyan::-webkit-slider-thumb:hover {
+      background: #0EA5E9;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: manipulation;
+    }
+
+    @keyframes slideInUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: slideInUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .tab-page-enter {
+      animation: fadeSlideUp 0.4s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased bg-[#090D16] text-[#F8FAFC] selection:bg-[#38BDF8]/25 selection:text-[#38BDF8]">
+  <canvas id="bg-particles" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <div class="relative z-10 min-h-screen flex flex-col">
+  <!-- ==================== HEADER IDENTITAS DARK OBSERVATORY ==================== -->
+  <header class="bg-[#090D16]/90 backdrop-blur-md border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-4 gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-[#111827] flex items-center justify-center shrink-0 border border-[#38BDF8]/40 shadow-[0_0_20px_rgba(56,189,248,0.18)]">
+            <svg class="w-6 h-6 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 19c4-14 14-14 18 0M3 19h18M12 5v3" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-[#F8FAFC]">Physics Studio</span>
+              <span class="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/35">ParaLab</span>
+            </div>
+            <p class="text-xs text-[#94A3B8]">Kurikulum Merdeka Fase F • Bab 2: Kinematika (Gerak Parabola)</p>
+          </div>
+        </div>
+
+        <!-- Indikator Progres LocalStorage -->
+        <div class="flex items-center gap-3 bg-[#111827] px-4 py-2 rounded-2xl border border-slate-800 shadow-inner">
+          <div class="text-right">
+            <div class="text-[11px] text-[#94A3B8] font-medium">Progres Belajar</div>
+            <div class="text-xs sm:text-sm font-mono font-semibold text-[#38BDF8]" id="headerProgressText">Skor Kuis: Belum Ada</div>
+          </div>
+          <div class="w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_10px_#34D399]" title="Tersimpan otomatis di browser"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NAVIGASI FLOATING PILL 5 MODUL ==================== -->
+  <div class="sticky top-4 z-40 px-3 sm:px-6 pointer-events-none mt-2">
+    <nav aria-label="Navigasi Modul Pembelajaran" class="pointer-events-auto sticky top-4 z-40 mx-auto w-fit max-w-full overflow-x-auto flex items-center gap-1.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-xl px-2 py-1.5">
+      <button type="button" data-target="beranda" class="nav-tab-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 active:scale-95 bg-[#38BDF8] text-[#090D16] shadow-[0_0_16px_rgba(56,189,248,0.4)]">
+        <span class="font-mono px-1.5 py-0.5 rounded-full bg-[#090D16]/15 text-[#090D16] text-[11px] font-bold">01</span>
+        <span>Beranda</span>
+      </button>
+      <button type="button" data-target="konsep" class="nav-tab-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-300 active:scale-95 text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-slate-800/70">
+        <span class="font-mono px-1.5 py-0.5 rounded-full bg-slate-800 text-[#94A3B8] text-[11px]">02</span>
+        <span>Konsep, Rumus &amp; Kalkulator</span>
+      </button>
+      <button type="button" data-target="lab" class="nav-tab-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-300 active:scale-95 text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-slate-800/70">
+        <span class="font-mono px-1.5 py-0.5 rounded-full bg-slate-800 text-[#94A3B8] text-[11px]">03</span>
+        <span>Virtual Lab Utama</span>
+      </button>
+      <button type="button" data-target="koin" class="nav-tab-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-300 active:scale-95 text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-slate-800/70">
+        <span class="font-mono px-1.5 py-0.5 rounded-full bg-slate-800 text-[#94A3B8] text-[11px]">04</span>
+        <span>Eksperimen Koin Jatuh</span>
+      </button>
+      <button type="button" data-target="kuis" class="nav-tab-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-300 active:scale-95 text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-slate-800/70">
+        <span class="font-mono px-1.5 py-0.5 rounded-full bg-slate-800 text-[#94A3B8] text-[11px]">05</span>
+        <span>Kuis Evaluasi Mandiri</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================================================= -->
+    <!-- HALAMAN 01: BERANDA (SPLIT HERO SECTION GAYA PHYSICSHUB — DEFAULT AKTIF)  -->
+    <!-- ========================================================================= -->
+    <section id="page-beranda" class="tab-page tab-page-enter space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center py-2 sm:py-6">
+        <!-- Kolom Kiri: Konten Editorial -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#38BDF8]/10 border border-[#38BDF8]/30 text-[#38BDF8] font-mono text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse"></span>
+            <span>Kurikulum Merdeka · Fisika SMA Kelas XI (Fase F)</span>
+          </div>
+
+          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.85rem] text-[#F8FAFC] leading-[1.15] tracking-tight">
+            Berhenti Menghafal Rumus. Mulai Visualisasikan.
+          </h1>
+
+          <p class="text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-[65ch]">
+            Pahami konsep gerak parabola secara real-time, amati vektor kecepatan <span class="font-mono font-semibold text-[#34D399]">v<sub>x</sub></span> dan <span class="font-mono font-semibold text-[#FB7185]">v<sub>y</sub></span> yang bergerak langsung di browser, dan uji pemahamanmu lewat misi interaktif.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <button type="button" data-jump-tab="lab" class="px-6 py-3.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] font-bold text-sm transition active:scale-95 transition-transform shadow-[0_0_24px_rgba(56,189,248,0.35)]">
+              Buka Virtual Lab →
+            </button>
+            <button type="button" data-jump-tab="konsep" class="px-6 py-3.5 rounded-xl bg-[#111827] hover:bg-slate-800 text-[#F8FAFC] border border-slate-700 hover:border-[#38BDF8]/40 font-semibold text-sm transition active:scale-95 transition-transform">
+              Lihat Rumus &amp; Konsep
+            </button>
+          </div>
+
+          <!-- Ringkasan Fitur Cepat -->
+          <div class="grid grid-cols-3 gap-3 pt-3 border-t border-slate-800/80 font-mono text-xs">
+            <div class="hub-readout p-3">
+              <div class="text-[#34D399] font-bold text-sm">GLB + GLBB</div>
+              <div class="text-[#94A3B8] text-[11px] font-sans mt-0.5">Vektor v<sub>x</sub> &amp; v<sub>y</sub> Live</div>
+            </div>
+            <div class="hub-readout p-3">
+              <div class="text-[#38BDF8] font-bold text-sm">Lab Virtual</div>
+              <div class="text-[#94A3B8] text-[11px] font-sans mt-0.5">Parabola &amp; Koin Jatuh</div>
+            </div>
+            <div class="hub-readout p-3">
+              <div class="text-[#FB7185] font-bold text-sm">kuis</div>
+              <div class="text-[#94A3B8] text-[11px] font-sans mt-0.5">Kuis Acak &amp; Checksum</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Kartu Animasi Live Parabola -->
+        <div class="lg:col-span-6">
+          <div class="hub-card p-4 sm:p-5 border border-[#38BDF8]/25 shadow-[0_12px_40px_rgba(56,189,248,0.12)] space-y-3.5">
+            <div class="flex items-center justify-between text-xs font-mono border-b border-slate-800 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FB7185]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span>
+                <span class="text-[#94A3B8] ml-1">live_parabola</span>
+              </div>
+              <span id="heroAngleBadge" class="px-2.5 py-0.5 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 font-bold">
+                Sudut θ = 30°
+              </span>
+            </div>
+
+            <div class="w-full h-[290px] sm:h-[340px] rounded-xl overflow-hidden border border-slate-800 bg-[#060911] relative" id="heroCanvasWrapper">
+              <canvas id="heroParabolaCanvas"></canvas>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <span class="text-[#94A3B8]"></span>
+              <button type="button" data-jump-tab="lab" class="px-3 py-1.5 rounded-lg bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 text-[#38BDF8] border border-[#38BDF8]/30 font-mono font-bold transition active:scale-95 transition-transform">
+                Buka Lab Penuh ↗
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- HALAMAN 02: KONSEP, RUMUS & KALKULATOR FISIKA MINI                        -->
+    <!-- ========================================================================= -->
+    <section id="page-konsep" class="tab-page hidden space-y-6">
+      <div class="hub-module-hero p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 font-mono text-xs font-semibold">Modul 02 • Ringkasan Materi &amp; Alat Hitung</span>
+          <span class="font-mono text-xs text-[#94A3B8]">Kinematika 2D • Analisis Vektor</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#F8FAFC]">Konsep Dasar, Bank Rumus &amp; Kalkulator Gerak Parabola</h2>
+        <p class="text-sm text-[#94A3B8] mt-2 max-w-[75ch] leading-relaxed">
+          Gerak parabola adalah superposisi (perpaduan) dua gerak yang saling tegak lurus dan tidak saling memengaruhi: <strong class="text-[#F8FAFC]">GLB pada sumbu mendatar (X)</strong> dan <strong class="text-[#F8FAFC]">GLBB pada sumbu vertikal (Y)</strong>.
+        </p>
+      </div>
+
+      <!-- Kartu Konsep Sumbu X & Y -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="hub-card p-6 border-t-4 border-t-[#34D399] space-y-3.5">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-lg font-bold text-[#F8FAFC]">1. Sumbu Horizontal (X) → GLB</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/30 font-mono text-xs font-semibold">a<sub>x</sub> = 0</span>
+          </div>
+          <p class="text-sm text-[#94A3B8] leading-relaxed">
+            Tidak ada percepatan pada arah mendatar (gesekan udara diabaikan), sehingga komponen kecepatan horizontal selalu <strong class="text-[#F8FAFC]">konstan</strong> di setiap titik lintasan.
+          </p>
+          <div class="bg-[#060911] text-[#34D399] font-mono text-xs sm:text-sm p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <div>v<sub>0x</sub> = v<sub>0</sub> · cos(θ)</div>
+            <div>v<sub>x</sub>(t) = v<sub>0x</sub> <span class="text-[#94A3B8]">(tetap sepanjang lintasan)</span></div>
+            <div>x(t) = v<sub>0</sub> · cos(θ) · t</div>
+          </div>
+        </div>
+
+        <div class="hub-card p-6 border-t-4 border-t-[#FB7185] space-y-3.5">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-lg font-bold text-[#F8FAFC]">2. Sumbu Vertikal (Y) → GLBB</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#FB7185]/15 text-[#FB7185] border border-[#FB7185]/30 font-mono text-xs font-semibold">a<sub>y</sub> = -g</span>
+          </div>
+          <p class="text-sm text-[#94A3B8] leading-relaxed">
+            Dipengaruhi percepatan gravitasi ke bawah. Saat naik kecepatan berkurang hingga <strong class="text-[#F8FAFC]">v<sub>y</sub> = 0 di titik puncak</strong>, lalu dipercepat saat turun.
+          </p>
+          <div class="bg-[#060911] text-[#FB7185] font-mono text-xs sm:text-sm p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <div>v<sub>0y</sub> = v<sub>0</sub> · sin(θ)</div>
+            <div>v<sub>y</sub>(t) = v<sub>0</sub> · sin(θ) - g · t</div>
+            <div>y(t) = v<sub>0</sub> · sin(θ) · t - ½ · g · t<sup>2</sup></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bank Rumus Istimewa -->
+      <div class="hub-card p-6">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <h3 class="text-lg font-bold text-[#F8FAFC] flex items-center gap-2">
+            <span class="text-[#38BDF8]">★</span> Bank Rumus Titik Istimewa (Tanah Datar)
+          </h3>
+          <span class="font-mono text-xs text-[#94A3B8]">Persamaan Analitik</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 font-mono">
+          <div class="hub-readout p-4 transition-all duration-300 hover:border-[#38BDF8]/45">
+            <div class="text-xs text-[#94A3B8] mb-1.5 font-sans">Waktu Mencapai Puncak</div>
+            <div class="text-sm sm:text-base font-semibold text-[#38BDF8]">t<sub>puncak</sub> = (v<sub>0</sub> · sin θ) / g</div>
+          </div>
+          <div class="hub-readout p-4 transition-all duration-300 hover:border-[#FB7185]/45">
+            <div class="text-xs text-[#94A3B8] mb-1.5 font-sans">Tinggi Maksimum (H<sub>max</sub>)</div>
+            <div class="text-sm sm:text-base font-semibold text-[#FB7185]">H<sub>max</sub> = (v<sub>0</sub><sup>2</sup> · sin<sup>2</sup>θ) / (2g)</div>
+          </div>
+          <div class="hub-readout p-4 transition-all duration-300 hover:border-[#34D399]/45">
+            <div class="text-xs text-[#94A3B8] mb-1.5 font-sans">Waktu Total di Udara</div>
+            <div class="text-sm sm:text-base font-semibold text-[#34D399]">t<sub>total</sub> = 2 · t<sub>puncak</sub></div>
+          </div>
+          <div class="hub-readout p-4 transition-all duration-300 hover:border-[#FBBF24]/45">
+            <div class="text-xs text-[#94A3B8] mb-1.5 font-sans">Jangkauan Terjauh (R)</div>
+            <div class="text-sm sm:text-base font-semibold text-[#FBBF24]">R = (v<sub>0</sub><sup>2</sup> · sin 2θ) / g</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contoh Soal & Kalkulator Fisika Mini -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 hub-card p-6 space-y-4">
+          <div class="border-b border-slate-800 pb-3">
+            <h3 class="text-lg font-bold text-[#F8FAFC]">📖 Contoh Soal &amp; Pembahasan (Buku Kemendikbud)</h3>
+          </div>
+          <div class="hub-readout p-4 text-sm space-y-3">
+            <p class="font-semibold text-[#F8FAFC] leading-relaxed">
+              Sebuah bola ditendang dengan kecepatan awal 20 m/s dan sudut elevasi 37° (sin 37° = 0,6; cos 37° = 0,8; g = 10 m/s<sup>2</sup>). Hitunglah tinggi maksimum dan jarak mendatar terjauh bola!
+            </p>
+            <div class="border-t border-slate-800 pt-3 font-mono text-xs text-[#94A3B8] space-y-1.5">
+              <div><strong class="text-[#F8FAFC]">Diketahui:</strong> v<sub>0</sub> = 20 m/s, θ = 37°, g = 10 m/s<sup>2</sup></div>
+              <div><strong class="text-[#F8FAFC]">1. Tinggi Maksimum:</strong> H<sub>max</sub> = (20<sup>2</sup> · 0,6<sup>2</sup>) / (2 · 10) = (400 · 0,36) / 20 = <span class="text-[#FB7185] font-bold">7,2 m</span></div>
+              <div><strong class="text-[#F8FAFC]">2. Waktu Puncak:</strong> t<sub>puncak</sub> = (20 · 0,6) / 10 = 1,2 s → t<sub>total</sub> = 2,4 s</div>
+              <div><strong class="text-[#F8FAFC]">3. Jarak Terjauh:</strong> R = v<sub>0x</sub> · t<sub>total</sub> = (20 · 0,8) · 2,4 = 16 · 2,4 = <span class="text-[#34D399] font-bold">38,4 m</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kalkulator Fisika Mini -->
+        <div class="lg:col-span-6 hub-card p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <h3 class="text-lg font-bold text-[#F8FAFC]">🧮 Kalkulator Gerak Parabola</h3>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/30 font-mono font-semibold">Auto-Hitung</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label for="calcV0" class="block text-xs font-semibold text-[#94A3B8] mb-1">v<sub>0</sub> (m/s)</label>
+              <input type="number" id="calcV0" value="30" min="1" max="500" step="0.5" class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3 py-2 font-mono text-sm font-semibold text-[#F8FAFC] focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/30 focus:outline-none" />
+            </div>
+            <div>
+              <label for="calcAngle" class="block text-xs font-semibold text-[#94A3B8] mb-1">Sudut θ (°)</label>
+              <input type="number" id="calcAngle" value="45" min="0" max="90" step="1" class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3 py-2 font-mono text-sm font-semibold text-[#F8FAFC] focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/30 focus:outline-none" />
+            </div>
+            <div>
+              <label for="calcG" class="block text-xs font-semibold text-[#94A3B8] mb-1">g (m/s<sup>2</sup>)</label>
+              <input type="number" id="calcG" value="10" min="0.1" max="50" step="0.1" class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3 py-2 font-mono text-sm font-semibold text-[#F8FAFC] focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/30 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 font-mono text-xs sm:text-sm">
+            <div class="hub-readout p-3">
+              <div class="text-[#94A3B8] text-[11px] font-sans">v<sub>0x</sub> &amp; v<sub>0y</sub></div>
+              <div class="font-semibold text-[#38BDF8] mt-0.5" id="calcVxyOut">21.21 m/s | 21.21 m/s</div>
+            </div>
+            <div class="hub-readout p-3">
+              <div class="text-[#94A3B8] text-[11px] font-sans">Waktu Puncak &amp; Total</div>
+              <div class="font-semibold text-[#F8FAFC] mt-0.5" id="calcTimeOut">2.12 s | 4.24 s</div>
+            </div>
+            <div class="bg-[#FB7185]/10 p-3 rounded-xl border border-[#FB7185]/30">
+              <div class="text-[#FB7185] text-[11px] font-sans font-semibold">Tinggi Maksimum (H<sub>max</sub>)</div>
+              <div class="font-bold text-[#FB7185] text-base mt-0.5" id="calcHmaxOut">22.50 m</div>
+            </div>
+            <div class="bg-[#34D399]/10 p-3 rounded-xl border border-[#34D399]/30">
+              <div class="text-[#34D399] text-[11px] font-sans font-semibold">Jarak Terjauh (R)</div>
+              <div class="font-bold text-[#34D399] text-base mt-0.5" id="calcRangeOut">90.00 m</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+            <span class="text-[11px] font-mono text-[#94A3B8]" id="calcSavedRecord">Catatan tersimpan: Belum ada</span>
+            <button type="button" id="btnSaveCalcRecord" class="px-4 py-2 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] text-xs font-bold transition active:scale-95 transition-transform shadow-[0_0_16px_rgba(56,189,248,0.25)]">
+              💾 Simpan Hasil Hitung
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- HALAMAN 03: VIRTUAL LAB UTAMA (SIMULASI GERAK PARABOLA)                   -->
+    <!-- ========================================================================= -->
+    <section id="page-lab" class="tab-page hidden space-y-5">
+      <div class="hub-module-hero p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 font-mono text-xs font-semibold mb-1.5">Modul 03 • Laboratorium Kinematika 2D</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#F8FAFC]">Simulasi Interaktif Gerak Parabola</h2>
+          <p class="text-sm text-[#94A3B8] mt-0.5">Amati perpaduan GLB (vektor hijau <span class="font-mono font-bold text-[#34D399]">v<sub>x</sub></span>) dan GLBB (vektor merah <span class="font-mono font-bold text-[#FB7185]">v<sub>y</sub></span>) secara real-time.</p>
+        </div>
+
+        <!-- Preset Studi Kasus & Mode Misi -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btnPresetContoh2" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[#F8FAFC] border border-slate-700 text-xs font-semibold transition active:scale-95 transition-transform">
+            📘 Contoh Soal 2
+          </button>
+          <button type="button" id="btnPresetContoh3" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[#F8FAFC] border border-slate-700 text-xs font-semibold transition active:scale-95 transition-transform">
+            📘 Contoh Soal 3
+          </button>
+          <button type="button" id="btnMissionTarget90" class="px-3.5 py-2 rounded-xl bg-[#FB7185]/15 hover:bg-[#FB7185]/25 text-[#FB7185] border border-[#FB7185]/35 text-xs font-semibold transition active:scale-95 transition-transform">
+            🎯 Misi 1: Tembak 90m
+          </button>
+          <button type="button" id="btnMissionPeak" class="px-3.5 py-2 rounded-xl bg-[#34D399]/15 hover:bg-[#34D399]/25 text-[#34D399] border border-[#34D399]/35 text-xs font-semibold transition active:scale-95 transition-transform">
+            ⏸️ Misi 2: Jeda di Puncak (v<sub>y</sub>=0)
+          </button>
+        </div>
+      </div>
+
+      <!-- Area Utama: Kanvas Simulasi + Panel Kontrol -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Kolom Kanvas & Telemetri (8 Kolom) -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <div class="hub-card p-3.5 relative">
+            <div class="w-full h-[340px] sm:h-[430px] rounded-xl overflow-hidden border border-slate-800 bg-[#060911] relative" id="labCanvasWrapper">
+              <canvas id="parabolaCanvas"></canvas>
+              <div id="missionBanner" class="hidden absolute top-3 left-3 right-3 sm:right-auto bg-[#111827]/95 backdrop-blur-md text-[#F8FAFC] px-3.5 py-2 rounded-xl text-xs font-medium border border-[#38BDF8]/40 shadow-lg">
+                <span class="font-bold text-[#38BDF8]" id="missionTitle">Mode Misi Aktif:</span>
+                <span id="missionDesc" class="ml-1 text-[#94A3B8]"></span>
+              </div>
+            </div>
+
+            <!-- Tombol Aksi Simulasi -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-3.5 pt-3 border-t border-slate-800">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btnLaunch" class="px-5 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] font-bold text-sm transition active:scale-95 transition-transform flex items-center gap-2 shadow-[0_0_20px_rgba(56,189,248,0.3)]">
+                  <span>🚀</span> <span>Luncurkan</span>
+                </button>
+                <button type="button" id="btnPause" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[#F8FAFC] border border-slate-700 font-semibold text-sm transition active:scale-95 transition-transform flex items-center gap-1.5">
+                  <span>⏸️</span> <span id="btnPauseLabel">Jeda</span>
+                </button>
+                <button type="button" id="btnResetLab" class="px-4 py-2.5 rounded-xl bg-[#090D16] hover:bg-slate-900 text-[#94A3B8] hover:text-[#F8FAFC] border border-slate-800 font-semibold text-sm transition active:scale-95 transition-transform flex items-center gap-1.5">
+                  <span>🔄</span> <span>Reset</span>
+                </button>
+              </div>
+
+              <label class="inline-flex items-center gap-2 cursor-pointer bg-[#090D16] px-3.5 py-2 rounded-xl border border-slate-800 select-none hover:border-[#38BDF8]/40 transition">
+                <input type="checkbox" id="chkSlowMo" class="w-4 h-4 rounded accent-[#38BDF8]" />
+                <span class="text-xs font-semibold text-[#F8FAFC]">Slow-Motion (0.3x)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Panel Telemetri Real-Time -->
+          <div class="hub-card p-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
+              <span class="text-xs font-semibold text-[#38BDF8]">Telemetri Instrumen Real-Time</span>
+              <span class="text-[11px] font-mono text-[#94A3B8]">Stroboskopik: Δt = 0.2 s</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-xs">
+              <div class="hub-readout p-2.5">
+                <div class="text-[#94A3B8] text-[11px] font-sans">Waktu (t)</div>
+                <div class="text-base font-semibold text-[#F8FAFC] mt-0.5" id="telTime">0.00 s</div>
+              </div>
+              <div class="hub-readout p-2.5">
+                <div class="text-[#94A3B8] text-[11px] font-sans">Posisi (x, y)</div>
+                <div class="text-sm sm:text-base font-semibold text-[#38BDF8] mt-0.5" id="telPos">0.0, 0.0 m</div>
+              </div>
+              <div class="hub-readout p-2.5">
+                <div class="text-[#34D399] text-[11px] font-sans">Kecepatan v<sub>x</sub> (GLB)</div>
+                <div class="text-base font-semibold text-[#34D399] mt-0.5" id="telVx">0.00 m/s</div>
+              </div>
+              <div class="hub-readout p-2.5">
+                <div class="text-[#FB7185] text-[11px] font-sans">Kecepatan v<sub>y</sub> (GLBB)</div>
+                <div class="text-base font-semibold text-[#FB7185] mt-0.5" id="telVy">0.00 m/s</div>
+              </div>
+              <div class="hub-readout p-2.5">
+                <div class="text-[#94A3B8] text-[11px] font-sans">Kelajuan Total (v)</div>
+                <div class="text-base font-semibold text-[#F8FAFC] mt-0.5" id="telVTotal">0.00 m/s</div>
+              </div>
+              <div class="hub-readout p-2.5">
+                <div class="text-[#94A3B8] text-[11px] font-sans">Tinggi Puncak (H<sub>max</sub>)</div>
+                <div class="text-base font-semibold text-[#FBBF24] mt-0.5" id="telHmax">0.00 m</div>
+              </div>
+              <div class="hub-readout p-2.5 col-span-2">
+                <div class="text-[#94A3B8] text-[11px] font-sans">Jangkauan Horizontal Teoretis (R)</div>
+                <div class="text-base font-semibold text-[#38BDF8] mt-0.5" id="telRange">0.00 m</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Panel Kontrol Variabel (4 Kolom) -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="hub-card p-5 space-y-5">
+            <h3 class="text-base font-bold text-[#F8FAFC] border-b border-slate-800 pb-2.5">Panel Kontrol Variabel</h3>
+
+            <!-- Slider Kecepatan Awal (v0) -->
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label for="sliderV0" class="text-xs font-semibold text-[#94A3B8]">Kecepatan Awal (v<sub>0</sub>)</label>
+                <span class="font-mono text-sm font-bold text-[#38BDF8] bg-[#38BDF8]/15 px-2.5 py-0.5 rounded-lg border border-[#38BDF8]/30" id="valV0Display">30 m/s</span>
+              </div>
+              <input type="range" id="sliderV0" min="10" max="70" step="1" value="30" class="w-full slider-cyan" />
+              <div class="flex justify-between text-[11px] font-mono text-[#94A3B8] mt-1">
+                <span>10 m/s</span>
+                <span>40 m/s</span>
+                <span>70 m/s</span>
+              </div>
+            </div>
+
+            <!-- Slider Sudut Elevasi (θ) -->
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label for="sliderAngle" class="text-xs font-semibold text-[#94A3B8]">Sudut Elevasi (θ)</label>
+                <span class="font-mono text-sm font-bold text-[#34D399] bg-[#34D399]/15 px-2.5 py-0.5 rounded-lg border border-[#34D399]/30" id="valAngleDisplay">45°</span>
+              </div>
+              <input type="range" id="sliderAngle" min="0" max="90" step="1" value="45" class="w-full slider-emerald" />
+              <div class="flex justify-between text-[11px] font-mono text-[#94A3B8] mt-1">
+                <span>0°</span>
+                <span>45°</span>
+                <span>90°</span>
+              </div>
+            </div>
+
+            <!-- Pilihan Percepatan Gravitasi -->
+            <div>
+              <label for="selectGravity" class="block text-xs font-semibold text-[#94A3B8] mb-1.5">Percepatan Gravitasi (g)</label>
+              <select id="selectGravity" class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/30">
+                <option value="10" selected>Bumi — Standar Buku SMA (10 m/s²)</option>
+                <option value="9.8">Bumi — Presisi SI (9.8 m/s²)</option>
+                <option value="1.62">Bulan — Gravitasi Rendah (1.62 m/s²)</option>
+              </select>
+            </div>
+
+            <!-- KONTROL TARGET SASARAN KUSTOM -->
+            <div class="pt-3.5 border-t border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="chkCustomTarget" class="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" id="chkCustomTarget" class="w-4 h-4 rounded accent-[#FB7185]" />
+                  <span class="text-xs font-bold text-[#F8FAFC]">🎯 Aktifkan Target Sasaran Kustom</span>
+                </label>
+                <span class="font-mono text-xs font-bold text-[#FB7185] bg-[#FB7185]/15 px-2.5 py-0.5 rounded-lg border border-[#FB7185]/30" id="valTargetDistDisplay">90 m</span>
+              </div>
+
+              <div id="targetSliderContainer" class="opacity-50 pointer-events-none transition-opacity">
+                <input type="range" id="sliderTargetDist" min="20" max="200" step="1" value="90" class="w-full" />
+                <div class="flex justify-between text-[11px] font-mono text-[#94A3B8] mt-1">
+                  <span>20 m</span>
+                  <span>110 m</span>
+                  <span>200 m</span>
+                </div>
+                <p class="text-[11px] text-[#94A3B8] mt-1.5 leading-relaxed">Atur jarak sasaran di tanah, lalu luncurkan proyektil untuk menguji ketepatan tembakan.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Legenda Visual Vektor -->
+          <div class="hub-card p-4 text-xs space-y-2.5">
+            <div class="font-semibold text-[#F8FAFC] border-b border-slate-800 pb-1.5">Panduan Visual Kanvas</div>
+            <div class="flex items-center gap-2.5 text-[#94A3B8]">
+              <span class="w-3 h-3 rounded-full bg-[#38BDF8] inline-block shrink-0 shadow-[0_0_8px_#38BDF8]"></span>
+              <span>Kurva Electric Cyan: Lintasan Parabola</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-[#94A3B8]">
+              <span class="w-3 h-3 rounded-full bg-[#34D399] inline-block shrink-0 shadow-[0_0_8px_#34D399]"></span>
+              <span>Panah Bright Emerald: Kecepatan Horizontal (v<sub>x</sub>)</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-[#94A3B8]">
+              <span class="w-3 h-3 rounded-full bg-[#FB7185] inline-block shrink-0 shadow-[0_0_8px_#FB7185]"></span>
+              <span>Panah &amp; Sasaran Coral Rose: Kecepatan (v<sub>y</sub>) &amp; Target</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- HALAMAN 04: EKSPERIMEN KOIN JATUH (AKTIVITAS 2.7 BUKU SISWA HAL. 75-76)   -->
+    <!-- ========================================================================= -->
+    <section id="page-koin" class="tab-page hidden space-y-5">
+      <div class="hub-module-hero p-6">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-[#FBBF24]/15 text-[#FBBF24] border border-[#FBBF24]/30 font-mono text-xs font-semibold mb-1.5">Modul 04 • Praktikum Aktivitas 2.7</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#F8FAFC]">Eksperimen Koin Jatuh: Jatuh Bebas vs Gerak Setengah Parabola</h2>
+        <p class="text-sm text-[#94A3B8] mt-1.5 max-w-[75ch] leading-relaxed">
+          Bandingkan <strong class="text-[#F8FAFC]">Koin A</strong> yang jatuh bebas lurus ke bawah (<span class="font-mono text-[#FBBF24]">v<sub>0x</sub> = 0</span>) dengan <strong class="text-[#F8FAFC]">Koin B</strong> yang terlontar mendatar dari tepi meja (<span class="font-mono text-[#38BDF8]">v<sub>0x</sub> &gt; 0</span>) pada ketinggian meja yang sama.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 hub-card p-4">
+          <div class="w-full h-[340px] sm:h-[400px] rounded-xl overflow-hidden border border-slate-800 bg-[#060911] relative" id="coinCanvasWrapper">
+            <canvas id="coinCanvas"></canvas>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-800">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btnDropCoins" class="px-5 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] font-bold text-sm transition active:scale-95 transition-transform shadow-[0_0_20px_rgba(56,189,248,0.3)]">
+                🪙 Jatuhkan Kedua Koin Bersamaan
+              </button>
+              <button type="button" id="btnResetCoins" class="px-4 py-2.5 rounded-xl bg-[#090D16] hover:bg-slate-900 text-[#94A3B8] hover:text-[#F8FAFC] border border-slate-800 font-semibold text-sm transition active:scale-95 transition-transform">
+                🔄 Reset Meja
+              </button>
+            </div>
+            <div class="text-xs font-mono bg-[#090D16] text-[#38BDF8] px-3.5 py-2 rounded-xl border border-slate-800" id="coinStatusText">
+              Status: Siap di tepi meja
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-4">
+          <div class="hub-card p-5 space-y-4">
+            <h3 class="text-base font-bold text-[#F8FAFC] border-b border-slate-800 pb-2">Parameter Meja Praktikum</h3>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-[#94A3B8] mb-1.5">
+                <span>Ketinggian Meja (h)</span>
+                <span class="font-mono font-bold text-[#FB7185]" id="coinHeightVal">1.8 m</span>
+              </div>
+              <input type="range" id="sliderCoinHeight" min="0.5" max="5.0" step="0.1" value="1.8" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-[#94A3B8] mb-1.5">
+                <span>Kecepatan Dorong Koin B (v<sub>0x</sub>)</span>
+                <span class="font-mono font-bold text-[#38BDF8]" id="coinVxVal">3.5 m/s</span>
+              </div>
+              <input type="range" id="sliderCoinVx" min="1.0" max="10.0" step="0.5" value="3.5" class="w-full slider-cyan" />
+            </div>
+
+            <div class="hub-readout p-3.5 space-y-2 text-xs font-mono">
+              <div class="flex justify-between">
+                <span class="text-[#94A3B8] font-sans">Waktu Jatuh Koin A (t<sub>A</sub>):</span>
+                <span class="font-bold text-[#F8FAFC]" id="coinTimeA">0.00 s</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[#94A3B8] font-sans">Waktu Jatuh Koin B (t<sub>B</sub>):</span>
+                <span class="font-bold text-[#F8FAFC]" id="coinTimeB">0.00 s</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[#94A3B8] font-sans">Jarak Mendatar Koin B:</span>
+                <span class="font-bold text-[#34D399]" id="coinDistB">0.00 m</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hub-card p-5 text-xs space-y-2 leading-relaxed">
+            <div class="font-bold text-[#38BDF8] text-sm">💡 Kesimpulan Fisika Aktivitas 2.7</div>
+            <p class="text-[#94A3B8]">
+              Kedua koin menyentuh lantai pada <strong class="text-[#F8FAFC]">waktu yang persis sama</strong> (<span class="font-mono text-[#34D399]">t = √(2h/g)</span>) dan menghasilkan satu bunyi <em>"KLIK!"</em> bersamaan. Ini membuktikan bahwa gerak horizontal tidak memengaruhi percepatan gravitasi vertikal.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- HALAMAN 05: KUIS EVALUASI MANDIRI + ANTI-KECURANGAN & BUKTI VERIFIKASI   -->
+    <!-- ========================================================================= -->
+    <section id="page-kuis" class="tab-page hidden space-y-5">
+      <!-- Header Modul 05 -->
+      <div class="hub-module-hero p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 font-mono text-xs font-semibold mb-1.5">Modul 05 • Asesmen Formatif Terverifikasi</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#F8FAFC]">Kuis Evaluasi Gerak Parabola</h2>
+          <p class="text-sm text-[#94A3B8] mt-1">Urutan soal dan pilihan jawaban diacak unik per perangkat. Setiap percobaan tercatat lengkap dengan kode verifikasi resmi.</p>
+        </div>
+        <div class="bg-[#090D16] px-4 py-3 rounded-2xl text-center shrink-0 border border-slate-800">
+          <div class="text-[11px] text-[#94A3B8]">Skor Terbaik • Total Percobaan</div>
+          <div class="text-lg sm:text-xl font-mono font-bold text-[#38BDF8] mt-0.5" id="quizBestScoreDisplay">- / 100 (0x)</div>
+        </div>
+      </div>
+
+      <!-- STEP 1: GERBANG IDENTITAS SISWA SEBELUM MULAI KUIS -->
+      <div id="quizGateCard" class="hub-card p-5 sm:p-6 border-t-4 border-t-[#38BDF8] space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="text-lg font-bold text-[#F8FAFC]">🔐 Registrasi Sesi Kuis Siswa</h3>
+            <p class="text-xs text-[#94A3B8] mt-0.5">Masukkan identitas sebelum memulai. Sistem akan mengacak soal &amp; opsi jawaban khusus untuk perangkatmu.</p>
+          </div>
+          <span id="deviceIdBadge" class="font-mono text-xs px-3 py-1 rounded-full bg-[#090D16] text-[#38BDF8] border border-slate-800">ID Perangkat: -</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="quizStudentName" class="block text-xs font-semibold text-[#94A3B8] mb-1.5">Nama Lengkap Siswa <span class="text-[#FB7185]">*</span></label>
+            <input type="text" id="quizStudentName" maxlength="60" placeholder="Contoh: Ahmad Fauzan" class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm font-semibold text-[#F8FAFC] placeholder-slate-600 focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/30 focus:outline-none" />
+          </div>
+          <div>
+            <label for="quizStudentClass" class="block text-xs font-semibold text-[#94A3B8] mb-1.5">Kelas <span class="text-[#FB7185]">*</span></label>
+            <input type="text" id="quizStudentClass" maxlength="25" placeholder="Contoh: XI-F1 / XI IPA 2" class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm font-semibold text-[#F8FAFC] placeholder-slate-600 focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/30 focus:outline-none" />
+          </div>
+          <div>
+            <label for="quizEndpointUrl" class="block text-xs font-semibold text-[#94A3B8] mb-1.5">URL Endpoint Rekap Guru <span class="text-slate-500 font-normal">(Opsional)</span></label>
+            <input type="url" id="quizEndpointUrl" maxlength="250" placeholder="https://script.google.com/macros/s/..." class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3.5 py-2.5 font-mono text-xs text-[#F8FAFC] placeholder-slate-600 focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/30 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="hub-readout p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <ul class="text-xs text-[#94A3B8] space-y-1">
+            <li>• <strong class="text-[#F8FAFC]">Acak Otomatis:</strong> Urutan 5 soal dan pilihan A–D diacak unik saat tombol mulai ditekan.</li>
+            <li>• <strong class="text-[#F8FAFC]">Integritas Sesi:</strong> Waktu pengerjaan dan perpindahan tab dicatat pada kartu bukti hasil.</li>
+          </ul>
+          <button type="button" id="btnStartQuizSession" class="px-6 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] font-bold text-sm transition active:scale-95 transition-transform shrink-0 shadow-[0_0_20px_rgba(56,189,248,0.3)]">
+            🚀 Mulai Kuis Sekarang
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: AREA PENGERJAAN KUIS AKTIF (TERSEMBUNYI SEBELUM MULAI) -->
+      <div id="quizActiveArea" class="hidden space-y-5">
+        <!-- Bilah Status Sesi Aktif -->
+        <div class="hub-card p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-800 font-mono text-[#38BDF8] font-semibold" id="activeSessionIdLabel">SESI: -</span>
+            <span class="font-bold text-[#F8FAFC]" id="activeStudentLabel">Siswa: -</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#FBBF24]/15 text-[#FBBF24] border border-[#FBBF24]/30 font-mono font-semibold" id="activeAttemptLabel">Percobaan ke-1</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-800 text-[#94A3B8]" id="activeAnsweredCounter">Terjawab: 0 / 5</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#090D16] border border-slate-800 text-[#FB7185]" id="activeTabSwitchBadge">Pindah Tab: 0x</span>
+            <span class="px-3 py-1 rounded-lg bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/30 font-bold" id="activeTimerDisplay">⏱️ 00:00</span>
+          </div>
+        </div>
+
+        <!-- KARTU BUKTI HASIL RESMI (VERIFICATION RECEIPT CARD) -->
+        <div id="quizReceiptCard" class="hidden hub-card p-5 sm:p-6 border-2 border-[#34D399]/60 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/30">
+                ✅ Bukti Hasil Evaluasi Resmi
+              </span>
+              <h3 class="text-lg sm:text-xl font-bold text-[#F8FAFC] mt-1.5" id="receiptStudentTitle">Nama Siswa — Kelas</h3>
+              <p class="text-xs font-mono text-[#94A3B8] mt-0.5" id="receiptSessionMeta">ID Sesi: - • ID Perangkat: -</p>
+            </div>
+            <div class="bg-[#090D16] px-5 py-3 rounded-2xl text-center shrink-0 border border-slate-800">
+              <div class="text-[11px] text-[#94A3B8]">Skor Akhir</div>
+              <div class="text-2xl sm:text-3xl font-mono font-bold text-[#38BDF8]" id="receiptScoreBig">0 / 100</div>
+              <div class="text-[11px] font-mono text-[#34D399]" id="receiptAttemptBadge">Percobaan ke-1</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
+            <div class="hub-readout p-3">
+              <div class="text-[#94A3B8] font-sans">Waktu Mulai</div>
+              <div class="font-bold text-[#F8FAFC] mt-0.5" id="receiptStartTime">-</div>
+            </div>
+            <div class="hub-readout p-3">
+              <div class="text-[#94A3B8] font-sans">Waktu Selesai</div>
+              <div class="font-bold text-[#F8FAFC] mt-0.5" id="receiptEndTime">-</div>
+            </div>
+            <div class="hub-readout p-3">
+              <div class="text-[#94A3B8] font-sans">Durasi &amp; Pindah Tab</div>
+              <div class="font-bold text-[#F8FAFC] mt-0.5" id="receiptDurationTab">-</div>
+            </div>
+            <div class="hub-readout p-3">
+              <div class="text-[#94A3B8] font-sans">Status Sinkronisasi</div>
+              <div class="font-bold text-[#34D399] mt-0.5" id="receiptSyncStatus">-</div>
+            </div>
+          </div>
+
+          <div class="hub-readout p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold text-[#94A3B8]">Rekap Butir Soal (Urutan Sesi Ini)</div>
+              <div class="font-mono text-xs sm:text-sm font-bold text-[#F8FAFC] mt-1" id="receiptPerQuestion">-</div>
+            </div>
+            <div class="sm:text-right">
+              <div class="text-xs font-semibold text-[#94A3B8]">Kode Verifikasi (Checksum)</div>
+              <div class="font-mono text-sm sm:text-base font-bold text-[#38BDF8] bg-[#111827] px-3 py-1 rounded-lg border border-[#38BDF8]/30 mt-1 inline-block" id="receiptVerificationCode">-</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <p class="text-xs text-[#94A3B8]">Seluruh jawaban telah dikunci. Gunakan tombol di samping untuk menyalin bukti terstruktur ke guru.</p>
+            <button type="button" id="btnCopyReceipt" class="px-4 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] text-xs font-bold transition active:scale-95 transition-transform flex items-center gap-1.5">
+              <span>📋</span> <span>Salin Bukti Hasil &amp; Kode Verifikasi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daftar Soal Teracak -->
+        <div id="quizContainer" class="space-y-4"></div>
+
+        <!-- Tombol Aksi Kumpulkan & Ulangi Sesi Baru -->
+        <div class="hub-card p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-3">
+            <button type="button" id="btnSubmitQuiz" class="px-6 py-2.5 rounded-xl bg-[#34D399] hover:bg-emerald-300 text-[#090D16] font-bold text-sm transition active:scale-95 transition-transform shadow-[0_0_20px_rgba(52,211,153,0.25)]">
+              ✅ Selesai &amp; Nilai
+            </button>
+            <button type="button" id="btnResetQuiz" class="px-5 py-2.5 rounded-xl bg-[#090D16] hover:bg-slate-900 text-[#94A3B8] hover:text-[#F8FAFC] border border-slate-800 font-semibold text-sm transition active:scale-95 transition-transform">
+              🔄 Ulangi Kuis (Sesi &amp; Acakan Baru)
+            </button>
+          </div>
+
+          <div id="quizResultBox" class="hidden px-4 py-2 rounded-xl font-bold text-sm border"></div>
+        </div>
+      </div>
+
+      <!-- STEP 3: RIWAYAT SEMUA PERCOBAAN (ATTEMPTS HISTORY) DI LOCALSTORAGE -->
+      <div class="hub-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-[#F8FAFC]">📜 Riwayat Semua Percobaan Kuis (Perangkat Ini)</h3>
+            <p class="text-xs text-[#94A3B8]">Mencatat seluruh percobaan secara kronologis untuk transparansi evaluasi dan pencegahan pemilihan skor sepihak.</p>
+          </div>
+          <span class="font-mono text-xs px-3 py-1 rounded-full bg-[#090D16] text-[#38BDF8] border border-slate-800" id="historyCountBadge">0 Percobaan Tercatat</span>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-800 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#090D16] text-[#38BDF8] font-mono border-b border-slate-800">
+                <th class="p-3">Percobaan</th>
+                <th class="p-3">Nama &amp; Kelas</th>
+                <th class="p-3">Waktu Selesai</th>
+                <th class="p-3">Durasi &amp; Tab</th>
+                <th class="p-3">Skor</th>
+                <th class="p-3">Rekap Soal</th>
+                <th class="p-3">Kode Verifikasi</th>
+              </tr>
+            </thead>
+            <tbody id="quizHistoryTableBody" class="divide-y divide-slate-800/80 font-mono text-[#94A3B8]">
+              <tr>
+                <td colspan="7" class="p-4 text-center text-[#94A3B8] font-sans">Belum ada riwayat percobaan kuis pada perangkat ini.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#090D16] text-[#94A3B8] border-t border-slate-800/90 mt-12 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div>
+        <strong class="text-[#F8FAFC] font-display">Physics Studio — ParaLab</strong> • Media Pembelajaran Interaktif SMA/MA Fase F.
+      </div>
+      <div class="font-mono text-slate-500">Kinematika 2D</div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION KUSTOM (PENGGANTI ALERT) ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  </div>
+
+  <!-- ==================== LOGIKA APLIKASI MODULAR & AMAN ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------------
+         0. ANIMASI LATAR BELAKANG PARTIKEL BINTANG JATUH HALUS
+      -------------------------------------------------------------------------- */
+      function initBgParticles() {
+        const bgCanvas = document.getElementById('bg-particles');
+        if (!bgCanvas) return;
+        const bgCtx = bgCanvas.getContext('2d');
+        if (!bgCtx) return;
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function resizeParticlesCanvas() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          bgCanvas.width = Math.round(width * dpr);
+          bgCanvas.height = Math.round(height * dpr);
+          bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resizeParticlesCanvas();
+        window.addEventListener('resize', resizeParticlesCanvas);
+
+        const particleCount = 60;
+        const colors = ['#F8FAFC', '#38BDF8'];
+        const particles = Array.from({ length: particleCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: 0.9 + Math.random() * 1.6,
+          speedY: 0.25 + Math.random() * 0.65,
+          speedX: (Math.random() - 0.5) * 0.18,
+          opacity: 0.15 + Math.random() * 0.35,
+          color: colors[Math.random() < 0.55 ? 0 : 1],
+          tailLen: 6 + Math.random() * 12
+        }));
+
+        function animateParticles() {
+          bgCtx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.y += p.speedY;
+            p.x += p.speedX;
+
+            if (p.y - p.tailLen > height) {
+              p.y = -p.tailLen;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+
+            bgCtx.save();
+            bgCtx.globalAlpha = p.opacity * 0.45;
+            const grad = bgCtx.createLinearGradient(p.x, p.y - p.tailLen, p.x, p.y);
+            grad.addColorStop(0, 'transparent');
+            grad.addColorStop(1, p.color);
+            bgCtx.strokeStyle = grad;
+            bgCtx.lineWidth = p.radius * 0.9;
+            bgCtx.beginPath();
+            bgCtx.moveTo(p.x - p.speedX * 6, p.y - p.tailLen);
+            bgCtx.lineTo(p.x, p.y);
+            bgCtx.stroke();
+
+            bgCtx.globalAlpha = p.opacity;
+            bgCtx.fillStyle = p.color;
+            bgCtx.beginPath();
+            bgCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            bgCtx.fill();
+            bgCtx.restore();
+          }
+
+          requestAnimationFrame(animateParticles);
+        }
+
+        requestAnimationFrame(animateParticles);
+      }
+
+      /* --------------------------------------------------------------------------
+         1. UTILITAS KEAMANAN, NOTIFIKASI TOAST & LOCALSTORAGE
+      -------------------------------------------------------------------------- */
+      const STORAGE_KEY = 'ruang_fisika_11_paralab_v2';
+      const ATTEMPTS_STORAGE_KEY = 'ruang_fisika_11_quiz_attempts';
+      const DEVICE_STORAGE_KEY = 'ruang_fisika_11_device_id';
+      const ENDPOINT_STORAGE_KEY = 'ruang_fisika_11_quiz_endpoint';
+      const PROFILE_STORAGE_KEY = 'ruang_fisika_11_student_profile';
+
+      // Konfigurasi Supabase Global (Isi dengan URL & Anon Key Supabase Anda agar otomatis tersimpan ke cloud)
+      const SUPABASE_URL = 'https://supabase.com/dashboard/project/hurrltypqzrsumazkayd/settings/api-keys';
+      const SUPABASE_ANON_KEY = 'sb_publishable_tqDEcKoPfPT5Vfnq0DL9ZQ_NmkDvEeH';
+
+      function showToast(title, message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        const borderColors = {
+          success: 'border-[#34D399] bg-[#111827] text-[#F8FAFC]',
+          warning: 'border-[#FB7185] bg-[#111827] text-[#F8FAFC]',
+          info: 'border-[#38BDF8] bg-[#111827] text-[#F8FAFC]'
+        };
+        toast.className = `toast-enter pointer-events-auto rounded-2xl border border-slate-700/80 border-l-4 p-3.5 shadow-2xl ${borderColors[type] || borderColors.info}`;
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'text-xs font-extrabold tracking-wide text-[#38BDF8]';
+        titleEl.textContent = title;
+
+        const msgEl = document.createElement('div');
+        msgEl.className = 'text-xs text-[#94A3B8] mt-1 leading-relaxed';
+        msgEl.textContent = message;
+
+        toast.appendChild(titleEl);
+        toast.appendChild(msgEl);
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 4200);
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return {
+            bestScore: typeof parsed.bestScore === 'number' ? parsed.bestScore : null,
+            attemptCount: typeof parsed.attemptCount === 'number' ? parsed.attemptCount : 0,
+            lastScore: typeof parsed.lastScore === 'number' ? parsed.lastScore : null,
+            lastCalc: typeof parsed.lastCalc === 'string' ? parsed.lastCalc : null
+          };
+        } catch (e) {
+          return { bestScore: null, attemptCount: 0, lastScore: null, lastCalc: null };
+        }
+      }
+
+      function loadQuizAttempts() {
+        try {
+          const raw = localStorage.getItem(ATTEMPTS_STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveQuizAttemptRecord(record) {
+        try {
+          const existing = loadQuizAttempts();
+          existing.push(record);
+          localStorage.setItem(ATTEMPTS_STORAGE_KEY, JSON.stringify(existing));
+        } catch (e) {
+          // Abaikan jika penyimpanan penuh
+        }
+      }
+
+      function getOrCreateDeviceId() {
+        try {
+          let devId = localStorage.getItem(DEVICE_STORAGE_KEY);
+          if (!devId) {
+            const bytes = new Uint8Array(6);
+            crypto.getRandomValues(bytes);
+            const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+            devId = `DEV-${hex}`;
+            localStorage.setItem(DEVICE_STORAGE_KEY, devId);
+          }
+          return devId;
+        } catch (e) {
+          return 'DEV-LOCAL01';
+        }
+      }
+
+      function saveProgress(partialData) {
+        try {
+          const current = loadProgress();
+          const merged = Object.assign({}, current, partialData);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+          updateHeaderProgressUI();
+        } catch (e) {
+          // Abaikan jika penyimpanan diblokir
+        }
+      }
+
+      function updateHeaderProgressUI() {
+        const progress = loadProgress();
+        const attempts = loadQuizAttempts();
+        const headerBadge = document.getElementById('headerProgressText');
+        const quizBadge = document.getElementById('quizBestScoreDisplay');
+        const calcRecordEl = document.getElementById('calcSavedRecord');
+
+        const totalAttempts = Math.max(progress.attemptCount || 0, attempts.length);
+
+        if (progress.bestScore !== null) {
+          if (headerBadge) {
+            headerBadge.textContent = `Skor Terbaik: ${progress.bestScore}/100 (${totalAttempts}x)`;
+          }
+          if (quizBadge) {
+            quizBadge.textContent = `${progress.bestScore} / 100 (${totalAttempts}x)`;
+          }
+        }
+        if (calcRecordEl && progress.lastCalc) {
+          calcRecordEl.textContent = progress.lastCalc;
+        }
+      }
+
+      /* --------------------------------------------------------------------------
+         2. NAVIGASI SPA 5 TAB INSTAN (FLOATING PILL)
+      -------------------------------------------------------------------------- */
+      const tabButtons = document.querySelectorAll('.nav-tab-btn');
+      const tabPages = document.querySelectorAll('.tab-page');
+
+      function switchTab(targetName) {
+        tabPages.forEach((page) => {
+          if (page.id === `page-${targetName}`) {
+            page.classList.remove('hidden', 'tab-page-enter');
+            void page.offsetWidth;
+            page.classList.add('tab-page-enter');
+          } else {
+            page.classList.add('hidden');
+            page.classList.remove('tab-page-enter');
+          }
+        });
+
+        tabButtons.forEach((btn) => {
+          const isTarget = btn.getAttribute('data-target') === targetName;
+          const badge = btn.querySelector('span:first-child');
+          if (isTarget) {
+            btn.className = 'nav-tab-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 active:scale-95 bg-[#38BDF8] text-[#090D16] shadow-[0_0_16px_rgba(56,189,248,0.4)]';
+            if (badge) {
+              badge.className = 'font-mono px-1.5 py-0.5 rounded-full bg-[#090D16]/15 text-[#090D16] text-[11px] font-bold';
+            }
+          } else {
+            btn.className = 'nav-tab-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-300 active:scale-95 text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-slate-800/70';
+            if (badge) {
+              badge.className = 'font-mono px-1.5 py-0.5 rounded-full bg-slate-800 text-[#94A3B8] text-[11px]';
+            }
+          }
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (targetName === 'beranda') {
+          requestAnimationFrame(() => resizeHeroCanvas());
+        } else if (targetName === 'lab') {
+          requestAnimationFrame(() => resizeLabCanvas());
+        } else if (targetName === 'koin') {
+          requestAnimationFrame(() => resizeCoinCanvas());
+        }
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-target');
+          if (target) switchTab(target);
+        });
+      });
+
+      document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-jump-tab');
+          if (target) switchTab(target);
+        });
+      });
+
+      /* --------------------------------------------------------------------------
+         2B. ANIMASI AUTO-LOOP HERO PARABOLA PADA HALAMAN BERANDA
+      -------------------------------------------------------------------------- */
+      const heroCanvas = document.getElementById('heroParabolaCanvas');
+      const heroCtx = heroCanvas ? heroCanvas.getContext('2d') : null;
+      const heroAngleBadge = document.getElementById('heroAngleBadge');
+
+      const heroSim = {
+        angles: [30, 45, 60],
+        angleIndex: 0,
+        v0: 32,
+        g: 10,
+        t: 0,
+        pauseHold: 0,
+        lastTs: null,
+        trail: [],
+        completedPaths: []
+      };
+
+      function resizeHeroCanvas() {
+        if (!heroCanvas || !heroCtx) return;
+        const wrapper = document.getElementById('heroCanvasWrapper');
+        if (!wrapper) return;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = wrapper.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          heroCanvas.width = Math.round(rect.width * dpr);
+          heroCanvas.height = Math.round(rect.height * dpr);
+          heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          drawHeroCanvas();
+        }
+      }
+
+      function drawHeroCanvas() {
+        if (!heroCanvas || !heroCtx) return;
+        const rect = heroCanvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        if (w <= 0 || h <= 0) return;
+
+        heroCtx.clearRect(0, 0, w, h);
+        heroCtx.fillStyle = '#060911';
+        heroCtx.fillRect(0, 0, w, h);
+
+        const padLeft = 36;
+        const padRight = 24;
+        const padTop = 26;
+        const padBottom = 32;
+        const plotW = Math.max(60, w - padLeft - padRight);
+        const plotH = Math.max(60, h - padTop - padBottom);
+
+        const maxDist = 115;
+        const maxHeight = 46;
+        const scale = Math.min(plotW / maxDist, plotH / maxHeight);
+        const originX = padLeft;
+        const originY = h - padBottom;
+
+        heroCtx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+        heroCtx.lineWidth = 1;
+        for (let xm = 0; xm <= 110; xm += 15) {
+          const px = originX + xm * scale;
+          heroCtx.beginPath();
+          heroCtx.moveTo(px, padTop);
+          heroCtx.lineTo(px, originY);
+          heroCtx.stroke();
+        }
+        for (let ym = 0; ym <= 45; ym += 10) {
+          const py = originY - ym * scale;
+          heroCtx.beginPath();
+          heroCtx.moveTo(originX, py);
+          heroCtx.lineTo(w - padRight, py);
+          heroCtx.stroke();
+        }
+
+        heroCtx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
+        heroCtx.lineWidth = 1.5;
+        heroCtx.beginPath();
+        heroCtx.moveTo(originX, padTop);
+        heroCtx.lineTo(originX, originY);
+        heroCtx.lineTo(w - padRight, originY);
+        heroCtx.stroke();
+
+        heroSim.completedPaths.forEach((past) => {
+          if (past.points.length < 2) return;
+          heroCtx.save();
+          heroCtx.setLineDash([4, 4]);
+          heroCtx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+          heroCtx.lineWidth = 1.5;
+          heroCtx.beginPath();
+          past.points.forEach((pt, idx) => {
+            const px = originX + pt.x * scale;
+            const py = originY - pt.y * scale;
+            if (idx === 0) heroCtx.moveTo(px, py);
+            else heroCtx.lineTo(px, py);
+          });
+          heroCtx.stroke();
+          heroCtx.restore();
+        });
+
+        const curDeg = heroSim.angles[heroSim.angleIndex];
+        const rad = (curDeg * Math.PI) / 180;
+        const v0x = heroSim.v0 * Math.cos(rad);
+        const v0y = heroSim.v0 * Math.sin(rad);
+
+        heroCtx.save();
+        heroCtx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+        heroCtx.strokeStyle = 'rgba(56, 189, 248, 0.6)';
+        heroCtx.lineWidth = 1.2;
+        heroCtx.beginPath();
+        heroCtx.moveTo(originX, originY);
+        heroCtx.arc(originX, originY, 22, -rad, 0);
+        heroCtx.closePath();
+        heroCtx.fill();
+        heroCtx.stroke();
+
+        heroCtx.translate(originX, originY);
+        heroCtx.rotate(-rad);
+        heroCtx.fillStyle = '#E2E8F0';
+        heroCtx.fillRect(0, -4, 28, 8);
+        heroCtx.fillStyle = '#38BDF8';
+        heroCtx.fillRect(23, -4, 5, 8);
+        heroCtx.restore();
+
+        if (heroSim.trail.length > 1) {
+          heroCtx.save();
+          heroCtx.strokeStyle = '#38BDF8';
+          heroCtx.shadowColor = 'rgba(56, 189, 248, 0.65)';
+          heroCtx.shadowBlur = 8;
+          heroCtx.lineWidth = 2.5;
+          heroCtx.beginPath();
+          heroSim.trail.forEach((pt, idx) => {
+            const px = originX + pt.x * scale;
+            const py = originY - pt.y * scale;
+            if (idx === 0) heroCtx.moveTo(px, py);
+            else heroCtx.lineTo(px, py);
+          });
+          heroCtx.stroke();
+          heroCtx.restore();
+
+          for (let i = 0; i < heroSim.trail.length; i += 8) {
+            const pt = heroSim.trail[i];
+            heroCtx.fillStyle = '#F8FAFC';
+            heroCtx.beginPath();
+            heroCtx.arc(originX + pt.x * scale, originY - pt.y * scale, 2.3, 0, Math.PI * 2);
+            heroCtx.fill();
+          }
+        }
+
+        const curX = v0x * heroSim.t;
+        const curY = Math.max(0, v0y * heroSim.t - 0.5 * heroSim.g * heroSim.t * heroSim.t);
+        const curVy = v0y - heroSim.g * heroSim.t;
+
+        const projX = originX + curX * scale;
+        const projY = originY - curY * scale;
+
+        const vScale = 1.25;
+        drawArrow(heroCtx, projX, projY, projX + v0x * vScale, projY, '#34D399', 'vx');
+        drawArrow(heroCtx, projX, projY, projX, projY - curVy * vScale, '#FB7185', 'vy');
+
+        heroCtx.save();
+        heroCtx.shadowColor = '#38BDF8';
+        heroCtx.shadowBlur = 12;
+        heroCtx.fillStyle = '#38BDF8';
+        heroCtx.beginPath();
+        heroCtx.arc(projX, projY, 6, 0, Math.PI * 2);
+        heroCtx.fill();
+        heroCtx.strokeStyle = '#F8FAFC';
+        heroCtx.lineWidth = 1.6;
+        heroCtx.stroke();
+        heroCtx.restore();
+
+        heroCtx.fillStyle = '#94A3B8';
+        heroCtx.font = '11px "IBM Plex Mono", monospace';
+        heroCtx.textAlign = 'right';
+        heroCtx.fillText(`v0 = ${heroSim.v0} m/s | θ = ${curDeg}° | g = 10 m/s2`, w - padRight, padTop + 4);
+      }
+
+      function stepHeroLoop(timestamp) {
+        if (heroSim.lastTs === null) heroSim.lastTs = timestamp;
+        const dt = Math.min(0.05, (timestamp - heroSim.lastTs) / 1000);
+        heroSim.lastTs = timestamp;
+
+        const pageBeranda = document.getElementById('page-beranda');
+        const isVisible = pageBeranda && !pageBeranda.classList.contains('hidden');
+
+        if (isVisible) {
+          const curDeg = heroSim.angles[heroSim.angleIndex];
+          const rad = (curDeg * Math.PI) / 180;
+          const v0x = heroSim.v0 * Math.cos(rad);
+          const v0y = heroSim.v0 * Math.sin(rad);
+          const tTotal = (2 * v0y) / heroSim.g;
+
+          if (heroSim.pauseHold > 0) {
+            heroSim.pauseHold -= dt;
+            if (heroSim.pauseHold <= 0) {
+              if (heroSim.completedPaths.length >= 2) {
+                heroSim.completedPaths.shift();
+              }
+              heroSim.completedPaths.push({ deg: curDeg, points: heroSim.trail.slice() });
+              heroSim.angleIndex = (heroSim.angleIndex + 1) % heroSim.angles.length;
+              heroSim.t = 0;
+              heroSim.trail = [{ x: 0, y: 0 }];
+              if (heroAngleBadge) {
+                heroAngleBadge.textContent = `Sudut θ = ${heroSim.angles[heroSim.angleIndex]}°`;
+              }
+            }
+          } else {
+            heroSim.t += dt * 1.15;
+            if (heroSim.t >= tTotal) {
+              heroSim.t = tTotal;
+              heroSim.pauseHold = 0.75;
+            }
+            const x = v0x * heroSim.t;
+            const y = Math.max(0, v0y * heroSim.t - 0.5 * heroSim.g * heroSim.t * heroSim.t);
+            heroSim.trail.push({ x, y });
+          }
+
+          drawHeroCanvas();
+        }
+
+        requestAnimationFrame(stepHeroLoop);
+      }
+
+      /* --------------------------------------------------------------------------
+         3. MODUL 02: KALKULATOR GERAK PARABOLA & SIMPAN CATATAN HITUNG
+      -------------------------------------------------------------------------- */
+      const calcV0 = document.getElementById('calcV0');
+      const calcAngle = document.getElementById('calcAngle');
+      const calcG = document.getElementById('calcG');
+      const btnSaveCalcRecord = document.getElementById('btnSaveCalcRecord');
+
+      function computeCalculatorValues() {
+        const v0 = Math.max(0, parseFloat(calcV0 ? calcV0.value : '30') || 0);
+        const deg = Math.min(90, Math.max(0, parseFloat(calcAngle ? calcAngle.value : '45') || 0));
+        const g = Math.max(0.1, parseFloat(calcG ? calcG.value : '10') || 10);
+        const rad = (deg * Math.PI) / 180;
+
+        const v0x = v0 * Math.cos(rad);
+        const v0y = v0 * Math.sin(rad);
+        const tp = v0y / g;
+        const tTotal = 2 * tp;
+        const hMax = (v0y * v0y) / (2 * g);
+        const range = v0x * tTotal;
+
+        const vxyOut = document.getElementById('calcVxyOut');
+        const timeOut = document.getElementById('calcTimeOut');
+        const hmaxOut = document.getElementById('calcHmaxOut');
+        const rangeOut = document.getElementById('calcRangeOut');
+
+        if (vxyOut) vxyOut.textContent = `${v0x.toFixed(2)} m/s | ${v0y.toFixed(2)} m/s`;
+        if (timeOut) timeOut.textContent = `${tp.toFixed(2)} s | ${tTotal.toFixed(2)} s`;
+        if (hmaxOut) hmaxOut.textContent = `${hMax.toFixed(2)} m`;
+        if (rangeOut) rangeOut.textContent = `${range.toFixed(2)} m`;
+
+        return { v0, deg, g, hMax, range };
+      }
+
+      [calcV0, calcAngle, calcG].forEach((input) => {
+        if (input) input.addEventListener('input', computeCalculatorValues);
+      });
+
+      if (btnSaveCalcRecord) {
+        btnSaveCalcRecord.addEventListener('click', () => {
+          const res = computeCalculatorValues();
+          const summary = `v0=${res.v0}m/s, θ=${res.deg}°, g=${res.g} → Hmax=${res.hMax.toFixed(2)}m, R=${res.range.toFixed(2)}m`;
+          saveProgress({ lastCalc: summary });
+          showToast('Catatan Hitung Tersimpan', summary, 'success');
+        });
+      }
+
+      /* --------------------------------------------------------------------------
+         4. MODUL 03: VIRTUAL LAB UTAMA (CANVAS PARABOLA + TARGET KUSTOM)
+      -------------------------------------------------------------------------- */
+      const labCanvas = document.getElementById('parabolaCanvas');
+      const labCtx = labCanvas ? labCanvas.getContext('2d') : null;
+
+      const sliderV0 = document.getElementById('sliderV0');
+      const sliderAngle = document.getElementById('sliderAngle');
+      const selectGravity = document.getElementById('selectGravity');
+      const chkSlowMo = document.getElementById('chkSlowMo');
+      const chkCustomTarget = document.getElementById('chkCustomTarget');
+      const sliderTargetDist = document.getElementById('sliderTargetDist');
+      const targetSliderContainer = document.getElementById('targetSliderContainer');
+
+      const labState = {
+        v0: 30,
+        angleDeg: 45,
+        g: 10,
+        t: 0,
+        running: false,
+        paused: false,
+        landed: false,
+        trail: [],
+        strobePoints: [],
+        lastStrobeT: 0,
+        targetEnabled: false,
+        targetDist: 90,
+        missionMode: null,
+        peakEvaluated: false,
+        lastFrameTime: null
+      };
+
+      function getTheoreticalMetrics() {
+        const rad = (labState.angleDeg * Math.PI) / 180;
+        const v0x = labState.v0 * Math.cos(rad);
+        const v0y = labState.v0 * Math.sin(rad);
+        const tp = v0y / labState.g;
+        const tTotal = 2 * tp;
+        const hMax = (v0y * v0y) / (2 * labState.g);
+        const range = v0x * tTotal;
+        return { rad, v0x, v0y, tp, tTotal, hMax, range };
+      }
+
+      function getInstantaneousState(t) {
+        const { v0x, v0y } = getTheoreticalMetrics();
+        const x = v0x * t;
+        const y = Math.max(0, v0y * t - 0.5 * labState.g * t * t);
+        const vx = v0x;
+        const vy = v0y - labState.g * t;
+        const vTotal = Math.hypot(vx, vy);
+        return { x, y, vx, vy, vTotal };
+      }
+
+      function updateTelemetryUI() {
+        const metrics = getTheoreticalMetrics();
+        const inst = getInstantaneousState(labState.t);
+
+        const elTime = document.getElementById('telTime');
+        const elPos = document.getElementById('telPos');
+        const elVx = document.getElementById('telVx');
+        const elVy = document.getElementById('telVy');
+        const elVTotal = document.getElementById('telVTotal');
+        const elHmax = document.getElementById('telHmax');
+        const elRange = document.getElementById('telRange');
+
+        if (elTime) elTime.textContent = `${labState.t.toFixed(2)} s`;
+        if (elPos) elPos.textContent = `${inst.x.toFixed(1)}, ${inst.y.toFixed(1)} m`;
+        if (elVx) elVx.textContent = `${inst.vx.toFixed(2)} m/s`;
+        if (elVy) elVy.textContent = `${inst.vy.toFixed(2)} m/s`;
+        if (elVTotal) elVTotal.textContent = `${inst.vTotal.toFixed(2)} m/s`;
+        if (elHmax) elHmax.textContent = `${metrics.hMax.toFixed(2)} m`;
+        if (elRange) elRange.textContent = `${metrics.range.toFixed(2)} m`;
+      }
+
+      function drawArrow(ctx, fromX, fromY, toX, toY, color, label) {
+        const dx = toX - fromX;
+        const dy = toY - fromY;
+        const len = Math.hypot(dx, dy);
+        if (len < 4) return;
+
+        const headLen = 8;
+        const angle = Math.atan2(dy, dx);
+
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 2.5;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 6;
+
+        ctx.beginPath();
+        ctx.moveTo(fromX, fromY);
+        ctx.lineTo(toX, toY);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(toX, toY);
+        ctx.lineTo(toX - headLen * Math.cos(angle - Math.PI / 6), toY - headLen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(toX - headLen * Math.cos(angle + Math.PI / 6), toY - headLen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+
+        if (label) {
+          ctx.shadowBlur = 0;
+          ctx.font = '600 11px "IBM Plex Mono", monospace';
+          ctx.fillText(label, toX + 6, toY - 5);
+        }
+        ctx.restore();
+      }
+
+      function drawLabCanvas() {
+        if (!labCanvas || !labCtx) return;
+        const rect = labCanvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        if (w <= 0 || h <= 0) return;
+
+        labCtx.clearRect(0, 0, w, h);
+
+        // Latar Canvas Dark Observatory (#060911)
+        labCtx.fillStyle = '#060911';
+        labCtx.fillRect(0, 0, w, h);
+
+        const padLeft = 48;
+        const padRight = 28;
+        const padTop = 28;
+        const padBottom = 38;
+        const plotW = Math.max(80, w - padLeft - padRight);
+        const plotH = Math.max(80, h - padTop - padBottom);
+
+        const metrics = getTheoreticalMetrics();
+        const maxDistMeters = Math.max(100, metrics.range * 1.15, labState.targetEnabled ? labState.targetDist * 1.18 : 100);
+        const maxHeightMeters = Math.max(50, metrics.hMax * 1.25);
+
+        const scaleX = plotW / maxDistMeters;
+        const scaleY = plotH / maxHeightMeters;
+        const scale = Math.min(scaleX, scaleY);
+
+        const originX = padLeft;
+        const originY = h - padBottom;
+
+        // Kisi sub-divisi presisi tipis
+        const gridStepM = maxDistMeters > 260 ? 50 : maxDistMeters > 130 ? 20 : 10;
+        const subStepM = gridStepM / 5;
+
+        labCtx.strokeStyle = 'rgba(148, 163, 184, 0.05)';
+        labCtx.lineWidth = 0.6;
+        for (let xm = 0; xm * scale <= plotW; xm += subStepM) {
+          const px = originX + xm * scale;
+          labCtx.beginPath();
+          labCtx.moveTo(px, padTop);
+          labCtx.lineTo(px, originY);
+          labCtx.stroke();
+        }
+        for (let ym = subStepM; ym * scale <= plotH; ym += subStepM) {
+          const py = originY - ym * scale;
+          labCtx.beginPath();
+          labCtx.moveTo(originX, py);
+          labCtx.lineTo(w - padRight, py);
+          labCtx.stroke();
+        }
+
+        // Kisi grid utama rgba(148, 163, 184, 0.12) & label skala #94A3B8
+        labCtx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+        labCtx.lineWidth = 1;
+
+        for (let xm = 0; xm * scale <= plotW; xm += gridStepM) {
+          const px = originX + xm * scale;
+          labCtx.beginPath();
+          labCtx.moveTo(px, padTop);
+          labCtx.lineTo(px, originY);
+          labCtx.stroke();
+
+          labCtx.fillStyle = '#94A3B8';
+          labCtx.font = '10px "IBM Plex Mono", monospace';
+          labCtx.textAlign = 'center';
+          labCtx.fillText(`${xm}m`, px, originY + 15);
+        }
+
+        for (let ym = gridStepM; ym * scale <= plotH; ym += gridStepM) {
+          const py = originY - ym * scale;
+          labCtx.beginPath();
+          labCtx.moveTo(originX, py);
+          labCtx.lineTo(w - padRight, py);
+          labCtx.stroke();
+
+          labCtx.fillStyle = '#94A3B8';
+          labCtx.font = '10px "IBM Plex Mono", monospace';
+          labCtx.textAlign = 'right';
+          labCtx.fillText(`${ym}m`, originX - 6, py + 3);
+        }
+
+        // Sumbu Koordinat Utama
+        labCtx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+        labCtx.lineWidth = 1.8;
+        labCtx.beginPath();
+        labCtx.moveTo(originX, padTop);
+        labCtx.lineTo(originX, originY);
+        labCtx.lineTo(w - padRight, originY);
+        labCtx.stroke();
+
+        // Permukaan tanah observatorium
+        labCtx.fillStyle = '#1E293B';
+        labCtx.fillRect(originX, originY, plotW, 5);
+
+        // Target Sasaran Kustom (#FB7185 Coral Rose Red)
+        if (labState.targetEnabled) {
+          const tx = originX + labState.targetDist * scale;
+          const ty = originY;
+
+          labCtx.save();
+          labCtx.shadowColor = '#FB7185';
+          labCtx.shadowBlur = 12;
+          labCtx.fillStyle = '#FB7185';
+          labCtx.beginPath();
+          labCtx.arc(tx, ty, 11, Math.PI, 0);
+          labCtx.fill();
+
+          labCtx.shadowBlur = 0;
+          labCtx.fillStyle = '#060911';
+          labCtx.beginPath();
+          labCtx.arc(tx, ty, 6, Math.PI, 0);
+          labCtx.fill();
+
+          labCtx.fillStyle = '#FB7185';
+          labCtx.beginPath();
+          labCtx.arc(tx, ty, 2.5, Math.PI, 0);
+          labCtx.fill();
+
+          labCtx.font = 'bold 11px "IBM Plex Mono", monospace';
+          labCtx.textAlign = 'center';
+          labCtx.fillText(`TARGET ${labState.targetDist}m`, tx, ty - 15);
+          labCtx.restore();
+        }
+
+        // Kurva Prediksi Putus-Putus Sebelum Meluncur (#38BDF8 Electric Sky Cyan)
+        if (!labState.running && labState.t === 0 && metrics.range > 0) {
+          labCtx.save();
+          labCtx.setLineDash([5, 5]);
+          labCtx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+          labCtx.lineWidth = 1.8;
+          labCtx.beginPath();
+          const steps = 60;
+          for (let i = 0; i <= steps; i++) {
+            const st = (metrics.tTotal * i) / steps;
+            const pt = getInstantaneousState(st);
+            const px = originX + pt.x * scale;
+            const py = originY - pt.y * scale;
+            if (i === 0) labCtx.moveTo(px, py);
+            else labCtx.lineTo(px, py);
+          }
+          labCtx.stroke();
+          labCtx.restore();
+        }
+
+        // Jejak Lintasan Proyektil (#38BDF8 Electric Sky Cyan)
+        if (labState.trail.length > 1) {
+          labCtx.save();
+          labCtx.strokeStyle = '#38BDF8';
+          labCtx.shadowColor = 'rgba(56, 189, 248, 0.6)';
+          labCtx.shadowBlur = 8;
+          labCtx.lineWidth = 2.6;
+          labCtx.beginPath();
+          labState.trail.forEach((pt, idx) => {
+            const px = originX + pt.x * scale;
+            const py = originY - pt.y * scale;
+            if (idx === 0) labCtx.moveTo(px, py);
+            else labCtx.lineTo(px, py);
+          });
+          labCtx.stroke();
+          labCtx.restore();
+        }
+
+        // Titik Jejak Stroboskopik tiap 0.2 detik (#F8FAFC)
+        labState.strobePoints.forEach((pt) => {
+          const px = originX + pt.x * scale;
+          const py = originY - pt.y * scale;
+          labCtx.fillStyle = '#F8FAFC';
+          labCtx.beginPath();
+          labCtx.arc(px, py, 2.8, 0, Math.PI * 2);
+          labCtx.fill();
+        });
+
+        // Laras Peluncur/Meriam (#E2E8F0) & Busur Derajat Biru Cyan Transparan
+        const rad = metrics.rad;
+        const barrelLen = 34;
+        labCtx.save();
+        labCtx.fillStyle = 'rgba(56, 189, 248, 0.12)';
+        labCtx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+        labCtx.lineWidth = 1.5;
+        labCtx.beginPath();
+        labCtx.moveTo(originX, originY);
+        labCtx.arc(originX, originY, 26, -rad, 0);
+        labCtx.closePath();
+        labCtx.fill();
+        labCtx.stroke();
+
+        labCtx.translate(originX, originY);
+        labCtx.rotate(-rad);
+        labCtx.fillStyle = '#E2E8F0';
+        labCtx.fillRect(0, -5, barrelLen, 10);
+        labCtx.fillStyle = '#38BDF8';
+        labCtx.fillRect(barrelLen - 6, -5, 6, 10);
+        labCtx.restore();
+
+        // Posisi Proyektil Saat Ini & Panah Vektor vx (#34D399), vy (#FB7185)
+        const inst = getInstantaneousState(labState.t);
+        const projX = originX + inst.x * scale;
+        const projY = originY - inst.y * scale;
+
+        const vecScale = 1.35;
+        drawArrow(labCtx, projX, projY, projX + inst.vx * vecScale, projY, '#34D399', `vx=${inst.vx.toFixed(1)}`);
+        drawArrow(labCtx, projX, projY, projX, projY - inst.vy * vecScale, '#FB7185', `vy=${inst.vy.toFixed(1)}`);
+
+        // Bola Proyektil Bercahaya
+        labCtx.save();
+        labCtx.shadowColor = '#38BDF8';
+        labCtx.shadowBlur = 12;
+        labCtx.fillStyle = '#38BDF8';
+        labCtx.beginPath();
+        labCtx.arc(projX, projY, 6.5, 0, Math.PI * 2);
+        labCtx.fill();
+        labCtx.strokeStyle = '#F8FAFC';
+        labCtx.lineWidth = 1.8;
+        labCtx.stroke();
+        labCtx.restore();
+      }
+
+      function resizeLabCanvas() {
+        if (!labCanvas) return;
+        const wrapper = document.getElementById('labCanvasWrapper');
+        if (!wrapper) return;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = wrapper.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          labCanvas.width = Math.round(rect.width * dpr);
+          labCanvas.height = Math.round(rect.height * dpr);
+          labCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          drawLabCanvas();
+        }
+      }
+
+      function resetLabSimulation(keepMission = true) {
+        labState.t = 0;
+        labState.running = false;
+        labState.paused = false;
+        labState.landed = false;
+        labState.trail = [{ x: 0, y: 0 }];
+        labState.strobePoints = [{ x: 0, y: 0 }];
+        labState.lastStrobeT = 0;
+        labState.peakEvaluated = false;
+        labState.lastFrameTime = null;
+
+        const pauseLabel = document.getElementById('btnPauseLabel');
+        if (pauseLabel) pauseLabel.textContent = 'Jeda';
+
+        if (!keepMission) {
+          labState.missionMode = null;
+          const banner = document.getElementById('missionBanner');
+          if (banner) banner.classList.add('hidden');
+        }
+
+        updateTelemetryUI();
+        drawLabCanvas();
+      }
+
+      function evaluateLandingOutcome(finalX) {
+        if (labState.targetEnabled) {
+          const diff = Math.abs(finalX - labState.targetDist);
+          if (diff <= 2.5) {
+            showToast(
+              '🎯 Sasaran Tepat Terkena!',
+              `Proyektil mendarat di ${finalX.toFixed(2)} m (selisih ${diff.toFixed(2)} m dari target ${labState.targetDist} m).`,
+              'success'
+            );
+          } else {
+            const status = finalX < labState.targetDist ? 'kurang jauh' : 'terlalu jauh';
+            showToast(
+              'Sasaran Melenceng',
+              `Proyektil mendarat di ${finalX.toFixed(2)} m (${status} ${diff.toFixed(2)} m dari target ${labState.targetDist} m). Sesuaikan v0 atau θ!`,
+              'warning'
+            );
+          }
+        }
+      }
+
+      function stepLabAnimation(timestamp) {
+        if (!labState.running || labState.paused) {
+          labState.lastFrameTime = null;
+          return;
+        }
+
+        if (labState.lastFrameTime === null) {
+          labState.lastFrameTime = timestamp;
+        }
+        const rawDt = Math.min(0.05, (timestamp - labState.lastFrameTime) / 1000);
+        labState.lastFrameTime = timestamp;
+
+        const timeScale = chkSlowMo && chkSlowMo.checked ? 0.3 : 1.0;
+        const dt = rawDt * timeScale;
+        const metrics = getTheoreticalMetrics();
+
+        labState.t += dt;
+        if (labState.t >= metrics.tTotal && metrics.tTotal > 0) {
+          labState.t = metrics.tTotal;
+          labState.running = false;
+          labState.landed = true;
+        }
+
+        const inst = getInstantaneousState(labState.t);
+        labState.trail.push({ x: inst.x, y: inst.y });
+
+        if (labState.t - labState.lastStrobeT >= 0.2) {
+          labState.strobePoints.push({ x: inst.x, y: inst.y });
+          labState.lastStrobeT = labState.t;
+        }
+
+        updateTelemetryUI();
+        drawLabCanvas();
+
+        if (labState.landed) {
+          evaluateLandingOutcome(inst.x);
+        } else {
+          requestAnimationFrame(stepLabAnimation);
+        }
+      }
+
+      if (sliderV0) {
+        sliderV0.addEventListener('input', () => {
+          labState.v0 = parseFloat(sliderV0.value);
+          const disp = document.getElementById('valV0Display');
+          if (disp) disp.textContent = `${labState.v0} m/s`;
+          resetLabSimulation(true);
+        });
+      }
+
+      if (sliderAngle) {
+        sliderAngle.addEventListener('input', () => {
+          labState.angleDeg = parseFloat(sliderAngle.value);
+          const disp = document.getElementById('valAngleDisplay');
+          if (disp) disp.textContent = `${labState.angleDeg}°`;
+          resetLabSimulation(true);
+        });
+      }
+
+      if (selectGravity) {
+        selectGravity.addEventListener('change', () => {
+          labState.g = parseFloat(selectGravity.value);
+          resetLabSimulation(true);
+        });
+      }
+
+      if (chkCustomTarget) {
+        chkCustomTarget.addEventListener('change', () => {
+          labState.targetEnabled = chkCustomTarget.checked;
+          if (targetSliderContainer) {
+            targetSliderContainer.classList.toggle('opacity-50', !labState.targetEnabled);
+            targetSliderContainer.classList.toggle('pointer-events-none', !labState.targetEnabled);
+          }
+          drawLabCanvas();
+        });
+      }
+
+      if (sliderTargetDist) {
+        sliderTargetDist.addEventListener('input', () => {
+          labState.targetDist = parseFloat(sliderTargetDist.value);
+          const disp = document.getElementById('valTargetDistDisplay');
+          if (disp) disp.textContent = `${labState.targetDist} m`;
+          drawLabCanvas();
+        });
+      }
+
+      const btnLaunch = document.getElementById('btnLaunch');
+      const btnPause = document.getElementById('btnPause');
+      const btnResetLab = document.getElementById('btnResetLab');
+
+      if (btnLaunch) {
+        btnLaunch.addEventListener('click', () => {
+          if (labState.landed || labState.t > 0) {
+            resetLabSimulation(true);
+          }
+          if (labState.angleDeg === 0) {
+            showToast('Sudut Elevasi 0°', 'Pada tanah datar dengan θ = 0°, proyektil tidak terangkat ke udara.', 'warning');
+            return;
+          }
+          labState.running = true;
+          labState.paused = false;
+          labState.lastFrameTime = null;
+          requestAnimationFrame(stepLabAnimation);
+        });
+      }
+
+      if (btnPause) {
+        btnPause.addEventListener('click', () => {
+          if (!labState.running) return;
+          labState.paused = !labState.paused;
+          const pauseLabel = document.getElementById('btnPauseLabel');
+          if (pauseLabel) pauseLabel.textContent = labState.paused ? 'Lanjutkan' : 'Jeda';
+
+          if (labState.paused && labState.missionMode === 'peak') {
+            const inst = getInstantaneousState(labState.t);
+            const absVy = Math.abs(inst.vy);
+            if (absVy <= 1.2) {
+              showToast('🏆 Misi Puncak Berhasil!', `Kamu menjeda saat vy = ${inst.vy.toFixed(2)} m/s (mendekati nol di titik tertinggi)!`, 'success');
+            } else {
+              showToast('Belum di Titik Puncak', `Saat ini vy = ${inst.vy.toFixed(2)} m/s. Coba aktifkan Slow-Motion lalu jeda tepat saat vy ≈ 0 m/s.`, 'warning');
+            }
+          }
+
+          if (!labState.paused) {
+            labState.lastFrameTime = null;
+            requestAnimationFrame(stepLabAnimation);
+          }
+        });
+      }
+
+      if (btnResetLab) {
+        btnResetLab.addEventListener('click', () => {
+          resetLabSimulation(false);
+        });
+      }
+
+      // Preset Studi Kasus & Misi Interaktif
+      function applyLabPreset(v0, angle, g, targetOn, targetD, missionType, title, desc) {
+        labState.v0 = v0;
+        labState.angleDeg = angle;
+        labState.g = g;
+        if (sliderV0) sliderV0.value = String(v0);
+        if (sliderAngle) sliderAngle.value = String(angle);
+        if (selectGravity) selectGravity.value = String(g);
+
+        const dispV0 = document.getElementById('valV0Display');
+        const dispAng = document.getElementById('valAngleDisplay');
+        if (dispV0) dispV0.textContent = `${v0} m/s`;
+        if (dispAng) dispAng.textContent = `${angle}°`;
+
+        labState.targetEnabled = targetOn;
+        labState.targetDist = targetD;
+        if (chkCustomTarget) chkCustomTarget.checked = targetOn;
+        if (sliderTargetDist) sliderTargetDist.value = String(targetD);
+        const dispT = document.getElementById('valTargetDistDisplay');
+        if (dispT) dispT.textContent = `${targetD} m`;
+        if (targetSliderContainer) {
+          targetSliderContainer.classList.toggle('opacity-50', !targetOn);
+          targetSliderContainer.classList.toggle('pointer-events-none', !targetOn);
+        }
+
+        labState.missionMode = missionType;
+        const banner = document.getElementById('missionBanner');
+        const mTitle = document.getElementById('missionTitle');
+        const mDesc = document.getElementById('missionDesc');
+        if (banner && mTitle && mDesc) {
+          if (title) {
+            banner.classList.remove('hidden');
+            mTitle.textContent = title;
+            mDesc.textContent = desc;
+          } else {
+            banner.classList.add('hidden');
+          }
+        }
+        resetLabSimulation(true);
+      }
+
+      const btnPreset2 = document.getElementById('btnPresetContoh2');
+      const btnPreset3 = document.getElementById('btnPresetContoh3');
+      const btnMission90 = document.getElementById('btnMissionTarget90');
+      const btnMissionPeak = document.getElementById('btnMissionPeak');
+
+      if (btnPreset2) {
+        btnPreset2.addEventListener('click', () => {
+          applyLabPreset(20, 37, 10, false, 90, null, 'Contoh Soal 2 (Hal. 79):', 'v0 = 20 m/s, θ = 37°, g = 10 m/s² → Hmax = 7,2 m & R = 38,4 m.');
+          showToast('Preset Contoh Soal 2', 'Klik Luncurkan untuk memverifikasi Hmax = 7,2 m dan R = 38,4 m.', 'info');
+        });
+      }
+      if (btnPreset3) {
+        btnPreset3.addEventListener('click', () => {
+          applyLabPreset(40, 30, 10, false, 90, null, 'Contoh Soal 3 (Hal. 79):', 'v0 = 40 m/s, θ = 30°, g = 10 m/s² → Hmax = 20 m & R = 138,56 m.');
+          showToast('Preset Contoh Soal 3', 'Klik Luncurkan untuk mengamati lintasan sudut elevasi 30°.', 'info');
+        });
+      }
+      if (btnMission90) {
+        btnMission90.addEventListener('click', () => {
+          applyLabPreset(25, 35, 10, true, 90, 'target90', 'Misi 1 (Target 90m):', 'Atur kombinasi v0 dan sudut θ agar proyektil jatuh tepat di sasaran 90 meter!');
+          showToast('Misi 1 Aktif', 'Target sasaran ditempatkan pada jarak 90 m. Atur v0 dan sudut θ lalu luncurkan!', 'info');
+        });
+      }
+      if (btnMissionPeak) {
+        btnMissionPeak.addEventListener('click', () => {
+          applyLabPreset(35, 50, 10, false, 90, 'peak', 'Misi 2 (Titik Puncak):', 'Luncurkan proyektil lalu tekan tombol Jeda tepat saat vy = 0 m/s!');
+          if (chkSlowMo) chkSlowMo.checked = true;
+          showToast('Misi 2 Aktif', 'Slow-Motion diaktifkan agar kamu mudah menjeda tepat di titik puncak (vy = 0).', 'info');
+        });
+      }
+
+      /* --------------------------------------------------------------------------
+         5. MODUL 04: EKSPERIMEN KOIN JATUH (AKTIVITAS 2.7 BUKU SISWA)
+      -------------------------------------------------------------------------- */
+      const coinCanvas = document.getElementById('coinCanvas');
+      const coinCtx = coinCanvas ? coinCanvas.getContext('2d') : null;
+      const sliderCoinHeight = document.getElementById('sliderCoinHeight');
+      const sliderCoinVx = document.getElementById('sliderCoinVx');
+
+      const coinState = {
+        h: 1.8,
+        vx: 3.5,
+        g: 10,
+        t: 0,
+        running: false,
+        landed: false,
+        lastFrameTime: null,
+        trailB: []
+      };
+
+      function drawCoinCanvas() {
+        if (!coinCanvas || !coinCtx) return;
+        const rect = coinCanvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        if (w <= 0 || h <= 0) return;
+
+        coinCtx.clearRect(0, 0, w, h);
+        coinCtx.fillStyle = '#060911';
+        coinCtx.fillRect(0, 0, w, h);
+
+        const floorY = h - 36;
+        const topMargin = 34;
+        const maxTableM = 5.5;
+        const scaleY = (floorY - topMargin) / maxTableM;
+        const tableTopY = floorY - coinState.h * scaleY;
+        const tableEdgeX = Math.min(150, w * 0.26);
+        const maxRangeB = 10 * Math.sqrt((2 * 5.0) / coinState.g);
+        const scaleX = Math.max(24, (w - tableEdgeX - 45) / maxRangeB);
+
+        // Kisi Sub-divisi Tipis
+        coinCtx.strokeStyle = 'rgba(148, 163, 184, 0.05)';
+        coinCtx.lineWidth = 0.6;
+        for (let m = 0; m <= 5.4; m += 0.2) {
+          const py = floorY - m * scaleY;
+          coinCtx.beginPath();
+          coinCtx.moveTo(35, py);
+          coinCtx.lineTo(w - 20, py);
+          coinCtx.stroke();
+        }
+        for (let gx = 35; gx <= w - 20; gx += 20) {
+          coinCtx.beginPath();
+          coinCtx.moveTo(gx, topMargin - 10);
+          coinCtx.lineTo(gx, floorY);
+          coinCtx.stroke();
+        }
+
+        // Kisi Latar Utama
+        coinCtx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+        coinCtx.lineWidth = 1;
+        for (let m = 0; m <= 5; m++) {
+          const py = floorY - m * scaleY;
+          coinCtx.beginPath();
+          coinCtx.moveTo(35, py);
+          coinCtx.lineTo(w - 20, py);
+          coinCtx.stroke();
+
+          coinCtx.fillStyle = '#94A3B8';
+          coinCtx.font = '10px "IBM Plex Mono", monospace';
+          coinCtx.textAlign = 'right';
+          coinCtx.fillText(`${m}m`, 30, py + 3);
+        }
+
+        // Lantai & Meja Praktikum Dark Observatory
+        coinCtx.fillStyle = '#1E293B';
+        coinCtx.fillRect(35, floorY, w - 55, 6);
+
+        coinCtx.fillStyle = '#38BDF8';
+        coinCtx.fillRect(35, tableTopY, tableEdgeX - 35, 9);
+        coinCtx.fillStyle = '#334155';
+        coinCtx.fillRect(tableEdgeX - 18, tableTopY + 9, 12, floorY - (tableTopY + 9));
+
+        const tMax = Math.sqrt((2 * coinState.h) / coinState.g);
+        const curT = Math.min(coinState.t, tMax);
+        const dropM = 0.5 * coinState.g * curT * curT;
+        const coinY = Math.min(floorY - 7, tableTopY + dropM * scaleY);
+
+        const coinAX = tableEdgeX + 14;
+        const coinBX = tableEdgeX + 14 + coinState.vx * curT * scaleX;
+
+        // Garis bantu horizontal sinkron ketinggian yA = yB (#34D399 Bright Emerald)
+        if (curT > 0) {
+          coinCtx.save();
+          coinCtx.setLineDash([4, 4]);
+          coinCtx.strokeStyle = '#34D399';
+          coinCtx.lineWidth = 1.5;
+          coinCtx.beginPath();
+          coinCtx.moveTo(coinAX, coinY);
+          coinCtx.lineTo(coinBX, coinY);
+          coinCtx.stroke();
+          coinCtx.restore();
+        }
+
+        // Jejak lintasan Koin B (#38BDF8 Electric Sky Cyan)
+        if (coinState.trailB.length > 1) {
+          coinCtx.save();
+          coinCtx.strokeStyle = '#38BDF8';
+          coinCtx.shadowColor = 'rgba(56, 189, 248, 0.5)';
+          coinCtx.shadowBlur = 6;
+          coinCtx.lineWidth = 2.2;
+          coinCtx.beginPath();
+          coinState.trailB.forEach((pt, idx) => {
+            if (idx === 0) coinCtx.moveTo(pt.x, pt.y);
+            else coinCtx.lineTo(pt.x, pt.y);
+          });
+          coinCtx.stroke();
+          coinCtx.restore();
+        }
+
+        // Koin A (Amber Gold - Jatuh Bebas)
+        coinCtx.save();
+        coinCtx.shadowColor = '#FBBF24';
+        coinCtx.shadowBlur = 10;
+        coinCtx.fillStyle = '#FBBF24';
+        coinCtx.beginPath();
+        coinCtx.arc(coinAX, coinY, 7, 0, Math.PI * 2);
+        coinCtx.fill();
+        coinCtx.shadowBlur = 0;
+        coinCtx.fillStyle = '#F8FAFC';
+        coinCtx.font = 'bold 11px "IBM Plex Mono", monospace';
+        coinCtx.textAlign = 'center';
+        coinCtx.fillText('A', coinAX, coinY - 11);
+        coinCtx.restore();
+
+        // Koin B (Electric Sky Cyan - Setengah Parabola)
+        coinCtx.save();
+        coinCtx.shadowColor = '#38BDF8';
+        coinCtx.shadowBlur = 10;
+        coinCtx.fillStyle = '#38BDF8';
+        coinCtx.beginPath();
+        coinCtx.arc(coinBX, coinY, 7, 0, Math.PI * 2);
+        coinCtx.fill();
+        coinCtx.shadowBlur = 0;
+        coinCtx.fillStyle = '#F8FAFC';
+        coinCtx.font = 'bold 11px "IBM Plex Mono", monospace';
+        coinCtx.textAlign = 'center';
+        coinCtx.fillText('B', coinBX, coinY - 11);
+        coinCtx.restore();
+
+        // Efek visual KLIK! saat mendarat bersamaan (#FB7185 Coral Rose Red)
+        if (coinState.landed) {
+          coinCtx.save();
+          coinCtx.shadowColor = '#FB7185';
+          coinCtx.shadowBlur = 8;
+          coinCtx.fillStyle = '#FB7185';
+          coinCtx.font = 'bold 13px "Space Grotesk", sans-serif';
+          coinCtx.textAlign = 'center';
+          coinCtx.fillText('KLIK! (Mendarat Bersamaan)', (coinAX + coinBX) / 2, floorY - 22);
+          coinCtx.restore();
+        }
+      }
+
+      function updateCoinReadout() {
+        const tMax = Math.sqrt((2 * coinState.h) / coinState.g);
+        const curT = Math.min(coinState.t, tMax);
+        const distB = coinState.vx * curT;
+
+        const elTA = document.getElementById('coinTimeA');
+        const elTB = document.getElementById('coinTimeB');
+        const elDist = document.getElementById('coinDistB');
+
+        if (elTA) elTA.textContent = `${curT.toFixed(2)} s`;
+        if (elTB) elTB.textContent = `${curT.toFixed(2)} s`;
+        if (elDist) elDist.textContent = `${distB.toFixed(2)} m`;
+      }
+
+      function resizeCoinCanvas() {
+        if (!coinCanvas) return;
+        const wrapper = document.getElementById('coinCanvasWrapper');
+        if (!wrapper) return;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = wrapper.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          coinCanvas.width = Math.round(rect.width * dpr);
+          coinCanvas.height = Math.round(rect.height * dpr);
+          coinCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          drawCoinCanvas();
+        }
+      }
+
+      function resetCoinSimulation() {
+        coinState.t = 0;
+        coinState.running = false;
+        coinState.landed = false;
+        coinState.lastFrameTime = null;
+        coinState.trailB = [];
+
+        const statusEl = document.getElementById('coinStatusText');
+        if (statusEl) statusEl.textContent = 'Status: Siap di tepi meja';
+
+        updateCoinReadout();
+        drawCoinCanvas();
+      }
+
+      function stepCoinAnimation(timestamp) {
+        if (!coinState.running) return;
+        if (coinState.lastFrameTime === null) coinState.lastFrameTime = timestamp;
+        const dt = Math.min(0.04, (timestamp - coinState.lastFrameTime) / 1000);
+        coinState.lastFrameTime = timestamp;
+
+        const tMax = Math.sqrt((2 * coinState.h) / coinState.g);
+        coinState.t += dt;
+
+        if (coinState.t >= tMax) {
+          coinState.t = tMax;
+          coinState.running = false;
+          coinState.landed = true;
+          const statusEl = document.getElementById('coinStatusText');
+          if (statusEl) statusEl.textContent = `Selesai: tA = tB = ${tMax.toFixed(2)} s`;
+        }
+
+        const rect = coinCanvas.getBoundingClientRect();
+        const floorY = rect.height - 36;
+        const topMargin = 34;
+        const scaleY = (floorY - topMargin) / 5.5;
+        const tableTopY = floorY - coinState.h * scaleY;
+        const tableEdgeX = Math.min(150, rect.width * 0.26);
+        const maxRangeB = 10 * Math.sqrt((2 * 5.0) / coinState.g);
+        const scaleX = Math.max(24, (rect.width - tableEdgeX - 45) / maxRangeB);
+
+        const curY = Math.min(floorY - 7, tableTopY + 0.5 * coinState.g * coinState.t * coinState.t * scaleY);
+        const curBX = tableEdgeX + 14 + coinState.vx * coinState.t * scaleX;
+        coinState.trailB.push({ x: curBX, y: curY });
+
+        updateCoinReadout();
+        drawCoinCanvas();
+
+        if (coinState.running) {
+          requestAnimationFrame(stepCoinAnimation);
+        }
+      }
+
+      if (sliderCoinHeight) {
+        sliderCoinHeight.addEventListener('input', () => {
+          coinState.h = parseFloat(sliderCoinHeight.value);
+          const lbl = document.getElementById('coinHeightVal');
+          if (lbl) lbl.textContent = `${coinState.h.toFixed(1)} m`;
+          resetCoinSimulation();
+        });
+      }
+
+      if (sliderCoinVx) {
+        sliderCoinVx.addEventListener('input', () => {
+          coinState.vx = parseFloat(sliderCoinVx.value);
+          const lbl = document.getElementById('coinVxVal');
+          if (lbl) lbl.textContent = `${coinState.vx.toFixed(1)} m/s`;
+          resetCoinSimulation();
+        });
+      }
+
+      const btnDropCoins = document.getElementById('btnDropCoins');
+      const btnResetCoins = document.getElementById('btnResetCoins');
+
+      if (btnDropCoins) {
+        btnDropCoins.addEventListener('click', () => {
+          resetCoinSimulation();
+          coinState.running = true;
+          const statusEl = document.getElementById('coinStatusText');
+          if (statusEl) statusEl.textContent = 'Status: Kedua koin sedang jatuh...';
+          requestAnimationFrame(stepCoinAnimation);
+        });
+      }
+
+      if (btnResetCoins) {
+        btnResetCoins.addEventListener('click', resetCoinSimulation);
+      }
+
+      /* --------------------------------------------------------------------------
+         6. MODUL 05: KUIS EVALUASI MANDIRI + ANTI-KECURANGAN & BUKTI VERIFIKASI
+      -------------------------------------------------------------------------- */
+      const QUIZ_BANK = [
+        {
+          id: 'Q1',
+          qHtml: 'Pada gerak parabola dengan mengabaikan gesekan udara, komponen kecepatan arah horizontal (v<sub>x</sub>) bersifat...',
+          optionsHtml: [
+            'Konstan sepanjang lintasan karena tidak ada percepatan horizontal (a<sub>x</sub> = 0)',
+            'Berkurang secara teratur hingga bernilai nol di titik puncak',
+            'Bertambah cepat secara beraturan akibat pengaruh gravitasi',
+            'Berubah arah menjadi ke bawah setelah melewati titik puncak'
+          ],
+          correctIndex: 0,
+          explanationHtml: 'Sumbu horizontal merupakan Gerak Lurus Beraturan (GLB) dengan a<sub>x</sub> = 0 sehingga v<sub>x</sub> = v<sub>0</sub> cos θ selalu tetap.'
+        },
+        {
+          id: 'Q2',
+          qHtml: 'Sebuah peluru ditembakkan dengan kecepatan awal 40 m/s dan sudut elevasi 30° (g = 10 m/s<sup>2</sup>). Tinggi maksimum yang dicapai peluru adalah...',
+          optionsHtml: [
+            '20 meter',
+            '40 meter',
+            '80 meter',
+            '10 meter'
+          ],
+          correctIndex: 0,
+          explanationHtml: 'H<sub>max</sub> = (v<sub>0</sub><sup>2</sup> · sin<sup>2</sup> 30°) / (2g) = (1600 · 0,25) / 20 = 400 / 20 = 20 meter.'
+        },
+        {
+          id: 'Q3',
+          qHtml: 'Pada titik tertinggi (titik puncak) lintasan gerak parabola, pernyataan yang tepat mengenai kecepatan benda adalah...',
+          optionsHtml: [
+            'Kecepatan vertikal v<sub>y</sub> = 0, sedangkan kecepatan total sama dengan v<sub>x</sub>',
+            'Kecepatan total benda sama dengan nol (benda berhenti sesaat)',
+            'Kecepatan horizontal v<sub>x</sub> = 0 dan kecepatan vertikal maksimum',
+            'Percepatan gravitasi pada benda bernilai nol'
+          ],
+          correctIndex: 0,
+          explanationHtml: 'Di titik puncak benda berhenti naik sesaat sehingga v<sub>y</sub> = 0, namun masih bergerak mendatar dengan kecepatan v = v<sub>x</sub> = v<sub>0</sub> cos θ.'
+        },
+        {
+          id: 'Q4',
+          qHtml: 'Untuk menghasilkan jangkauan mendatar terjauh (R maksimum) pada permukaan tanah datar dengan kecepatan awal tetap, sudut elevasi tembakan harus sebesar...',
+          optionsHtml: [
+            '45°',
+            '30°',
+            '60°',
+            '90°'
+          ],
+          correctIndex: 0,
+          explanationHtml: 'R = (v<sub>0</sub><sup>2</sup> sin 2θ)/g mencapai nilai maksimum saat sin 2θ = 1, yaitu 2θ = 90° atau θ = 45°.'
+        },
+        {
+          id: 'Q5',
+          qHtml: 'Koin A dijatuhkan bebas dari tepi meja setinggi h, bersamaan dengan Koin B yang didorong mendatar dari meja yang sama. Jika gesekan udara diabaikan, maka...',
+          optionsHtml: [
+            'Koin A dan Koin B menyentuh lantai pada waktu yang bersamaan',
+            'Koin A menyentuh lantai lebih dahulu karena lintasannya lebih pendek',
+            'Koin B menyentuh lantai lebih dahulu karena memiliki kecepatan awal',
+            'Waktu jatuh bergantung pada massa masing-masing koin'
+          ],
+          correctIndex: 0,
+          explanationHtml: 'Gerak vertikal kedua koin sama-sama jatuh bebas dengan v<sub>0y</sub> = 0 dari ketinggian h, sehingga waktu jatuhnya sama: t = √(2h/g).'
+        }
+      ];
+
+      function cryptoShuffle(array) {
+        const copy = array.slice();
+        const randBuf = new Uint32Array(copy.length);
+        crypto.getRandomValues(randBuf);
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = randBuf[i] % (i + 1);
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function computeFNV1aChecksum(inputStr) {
+        let hash = 0x811c9dc5;
+        for (let i = 0; i < inputStr.length; i++) {
+          hash ^= inputStr.charCodeAt(i);
+          hash = Math.imul(hash, 0x01000193);
+        }
+        const hex = (hash >>> 0).toString(16).toUpperCase().padStart(8, '0');
+        return `RF11-${hex.slice(0, 4)}-${hex.slice(4, 8)}`;
+      }
+
+      const quizSessionState = {
+        active: false,
+        submitted: false,
+        sessionId: '',
+        deviceId: getOrCreateDeviceId(),
+        studentName: '',
+        studentClass: '',
+        endpointUrl: '',
+        attemptNumber: 1,
+        startedAtMs: 0,
+        startedAtISO: '',
+        tabSwitchCount: 0,
+        timerInterval: null,
+        randomizedQuestions: [],
+        selectedAnswers: {},
+        lastReceiptText: ''
+      };
+
+      function formatDurationSec(totalSec) {
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      function formatLocalTime(isoStr) {
+        try {
+          const d = new Date(isoStr);
+          return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        } catch (e) {
+          return isoStr;
+        }
+      }
+
+      function renderQuizHistoryTable() {
+        const tbody = document.getElementById('quizHistoryTableBody');
+        const countBadge = document.getElementById('historyCountBadge');
+        const attempts = loadQuizAttempts();
+
+        if (countBadge) {
+          countBadge.textContent = `${attempts.length} Percobaan Tercatat`;
+        }
+        if (!tbody) return;
+
+        tbody.textContent = '';
+        if (attempts.length === 0) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 7;
+          td.className = 'p-4 text-center text-[#94A3B8] font-sans';
+          td.textContent = 'Belum ada riwayat percobaan kuis pada perangkat ini.';
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        attempts.slice().reverse().forEach((rec) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-800/50 transition-colors';
+
+          const cells = [
+            `#${rec.attemptNumber}`,
+            `${rec.studentName} (${rec.studentClass})`,
+            formatLocalTime(rec.submittedAt),
+            `${rec.durationFormatted} • Tab ${rec.tabSwitchCount}x`,
+            `${rec.score}/100`,
+            rec.perQuestionSummary,
+            rec.verificationCode
+          ];
+
+          cells.forEach((val, idx) => {
+            const td = document.createElement('td');
+            td.className = idx === 4 ? 'p-3 font-bold text-[#38BDF8]' : idx === 6 ? 'p-3 text-[#34D399]' : 'p-3';
+            td.textContent = val;
+            tr.appendChild(td);
+          });
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderRandomizedQuizUI() {
+        const container = document.getElementById('quizContainer');
+        if (!container) return;
+        container.textContent = '';
+
+        quizSessionState.randomizedQuestions.forEach((item, qIdx) => {
+          const card = document.createElement('div');
+          card.className = 'hub-card p-5 space-y-3';
+
+          const headerRow = document.createElement('div');
+          headerRow.className = 'flex items-start justify-between gap-2';
+
+          const questionEl = document.createElement('p');
+          questionEl.className = 'text-sm sm:text-base font-bold text-[#F8FAFC] leading-relaxed max-w-[75ch]';
+          questionEl.innerHTML = `${qIdx + 1}. ${item.qHtml}`;
+
+          const statusPill = document.createElement('span');
+          statusPill.id = `quiz-q-status-${qIdx}`;
+          statusPill.className = 'shrink-0 px-2.5 py-0.5 rounded-full font-mono text-[11px] bg-[#090D16] text-[#94A3B8] border border-slate-800';
+          statusPill.textContent = 'Belum dijawab';
+
+          headerRow.appendChild(questionEl);
+          headerRow.appendChild(statusPill);
+          card.appendChild(headerRow);
+
+          const optionsList = document.createElement('div');
+          optionsList.className = 'space-y-2';
+
+          item.optionsHtml.forEach((optHtml, optIdx) => {
+            const label = document.createElement('label');
+            label.className = 'quiz-option-label flex items-start gap-3 p-3 rounded-xl border border-slate-800 bg-[#090D16]/70 hover:bg-slate-800/70 hover:border-[#38BDF8]/40 cursor-pointer transition active:scale-95 transition-transform text-sm text-[#94A3B8] hover:text-[#F8FAFC]';
+
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = `quiz_q_${qIdx}`;
+            radio.value = String(optIdx);
+            radio.className = 'mt-0.5 w-4 h-4 accent-[#38BDF8]';
+
+            radio.addEventListener('change', () => {
+              if (quizSessionState.submitted) return;
+              quizSessionState.selectedAnswers[qIdx] = optIdx;
+              statusPill.textContent = `Dipilih: ${String.fromCharCode(65 + optIdx)}`;
+              statusPill.className = 'shrink-0 px-2.5 py-0.5 rounded-full font-mono text-[11px] bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 font-semibold';
+
+              const answeredCount = Object.keys(quizSessionState.selectedAnswers).length;
+              const counterEl = document.getElementById('activeAnsweredCounter');
+              if (counterEl) {
+                counterEl.textContent = `Terjawab: ${answeredCount} / ${quizSessionState.randomizedQuestions.length}`;
+              }
+            });
+
+            const textSpan = document.createElement('span');
+            textSpan.innerHTML = `${String.fromCharCode(65 + optIdx)}. ${optHtml}`;
+
+            label.appendChild(radio);
+            label.appendChild(textSpan);
+            optionsList.appendChild(label);
+          });
+
+          const feedbackEl = document.createElement('div');
+          feedbackEl.id = `quiz-feedback-${qIdx}`;
+          feedbackEl.className = 'hidden text-xs p-3 rounded-xl font-medium leading-relaxed';
+
+          card.appendChild(optionsList);
+          card.appendChild(feedbackEl);
+          container.appendChild(card);
+        });
+      }
+
+      function startNewQuizSession() {
+        const nameInput = document.getElementById('quizStudentName');
+        const classInput = document.getElementById('quizStudentClass');
+        const endpointInput = document.getElementById('quizEndpointUrl');
+
+        const sName = nameInput ? nameInput.value.trim() : '';
+        const sClass = classInput ? classInput.value.trim() : '';
+        const epUrl = endpointInput ? endpointInput.value.trim() : '';
+
+        if (!sName || !sClass) {
+          showToast('Identitas Diperlukan', 'Isi Nama Lengkap dan Kelas terlebih dahulu sebelum memulai kuis.', 'warning');
+          return;
+        }
+
+        try {
+          localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({ name: sName, cls: sClass }));
+          if (epUrl) localStorage.setItem(ENDPOINT_STORAGE_KEY, epUrl);
+        } catch (e) {
+          // Abaikan error penyimpanan
+        }
+
+        const pastAttempts = loadQuizAttempts();
+        const attemptNum = pastAttempts.length + 1;
+
+        const randBytes = new Uint8Array(3);
+        crypto.getRandomValues(randBytes);
+        const sessHex = Array.from(randBytes, (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+
+        // Acak urutan soal dan urutan opsi jawaban secara kriptografis
+        const shuffledQs = cryptoShuffle(QUIZ_BANK).map((item) => {
+          const indexedOpts = item.optionsHtml.map((html, idx) => ({
+            html,
+            isCorrect: idx === item.correctIndex
+          }));
+          const shuffledOpts = cryptoShuffle(indexedOpts);
+          const newCorrectIdx = shuffledOpts.findIndex((o) => o.isCorrect);
+          return {
+            id: item.id,
+            qHtml: item.qHtml,
+            optionsHtml: shuffledOpts.map((o) => o.html),
+            correctIndex: newCorrectIdx,
+            explanationHtml: item.explanationHtml
+          };
+        });
+
+        quizSessionState.active = true;
+        quizSessionState.submitted = false;
+        quizSessionState.sessionId = `QZ-${sessHex}`;
+        quizSessionState.studentName = sName;
+        quizSessionState.studentClass = sClass;
+        quizSessionState.endpointUrl = epUrl;
+        quizSessionState.attemptNumber = attemptNum;
+        quizSessionState.startedAtMs = Date.now();
+        quizSessionState.startedAtISO = new Date().toISOString();
+        quizSessionState.tabSwitchCount = 0;
+        quizSessionState.randomizedQuestions = shuffledQs;
+        quizSessionState.selectedAnswers = {};
+
+        const gateCard = document.getElementById('quizGateCard');
+        const activeArea = document.getElementById('quizActiveArea');
+        const receiptCard = document.getElementById('quizReceiptCard');
+        const resultBox = document.getElementById('quizResultBox');
+
+        if (gateCard) gateCard.classList.add('hidden');
+        if (activeArea) activeArea.classList.remove('hidden');
+        if (receiptCard) receiptCard.classList.add('hidden');
+        if (resultBox) resultBox.classList.add('hidden');
+
+        const lblSess = document.getElementById('activeSessionIdLabel');
+        const lblStud = document.getElementById('activeStudentLabel');
+        const lblAtt = document.getElementById('activeAttemptLabel');
+        const lblCount = document.getElementById('activeAnsweredCounter');
+        const lblTab = document.getElementById('activeTabSwitchBadge');
+        const lblTimer = document.getElementById('activeTimerDisplay');
+
+        if (lblSess) lblSess.textContent = `SESI: ${quizSessionState.sessionId}`;
+        if (lblStud) lblStud.textContent = `${sName} (${sClass})`;
+        if (lblAtt) lblAtt.textContent = `Percobaan ke-${attemptNum}`;
+        if (lblCount) lblCount.textContent = `Terjawab: 0 / ${shuffledQs.length}`;
+        if (lblTab) lblTab.textContent = 'Pindah Tab: 0x';
+        if (lblTimer) lblTimer.textContent = '⏱️ 00:00';
+
+        renderRandomizedQuizUI();
+
+        if (quizSessionState.timerInterval) clearInterval(quizSessionState.timerInterval);
+        quizSessionState.timerInterval = setInterval(() => {
+          if (!quizSessionState.active || quizSessionState.submitted) return;
+          const elapsedSec = Math.floor((Date.now() - quizSessionState.startedAtMs) / 1000);
+          if (lblTimer) lblTimer.textContent = `⏱️ ${formatDurationSec(elapsedSec)}`;
+        }, 1000);
+
+        showToast('Sesi Kuis Dimulai', `Soal dan pilihan jawaban telah diacak unik untuk ${sName}. Selamat mengerjakan!`, 'info');
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && quizSessionState.active && !quizSessionState.submitted) {
+          quizSessionState.tabSwitchCount += 1;
+          const lblTab = document.getElementById('activeTabSwitchBadge');
+          if (lblTab) {
+            lblTab.textContent = `Pindah Tab: ${quizSessionState.tabSwitchCount}x`;
+          }
+        }
+      });
+
+      async function sendAttemptToEndpoint(url, payload) {
+        let supabaseSaved = false;
+
+        // 1. Kirim otomatis ke Supabase jika kredensial sudah dikonfigurasi
+        if (SUPABASE_URL && !SUPABASE_URL.includes('YOUR_PROJECT_ID') && SUPABASE_ANON_KEY) {
+          try {
+            const sbRes = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/quiz_attempts`, {
+              method: 'POST',
+              headers: {
+                apikey: SUPABASE_ANON_KEY,
+                Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                'Content-Type': 'application/json',
+                Prefer: 'return=minimal'
+              },
+              body: JSON.stringify({
+                device_id: payload.deviceId,
+                session_id: payload.sessionId,
+                student_name: payload.studentName,
+                student_class: payload.studentClass,
+                attempt_number: payload.attemptNumber,
+                score: payload.score,
+                duration_sec: payload.durationSec,
+                tab_switch_count: payload.tabSwitchCount,
+                per_question_summary: payload.perQuestionSummary,
+                submitted_at: payload.submittedAt,
+                verification_code: payload.verificationCode
+              })
+            });
+            if (sbRes.ok) supabaseSaved = true;
+          } catch (e) {
+            supabaseSaved = false;
+          }
+        }
+
+        // 2. Dukungan tambahan jika siswa/guru mengisi URL endpoint kustom
+        if (!url) {
+          return supabaseSaved ? 'Tersimpan di Cloud Supabase' : 'Tersimpan Lokal';
+        }
+        try {
+          const parsedUrl = new URL(url);
+          if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
+            return supabaseSaved ? 'Tersimpan di Cloud Supabase' : 'URL Tidak Valid';
+          }
+          await fetch(parsedUrl.toString(), {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          return supabaseSaved ? 'Tersimpan di Supabase & Endpoint' : 'Terkirim ke Endpoint';
+        } catch (err) {
+          return supabaseSaved ? 'Tersimpan di Cloud Supabase' : 'Gagal Kirim (Tersimpan Lokal)';
+        }
+      }
+
+      async function submitActiveQuiz() {
+        if (!quizSessionState.active || quizSessionState.submitted) {
+          showToast('Sesi Sudah Dikumpulkan', 'Klik Ulangi Kuis jika ingin memulai sesi baru.', 'info');
+          return;
+        }
+
+        const totalQ = quizSessionState.randomizedQuestions.length;
+        const answeredCount = Object.keys(quizSessionState.selectedAnswers).length;
+        if (answeredCount < totalQ) {
+          showToast('Jawaban Belum Lengkap', `Baru ${answeredCount} dari ${totalQ} soal terjawab. Lengkapi semua soal sebelum mengumpulkan.`, 'warning');
+          return;
+        }
+
+        quizSessionState.submitted = true;
+        if (quizSessionState.timerInterval) {
+          clearInterval(quizSessionState.timerInterval);
+          quizSessionState.timerInterval = null;
+        }
+
+        // Kunci seluruh opsi jawaban & tampilkan pembahasan
+        let correctCount = 0;
+        const perQMarkers = [];
+
+        quizSessionState.randomizedQuestions.forEach((item, qIdx) => {
+          const chosen = quizSessionState.selectedAnswers[qIdx];
+          const isCorrect = chosen === item.correctIndex;
+          if (isCorrect) correctCount += 1;
+          perQMarkers.push(`${item.id}:${isCorrect ? '✓' : '✗'}`);
+
+          const radios = document.querySelectorAll(`input[name="quiz_q_${qIdx}"]`);
+          radios.forEach((r) => {
+            r.disabled = true;
+          });
+
+          const fbEl = document.getElementById(`quiz-feedback-${qIdx}`);
+          if (fbEl) {
+            fbEl.classList.remove('hidden');
+            if (isCorrect) {
+              fbEl.className = 'text-xs p-3 rounded-xl font-medium leading-relaxed bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/35';
+              fbEl.innerHTML = `✅ Jawaban Benar! ${item.explanationHtml}`;
+            } else {
+              const rightLetter = String.fromCharCode(65 + item.correctIndex);
+              fbEl.className = 'text-xs p-3 rounded-xl font-medium leading-relaxed bg-[#FB7185]/15 text-[#FB7185] border border-[#FB7185]/35';
+              fbEl.innerHTML = `❌ Kurang Tepat. Kunci: ${rightLetter}. ${item.explanationHtml}`;
+            }
+          }
+        });
+
+        const score = Math.round((correctCount / totalQ) * 100);
+        const submittedAtISO = new Date().toISOString();
+        const durationSec = Math.max(1, Math.floor((Date.now() - quizSessionState.startedAtMs) / 1000));
+        const durationFormatted = formatDurationSec(durationSec);
+        const perQuestionSummary = perQMarkers.join(' | ');
+
+        const rawSignature = [
+          quizSessionState.deviceId,
+          quizSessionState.sessionId,
+          quizSessionState.studentName,
+          quizSessionState.studentClass,
+          quizSessionState.attemptNumber,
+          score,
+          durationSec,
+          quizSessionState.tabSwitchCount,
+          perQuestionSummary,
+          submittedAtISO
+        ].join('|');
+
+        const verificationCode = computeFNV1aChecksum(rawSignature);
+        const syncStatus = await sendAttemptToEndpoint(quizSessionState.endpointUrl, {
+          deviceId: quizSessionState.deviceId,
+          sessionId: quizSessionState.sessionId,
+          studentName: quizSessionState.studentName,
+          studentClass: quizSessionState.studentClass,
+          attemptNumber: quizSessionState.attemptNumber,
+          score,
+          durationSec,
+          tabSwitchCount: quizSessionState.tabSwitchCount,
+          perQuestionSummary,
+          submittedAt: submittedAtISO,
+          verificationCode
+        });
+
+        const attemptRecord = {
+          deviceId: quizSessionState.deviceId,
+          sessionId: quizSessionState.sessionId,
+          studentName: quizSessionState.studentName,
+          studentClass: quizSessionState.studentClass,
+          attemptNumber: quizSessionState.attemptNumber,
+          score,
+          durationSec,
+          durationFormatted,
+          tabSwitchCount: quizSessionState.tabSwitchCount,
+          perQuestionSummary,
+          startedAt: quizSessionState.startedAtISO,
+          submittedAt: submittedAtISO,
+          verificationCode,
+          syncStatus
+        };
+
+        saveQuizAttemptRecord(attemptRecord);
+
+        const prevProgress = loadProgress();
+        const newBest = prevProgress.bestScore === null ? score : Math.max(prevProgress.bestScore, score);
+        saveProgress({
+          bestScore: newBest,
+          lastScore: score,
+          attemptCount: quizSessionState.attemptNumber
+        });
+
+        // Tampilkan Kartu Bukti Hasil Resmi
+        const receiptCard = document.getElementById('quizReceiptCard');
+        if (receiptCard) receiptCard.classList.remove('hidden');
+
+        const elTitle = document.getElementById('receiptStudentTitle');
+        const elMeta = document.getElementById('receiptSessionMeta');
+        const elScoreBig = document.getElementById('receiptScoreBig');
+        const elAttBadge = document.getElementById('receiptAttemptBadge');
+        const elStart = document.getElementById('receiptStartTime');
+        const elEnd = document.getElementById('receiptEndTime');
+        const elDurTab = document.getElementById('receiptDurationTab');
+        const elSync = document.getElementById('receiptSyncStatus');
+        const elPerQ = document.getElementById('receiptPerQuestion');
+        const elCode = document.getElementById('receiptVerificationCode');
+
+        if (elTitle) elTitle.textContent = `${quizSessionState.studentName} — ${quizSessionState.studentClass}`;
+        if (elMeta) elMeta.textContent = `ID Sesi: ${quizSessionState.sessionId} • ID Perangkat: ${quizSessionState.deviceId}`;
+        if (elScoreBig) elScoreBig.textContent = `${score} / 100`;
+        if (elAttBadge) elAttBadge.textContent = `Percobaan ke-${quizSessionState.attemptNumber}`;
+        if (elStart) elStart.textContent = formatLocalTime(quizSessionState.startedAtISO);
+        if (elEnd) elEnd.textContent = formatLocalTime(submittedAtISO);
+        if (elDurTab) elDurTab.textContent = `${durationFormatted} • Pindah Tab: ${quizSessionState.tabSwitchCount}x`;
+        if (elSync) elSync.textContent = syncStatus;
+        if (elPerQ) elPerQ.textContent = perQuestionSummary;
+        if (elCode) elCode.textContent = verificationCode;
+
+        quizSessionState.lastReceiptText = [
+          '=== BUKTI HASIL KUIS PHYSICS STUDIO (GERAK PARABOLA) ===',
+          `Nama / Kelas     : ${quizSessionState.studentName} (${quizSessionState.studentClass})`,
+          `Percobaan Ke     : ${quizSessionState.attemptNumber}`,
+          `Skor Akhir       : ${score} / 100`,
+          `Durasi & Tab     : ${durationFormatted} (Pindah Tab: ${quizSessionState.tabSwitchCount}x)`,
+          `Rekap Butir Soal : ${perQuestionSummary}`,
+          `Waktu Selesai    : ${submittedAtISO}`,
+          `ID Sesi/Perangkat: ${quizSessionState.sessionId} / ${quizSessionState.deviceId}`,
+          `Kode Verifikasi  : ${verificationCode}`
+        ].join('\n');
+
+        renderQuizHistoryTable();
+        updateHeaderProgressUI();
+        showToast('Kuis Selesai & Terverifikasi', `Skor akhir kamu: ${score}/100. Bukti hasil dan kode verifikasi telah dibuat.`, 'success');
+      }
+
+      const btnStartQuizSession = document.getElementById('btnStartQuizSession');
+      const btnSubmitQuiz = document.getElementById('btnSubmitQuiz');
+      const btnResetQuiz = document.getElementById('btnResetQuiz');
+      const btnCopyReceipt = document.getElementById('btnCopyReceipt');
+
+      if (btnStartQuizSession) {
+        btnStartQuizSession.addEventListener('click', startNewQuizSession);
+      }
+
+      if (btnSubmitQuiz) {
+        btnSubmitQuiz.addEventListener('click', submitActiveQuiz);
+      }
+
+      if (btnResetQuiz) {
+        btnResetQuiz.addEventListener('click', () => {
+          if (quizSessionState.timerInterval) {
+            clearInterval(quizSessionState.timerInterval);
+            quizSessionState.timerInterval = null;
+          }
+          quizSessionState.active = false;
+          quizSessionState.submitted = false;
+
+          const gateCard = document.getElementById('quizGateCard');
+          const activeArea = document.getElementById('quizActiveArea');
+          if (gateCard) gateCard.classList.remove('hidden');
+          if (activeArea) activeArea.classList.add('hidden');
+          showToast('Sesi Baru Siap', 'Tekan Mulai Kuis Sekarang untuk mendapatkan acakan soal & opsi baru.', 'info');
+        });
+      }
+
+      if (btnCopyReceipt) {
+        btnCopyReceipt.addEventListener('click', () => {
+          if (!quizSessionState.lastReceiptText) return;
+          const tempArea = document.createElement('textarea');
+          tempArea.value = quizSessionState.lastReceiptText;
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          try {
+            document.execCommand('copy');
+            showToast('Bukti Hasil Disalin', 'Teks bukti hasil dan kode verifikasi berhasil disalin ke clipboard.', 'success');
+          } catch (e) {
+            showToast('Gagal Menyalin', 'Silakan salin kode verifikasi secara manual dari layar.', 'warning');
+          }
+          tempArea.remove();
+        });
+      }
+
+      /* --------------------------------------------------------------------------
+         7. INISIALISASI AWAL SAAT HALAMAN DIMUAT
+      -------------------------------------------------------------------------- */
+      function initApp() {
+        const devBadge = document.getElementById('deviceIdBadge');
+        if (devBadge) {
+          devBadge.textContent = `ID Perangkat: ${quizSessionState.deviceId}`;
+        }
+
+        try {
+          const savedProfile = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || '{}');
+          const savedEndpoint = localStorage.getItem(ENDPOINT_STORAGE_KEY) || '';
+          const nameInput = document.getElementById('quizStudentName');
+          const classInput = document.getElementById('quizStudentClass');
+          const epInput = document.getElementById('quizEndpointUrl');
+          if (nameInput && savedProfile.name) nameInput.value = savedProfile.name;
+          if (classInput && savedProfile.cls) classInput.value = savedProfile.cls;
+          if (epInput && savedEndpoint) epInput.value = savedEndpoint;
+        } catch (e) {
+          // Abaikan error penyimpanan
+        }
+
+        computeCalculatorValues();
+        updateHeaderProgressUI();
+        renderQuizHistoryTable();
+        resetLabSimulation(false);
+        resetCoinSimulation();
+        resizeHeroCanvas();
+        initBgParticles();
+        requestAnimationFrame(stepHeroLoop);
+
+        window.addEventListener('resize', () => {
+          resizeHeroCanvas();
+          resizeLabCanvas();
+          resizeCoinCanvas();
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>

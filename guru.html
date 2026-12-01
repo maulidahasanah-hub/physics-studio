@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https:; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
+  <title>Portal Guru — Rekap Evaluasi Physics Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #090D16;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    .hub-card {
+      background-color: #111827;
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+    .hub-readout {
+      background-color: #090D16;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 0.75rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased bg-[#090D16] text-[#F8FAFC]">
+
+  <!-- HEADER PORTAL GURU -->
+  <header class="bg-[#090D16]/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-[#111827] flex items-center justify-center border border-[#38BDF8]/40">
+          <span class="text-[#38BDF8] font-mono font-bold text-sm">GURU</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-bold text-lg sm:text-xl text-[#F8FAFC]">Physics Studio — Dashboard Guru</h1>
+            <span class="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-full bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/35">Supabase Cloud</span>
+          </div>
+          <p class="text-xs text-[#94A3B8]">Monitoring Riwayat Pengerjaan &amp; Validasi Kode Verifikasi Kuis Siswa</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-[#F8FAFC] border border-slate-700 transition">
+          ← Kembali ke Halaman Siswa
+        </a>
+        <button type="button" id="btnLockPortal" class="hidden px-3.5 py-2 rounded-xl bg-[#FB7185]/15 hover:bg-[#FB7185]/25 text-[#FB7185] border border-[#FB7185]/35 text-xs font-semibold transition">
+          🔒 Kunci Portal
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- GERBANG AKSES GURU -->
+    <section id="teacherAuthGate" class="max-w-lg mx-auto hub-card p-6 sm:p-8 border-t-4 border-t-[#38BDF8] space-y-5 mt-6">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 font-mono text-xs font-semibold">Akses Terbatas • Khusus Pengajar</span>
+        <h2 class="font-display font-bold text-2xl text-[#F8FAFC] mt-2">Masuk ke Portal Rekap Guru</h2>
+        <p class="text-xs text-[#94A3B8] mt-1 leading-relaxed">
+          Masukkan <strong class="text-[#F8FAFC]">Kode Akses Guru</strong> untuk membuka seluruh data pengerjaan kuis siswa yang tersimpan di database Supabase.
+        </p>
+      </div>
+
+      <form id="teacherLoginForm" class="space-y-4">
+        <div>
+          <label for="teacherPasscode" class="block text-xs font-semibold text-[#94A3B8] mb-1.5">Kode Akses Guru</label>
+          <input type="password" id="teacherPasscode" required placeholder="Masukkan kode akses..." class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-4 py-2.5 font-mono text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/30 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] font-bold text-sm transition shadow-[0_0_20px_rgba(56,189,248,0.25)]">
+          🔓 Buka Rekap Nilai
+        </button>
+      </form>
+      <p id="authErrorMsg" class="hidden text-xs font-mono text-[#FB7185]"></p>
+    </section>
+
+    <!-- DASHBOARD DATA SUPABASE (TERSEMBUNYI SEBELUM VERIFIKASI) -->
+    <section id="teacherDashboard" class="hidden space-y-6">
+
+      <!-- Konfigurasi Koneksi Supabase (Bisa langsung pakai konstanta di script atau isi di UI) -->
+      <div class="hub-card p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#34D399]" id="supabaseConnDot"></span>
+            <h3 class="text-sm font-bold text-[#F8FAFC]">Status Koneksi Database Supabase</h3>
+          </div>
+          <span class="font-mono text-xs text-[#94A3B8]" id="supabaseConnStatus">Menunggu sinkronisasi...</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <div class="md:col-span-5">
+            <label for="sbUrlInput" class="block text-[11px] font-mono text-[#94A3B8] mb-1">Supabase Project URL</label>
+            <input type="url" id="sbUrlInput" placeholder="https://xyzcompany.supabase.co" class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none" />
+          </div>
+          <div class="md:col-span-5">
+            <label for="sbAnonInput" class="block text-[11px] font-mono text-[#94A3B8] mb-1">Supabase Anon Public Key</label>
+            <input type="password" id="sbAnonInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none" />
+          </div>
+          <div class="md:col-span-2 flex gap-2">
+            <button type="button" id="btnSaveSbConfig" class="w-full py-2 px-3 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] font-bold text-xs transition">
+              Hubungkan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Statistik Kelas -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
+        <div class="hub-card p-4">
+          <div class="text-xs text-[#94A3B8] font-sans">Total Pengerjaan Masuk</div>
+          <div class="text-2xl font-bold text-[#38BDF8] mt-1" id="statTotalAttempts">0</div>
+        </div>
+        <div class="hub-card p-4">
+          <div class="text-xs text-[#94A3B8] font-sans">Rata-Rata Skor Kelas</div>
+          <div class="text-2xl font-bold text-[#34D399] mt-1" id="statAvgScore">0.0</div>
+        </div>
+        <div class="hub-card p-4">
+          <div class="text-xs text-[#94A3B8] font-sans">Siswa Unik Tercatat</div>
+          <div class="text-2xl font-bold text-[#F8FAFC] mt-1" id="statUniqueStudents">0</div>
+        </div>
+        <div class="hub-card p-4">
+          <div class="text-xs text-[#94A3B8] font-sans">Indikasi Pindah Tab (&gt;0x)</div>
+          <div class="text-2xl font-bold text-[#FB7185] mt-1" id="statTabWarnings">0</div>
+        </div>
+      </div>
+
+      <!-- Filter, Refresh & Ekspor CSV -->
+      <div class="hub-card p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div class="flex flex-wrap items-center gap-2.5 flex-1">
+            <input type="text" id="filterSearchInput" placeholder="Cari nama siswa, kelas, atau kode RF11-..." class="w-full sm:w-72 rounded-xl border border-slate-700 bg-[#090D16] px-3.5 py-2 text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none" />
+            <select id="filterAttemptType" class="rounded-xl border border-slate-700 bg-[#090D16] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none">
+              <option value="all">Semua Percobaan</option>
+              <option value="first">Hanya Percobaan ke-1 (Resmi)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnRefreshSupabase" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[#38BDF8] border border-slate-700 text-xs font-bold transition">
+              🔄 Muat Ulang Data
+            </button>
+            <button type="button" id="btnExportCsv" class="px-4 py-2 rounded-xl bg-[#34D399] hover:bg-emerald-300 text-[#090D16] text-xs font-bold transition">
+              📥 Unduh Rekap Excel (.CSV)
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabel Rekap Global -->
+        <div class="overflow-x-auto border border-slate-800 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#090D16] text-[#38BDF8] font-mono border-b border-slate-800">
+                <th class="p-3">Waktu Selesai</th>
+                <th class="p-3">Nama Siswa</th>
+                <th class="p-3">Kelas</th>
+                <th class="p-3">Percobaan</th>
+                <th class="p-3">Skor</th>
+                <th class="p-3">Durasi</th>
+                <th class="p-3">Pindah Tab</th>
+                <th class="p-3">Rekap Butir</th>
+                <th class="p-3">Kode Verifikasi</th>
+              </tr>
+            </thead>
+            <tbody id="globalHistoryBody" class="divide-y divide-slate-800/80 font-mono text-[#94A3B8]">
+              <tr>
+                <td colspan="9" class="p-6 text-center font-sans text-[#94A3B8]">Memuat data dari database...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // KONFIGURASI DEFAULT SUPABASE & KODE AKSES GURU
+      // Ganti nilai di bawah ini dengan kredensial project Supabase Anda sebelum deploy
+      // =========================================================================
+      const DEFAULT_SUPABASE_URL = 'https://supabase.com/dashboard/project/hurrltypqzrsumazkayd/settings/api-keys';
+      const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_tqDEcKoPfPT5Vfnq0DL9ZQ_NmkDvEeH';
+      const TEACHER_ACCESS_CODE = '12345';
+
+      const SB_CFG_KEY = 'physics_studio_supabase_cfg';
+      const AUTH_SESSION_KEY = 'physics_studio_teacher_authed';
+
+      let allFetchedRows = [];
+
+      function getSupabaseConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SB_CFG_KEY) || '{}');
+          return {
+            url: (saved.url || DEFAULT_SUPABASE_URL).replace(/\/$/, ''),
+            anonKey: saved.anonKey || DEFAULT_SUPABASE_ANON_KEY
+          };
+        } catch (e) {
+          return { url: DEFAULT_SUPABASE_URL, anonKey: DEFAULT_SUPABASE_ANON_KEY };
+        }
+      }
+
+      function saveSupabaseConfig(url, anonKey) {
+        try {
+          localStorage.setItem(SB_CFG_KEY, JSON.stringify({ url: url.trim(), anonKey: anonKey.trim() }));
+        } catch (e) {}
+      }
+
+      function formatDateTime(iso) {
+        try {
+          const d = new Date(iso);
+          return d.toLocaleString('id-ID', {
+            day: '2-digit', month: 'short', year: 'numeric',
+            hour: '2-digit', minute: '2-digit'
+          });
+        } catch (e) {
+          return iso || '-';
+        }
+      }
+
+      function formatDuration(sec) {
+        const s = Number(sec) || 0;
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}m ${String(r).padStart(2, '0')}s`;
+      }
+
+      function updateStats(rows) {
+        const totalEl = document.getElementById('statTotalAttempts');
+        const avgEl = document.getElementById('statAvgScore');
+        const uniqEl = document.getElementById('statUniqueStudents');
+        const tabEl = document.getElementById('statTabWarnings');
+
+        const total = rows.length;
+        const avg = total > 0
+          ? (rows.reduce((acc, r) => acc + (Number(r.score) || 0), 0) / total).toFixed(1)
+          : '0.0';
+
+        const uniqueSet = new Set(
+          rows.map((r) => `${(r.student_name || '').trim().toLowerCase()}|${(r.student_class || '').trim().toLowerCase()}`)
+        );
+        const tabWarnings = rows.filter((r) => Number(r.tab_switch_count) > 0).length;
+
+        if (totalEl) totalEl.textContent = String(total);
+        if (avgEl) avgEl.textContent = avg;
+        if (uniqEl) uniqEl.textContent = String(uniqueSet.size);
+        if (tabEl) tabEl.textContent = String(tabWarnings);
+      }
+
+      function renderTableRows(rows) {
+        const tbody = document.getElementById('globalHistoryBody');
+        if (!tbody) return;
+        tbody.textContent = '';
+
+        if (!rows || rows.length === 0) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 9;
+          td.className = 'p-6 text-center font-sans text-[#94A3B8]';
+          td.textContent = 'Belum ada data pengerjaan kuis yang ditemukan.';
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        rows.forEach((row) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-800/50 transition-colors';
+
+          const tabCount = Number(row.tab_switch_count) || 0;
+          const cells = [
+            { text: formatDateTime(row.submitted_at), cls: 'p-3 text-[#94A3B8]' },
+            { text: row.student_name || '-', cls: 'p-3 font-sans font-bold text-[#F8FAFC]' },
+            { text: row.student_class || '-', cls: 'p-3 text-[#F8FAFC]' },
+            { text: `Ke-${row.attempt_number || 1}`, cls: 'p-3 text-[#FBBF24]' },
+            { text: `${row.score ?? 0}/100`, cls: 'p-3 font-bold text-[#38BDF8]' },
+            { text: formatDuration(row.duration_sec), cls: 'p-3' },
+            { text: `${tabCount}x`, cls: tabCount > 0 ? 'p-3 font-bold text-[#FB7185]' : 'p-3 text-[#34D399]' },
+            { text: row.per_question_summary || '-', cls: 'p-3' },
+            { text: row.verification_code || '-', cls: 'p-3 text-[#34D399]' }
+          ];
+
+          cells.forEach((c) => {
+            const td = document.createElement('td');
+            td.className = c.cls;
+            td.textContent = c.text;
+            tr.appendChild(td);
+          });
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      function applyFilters() {
+        const query = (document.getElementById('filterSearchInput')?.value || '').trim().toLowerCase();
+        const attemptMode = document.getElementById('filterAttemptType')?.value || 'all';
+
+        const filtered = allFetchedRows.filter((r) => {
+          if (attemptMode === 'first' && Number(r.attempt_number) !== 1) return false;
+          if (!query) return true;
+          const haystack = `${r.student_name || ''} ${r.student_class || ''} ${r.verification_code || ''}`.toLowerCase();
+          return haystack.includes(query);
+        });
+
+        renderTableRows(filtered);
+        updateStats(filtered);
+      }
+
+      async function fetchSupabaseAttempts() {
+        const cfg = getSupabaseConfig();
+        const statusEl = document.getElementById('supabaseConnStatus');
+        const dotEl = document.getElementById('supabaseConnDot');
+
+        if (!cfg.url || cfg.url.includes('YOUR_PROJECT_ID')) {
+          if (statusEl) statusEl.textContent = 'Konfigurasi Supabase belum diisi (Menampilkan data lokal cadangan)';
+          if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-[#FBBF24]';
+
+          try {
+            const localRaw = JSON.parse(localStorage.getItem('ruang_fisika_11_quiz_attempts') || '[]');
+            allFetchedRows = localRaw.map((item) => ({
+              submitted_at: item.submittedAt,
+              student_name: item.studentName,
+              student_class: item.studentClass,
+              attempt_number: item.attemptNumber,
+              score: item.score,
+              duration_sec: item.durationSec,
+              tab_switch_count: item.tabSwitchCount,
+              per_question_summary: item.perQuestionSummary,
+              verification_code: item.verificationCode
+            })).reverse();
+            applyFilters();
+          } catch (e) {
+            allFetchedRows = [];
+            applyFilters();
+          }
+          return;
+        }
+
+        if (statusEl) statusEl.textContent = 'Mengambil data dari Supabase...';
+        try {
+          const endpoint = `${cfg.url}/rest/v1/quiz_attempts?select=*&order=submitted_at.desc`;
+          const res = await fetch(endpoint, {
+            method: 'GET',
+            headers: {
+              apikey: cfg.anonKey,
+              Authorization: `Bearer ${cfg.anonKey}`,
+              'Content-Type': 'application/json'
+            }
+          });
+
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          allFetchedRows = Array.isArray(data) ? data : [];
+
+          if (statusEl) statusEl.textContent = `Terhubung (${allFetchedRows.length} rekaman cloud)`;
+          if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]';
+          applyFilters();
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `Gagal terhubung ke Supabase (${err.message})`;
+          if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-[#FB7185]';
+        }
+      }
+
+      function exportRowsToCsv() {
+        if (!allFetchedRows.length) return;
+        const headers = ['Waktu Selesai', 'Nama Siswa', 'Kelas', 'Percobaan Ke', 'Skor', 'Durasi (Detik)', 'Pindah Tab', 'Rekap Soal', 'ID Sesi', 'ID Perangkat', 'Kode Verifikasi'];
+        const csvLines = [headers.join(',')];
+
+        allFetchedRows.forEach((r) => {
+          const line = [
+            `"${(r.submitted_at || '').replace(/"/g, '""')}"`,
+            `"${(r.student_name || '').replace(/"/g, '""')}"`,
+            `"${(r.student_class || '').replace(/"/g, '""')}"`,
+            r.attempt_number || 1,
+            r.score ?? 0,
+            r.duration_sec ?? 0,
+            r.tab_switch_count ?? 0,
+            `"${(r.per_question_summary || '').replace(/"/g, '""')}"`,
+            `"${(r.session_id || '').replace(/"/g, '""')}"`,
+            `"${(r.device_id || '').replace(/"/g, '""')}"`,
+            `"${(r.verification_code || '').replace(/"/g, '""')}"`
+          ].join(',');
+          csvLines.push(line);
+        });
+
+        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `Rekap_Kuis_Physics_Studio_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function unlockDashboard() {
+        const gate = document.getElementById('teacherAuthGate');
+        const dash = document.getElementById('teacherDashboard');
+        const lockBtn = document.getElementById('btnLockPortal');
+        if (gate) gate.classList.add('hidden');
+        if (dash) dash.classList.remove('hidden');
+        if (lockBtn) lockBtn.classList.remove('hidden');
+
+        const cfg = getSupabaseConfig();
+        const urlInput = document.getElementById('sbUrlInput');
+        const anonInput = document.getElementById('sbAnonInput');
+        if (urlInput && !cfg.url.includes('YOUR_PROJECT_ID')) urlInput.value = cfg.url;
+        if (anonInput && !cfg.anonKey.includes('YOUR_SUPABASE')) anonInput.value = cfg.anonKey;
+
+        fetchSupabaseAttempts();
+      }
+
+      const loginForm = document.getElementById('teacherLoginForm');
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const pass = (document.getElementById('teacherPasscode')?.value || '').trim();
+          const errEl = document.getElementById('authErrorMsg');
+
+          if (pass === TEACHER_ACCESS_CODE) {
+            sessionStorage.setItem(AUTH_SESSION_KEY, '1');
+            if (errEl) errEl.classList.add('hidden');
+            unlockDashboard();
+          } else if (errEl) {
+            errEl.textContent = 'Kode akses guru salah. Periksa kembali kode akses Anda.';
+            errEl.classList.remove('hidden');
+          }
+        });
+      }
+
+      document.getElementById('btnLockPortal')?.addEventListener('click', () => {
+        sessionStorage.removeItem(AUTH_SESSION_KEY);
+        window.location.reload();
+      });
+
+      document.getElementById('btnSaveSbConfig')?.addEventListener('click', () => {
+        const u = document.getElementById('sbUrlInput')?.value || '';
+        const k = document.getElementById('sbAnonInput')?.value || '';
+        if (u && k) {
+          saveSupabaseConfig(u, k);
+          fetchSupabaseAttempts();
+        }
+      });
+
+      document.getElementById('btnRefreshSupabase')?.addEventListener('click', fetchSupabaseAttempts);
+      document.getElementById('btnExportCsv')?.addEventListener('click', exportRowsToCsv);
+      document.getElementById('filterSearchInput')?.addEventListener('input', applyFilters);
+      document.getElementById('filterAttemptType')?.addEventListener('change', applyFilters);
+
+      if (sessionStorage.getItem(AUTH_SESSION_KEY) === '1') {
+        unlockDashboard();
+      }
+    })();
+  </script>
+</body>
+</html>
