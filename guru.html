@@ -166,6 +166,9 @@
             <button type="button" id="btnExportCsv" class="px-4 py-2 rounded-xl bg-[#34D399] hover:bg-emerald-300 text-[#090D16] text-xs font-bold transition">
               📥 Unduh Rekap Excel (.CSV)
             </button>
+            <button type="button" id="btnDeleteAll" class="px-4 py-2 rounded-xl bg-[#FB7185]/15 hover:bg-[#FB7185]/25 text-[#FB7185] border border-[#FB7185]/35 text-xs font-bold transition">
+              🗑️ Hapus Semua Data
+            </button>
           </div>
         </div>
 
@@ -183,11 +186,12 @@
                 <th class="p-3">Pindah Tab</th>
                 <th class="p-3">Rekap Butir</th>
                 <th class="p-3">Kode Verifikasi</th>
+                <th class="p-3 text-center">Aksi</th>
               </tr>
             </thead>
             <tbody id="globalHistoryBody" class="divide-y divide-slate-800/80 font-mono text-[#94A3B8]">
               <tr>
-                <td colspan="9" class="p-6 text-center font-sans text-[#94A3B8]">Memuat data dari database...</td>
+                <td colspan="10" class="p-6 text-center font-sans text-[#94A3B8]">Memuat data dari database...</td>
               </tr>
             </tbody>
           </table>
@@ -196,6 +200,30 @@
 
     </section>
   </main>
+
+  <!-- MODAL KONFIRMASI HAPUS (PENGGANTI CONFIRM) -->
+  <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm px-4">
+    <div class="hub-card max-w-md w-full p-6 border-t-4 border-t-[#FB7185] space-y-4">
+      <div class="flex items-center gap-2.5">
+        <span class="text-lg">⚠️</span>
+        <h3 class="font-display font-bold text-lg text-[#F8FAFC]" id="deleteModalTitle">Konfirmasi Hapus Data</h3>
+      </div>
+      <p class="text-xs sm:text-sm text-[#94A3B8] leading-relaxed" id="deleteModalDesc">
+        Apakah Anda yakin ingin menghapus riwayat pengerjaan ini secara permanen dari database?
+      </p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" id="btnCancelDelete" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[#F8FAFC] text-xs font-semibold transition">
+          Batal
+        </button>
+        <button type="button" id="btnConfirmDelete" class="px-4 py-2 rounded-xl bg-[#FB7185] hover:bg-rose-400 text-[#090D16] text-xs font-bold transition">
+          🗑️ Ya, Hapus Permanen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI PORTAL GURU -->
+  <div id="guruToastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <script>
     (function () {
@@ -206,28 +234,119 @@
       // Ganti nilai di bawah ini dengan kredensial project Supabase Anda sebelum deploy
       // =========================================================================
       const DEFAULT_SUPABASE_URL = 'https://hurrltypqzrsumazkayd.supabase.co'.trim();
-      const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1cnJsdHlwcXpyc3VtYXprYXlkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjIzOTMsImV4cCI6MjExMTY5ODM5M30.b6lY912v_Cdv080KSw3ExOjAEys1fKkSbGHKFgaU3IU'.trim();
+      const DEFAULT_SUPABASE_ANON_KEY = 'TEMPEL_ANON_KEY_EYJ_DISINI'.trim();
       const TEACHER_ACCESS_CODE = '12345';
 
       const SB_CFG_KEY = 'physics_studio_supabase_cfg';
       const AUTH_SESSION_KEY = 'physics_studio_teacher_authed';
 
       let allFetchedRows = [];
+      let pendingDeleteAction = null;
 
-      function getSupabaseConfig() {
+      function showGuruToast(title, message, type = 'info') {
+        const container = document.getElementById('guruToastContainer');
+        if (!container) return;
+        const borderColors = {
+          success: 'border-[#34D399]',
+          warning: 'border-[#FB7185]',
+          info: 'border-[#38BDF8]'
+        };
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto rounded-2xl border border-slate-700/80 border-l-4 ${borderColors[type] || borderColors.info} bg-[#111827] p-3.5 shadow-2xl transition-opacity duration-300`;
+        const tEl = document.createElement('div');
+        tEl.className = 'text-xs font-bold text-[#F8FAFC]';
+        tEl.textContent = title;
+        const mEl = document.createElement('div');
+        mEl.className = 'text-xs text-[#94A3B8] mt-1';
+        mEl.textContent = message;
+        toast.appendChild(tEl);
+        toast.appendChild(mEl);
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }, 3800);
+      }
+
+      function openDeleteModal(title, desc, onConfirmFn) {
+        const modal = document.getElementById('deleteConfirmModal');
+        const titleEl = document.getElementById('deleteModalTitle');
+        const descEl = document.getElementById('deleteModalDesc');
+        if (titleEl) titleEl.textContent = title;
+        if (descEl) descEl.textContent = desc;
+        pendingDeleteAction = onConfirmFn;
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      function closeDeleteModal() {
+        const modal = document.getElementById('deleteConfirmModal');
+        if (modal) modal.classList.add('hidden');
+        pendingDeleteAction = null;
+      }
+
+      async function deleteRowFromSupabase(row) {
+        const cfg = getSupabaseConfig();
+        if (!cfg.url || !cfg.anonKey || cfg.anonKey.includes('TEMPEL_ANON_KEY')) {
+          // Hapus dari localStorage cadangan
+          try {
+            const localRaw = JSON.parse(localStorage.getItem('ruang_fisika_11_quiz_attempts') || '[]');
+            const filtered = localRaw.filter((item) => item.verificationCode !== row.verification_code);
+            localStorage.setItem('ruang_fisika_11_quiz_attempts', JSON.stringify(filtered));
+            showGuruToast('Data Lokal Dihapus', `Riwayat ${row.student_name || 'siswa'} berhasil dihapus.`, 'success');
+            fetchSupabaseAttempts();
+          } catch (e) {}
+          return;
+        }
+
         try {
-          const saved = JSON.parse(localStorage.getItem(SB_CFG_KEY) || '{}');
-          const rawUrl = (saved.url && !saved.url.includes('YOUR_PROJECT_ID')) ? saved.url : DEFAULT_SUPABASE_URL;
-          const rawKey = (saved.anonKey && !saved.anonKey.includes('YOUR_SUPABASE') && !saved.anonKey.includes('TEMPEL_ANON_KEY')) ? saved.anonKey : DEFAULT_SUPABASE_ANON_KEY;
-          return {
-            url: (rawUrl || '').trim().replace(/\/+$/, ''),
-            anonKey: (rawKey || '').trim()
-          };
-        } catch (e) {
-          return {
-            url: DEFAULT_SUPABASE_URL.replace(/\/+$/, ''),
-            anonKey: DEFAULT_SUPABASE_ANON_KEY
-          };
+          const filterQuery = row.id !== undefined && row.id !== null
+            ? `id=eq.${encodeURIComponent(row.id)}`
+            : `verification_code=eq.${encodeURIComponent(row.verification_code)}`;
+          const res = await fetch(`${cfg.url}/rest/v1/quiz_attempts?${filterQuery}`, {
+            method: 'DELETE',
+            headers: {
+              apikey: cfg.anonKey,
+              Authorization: `Bearer ${cfg.anonKey}`,
+              'Content-Type': 'application/json'
+            }
+          });
+          if (!res.ok) {
+            const errText = await res.text().catch(() => '');
+            throw new Error(`HTTP ${res.status} ${errText}`);
+          }
+          showGuruToast('Berhasil Dihapus', `Riwayat pengerjaan milik ${row.student_name || 'siswa'} telah dihapus dari Supabase.`, 'success');
+          await fetchSupabaseAttempts();
+        } catch (err) {
+          showGuruToast('Gagal Menghapus', `Pastikan policy DELETE sudah aktif di Supabase (${err.message}).`, 'warning');
+        }
+      }
+
+      async function deleteAllRowsFromSupabase() {
+        const cfg = getSupabaseConfig();
+        if (!cfg.url || !cfg.anonKey || cfg.anonKey.includes('TEMPEL_ANON_KEY')) {
+          localStorage.removeItem('ruang_fisika_11_quiz_attempts');
+          showGuruToast('Semua Data Lokal Dihapus', 'Seluruh riwayat cadangan lokal telah dibersihkan.', 'success');
+          fetchSupabaseAttempts();
+          return;
+        }
+
+        try {
+          const res = await fetch(`${cfg.url}/rest/v1/quiz_attempts?verification_code=neq.NONE`, {
+            method: 'DELETE',
+            headers: {
+              apikey: cfg.anonKey,
+              Authorization: `Bearer ${cfg.anonKey}`,
+              'Content-Type': 'application/json'
+            }
+          });
+          if (!res.ok) {
+            const errText = await res.text().catch(() => '');
+            throw new Error(`HTTP ${res.status} ${errText}`);
+          }
+          showGuruToast('Semua Data Dibersihkan', 'Seluruh riwayat kuis siswa berhasil dihapus dari Supabase.', 'success');
+          await fetchSupabaseAttempts();
+        } catch (err) {
+          showGuruToast('Gagal Menghapus Semua', `Pastikan policy DELETE sudah aktif di Supabase (${err.message}).`, 'warning');
         }
       }
 
@@ -286,7 +405,7 @@
         if (!rows || rows.length === 0) {
           const tr = document.createElement('tr');
           const td = document.createElement('td');
-          td.colSpan = 9;
+          td.colSpan = 10;
           td.className = 'p-6 text-center font-sans text-[#94A3B8]';
           td.textContent = 'Belum ada data pengerjaan kuis yang ditemukan.';
           tr.appendChild(td);
@@ -317,6 +436,23 @@
             td.textContent = c.text;
             tr.appendChild(td);
           });
+
+          // Kolom Tombol Hapus Per Baris
+          const actionTd = document.createElement('td');
+          actionTd.className = 'p-3 text-center';
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'px-2.5 py-1 rounded-lg bg-[#FB7185]/15 hover:bg-[#FB7185]/30 text-[#FB7185] border border-[#FB7185]/35 font-sans text-[11px] font-semibold transition';
+          delBtn.textContent = '🗑️ Hapus';
+          delBtn.addEventListener('click', () => {
+            openDeleteModal(
+              'Hapus Riwayat Siswa',
+              `Hapus data pengerjaan milik "${row.student_name || 'Siswa'}" (Kelas ${row.student_class || '-'}, Percobaan ke-${row.attempt_number || 1}, Kode ${row.verification_code || '-'})?`,
+              () => deleteRowFromSupabase(row)
+            );
+          });
+          actionTd.appendChild(delBtn);
+          tr.appendChild(actionTd);
 
           tbody.appendChild(tr);
         });
@@ -480,6 +616,23 @@
 
       document.getElementById('btnRefreshSupabase')?.addEventListener('click', fetchSupabaseAttempts);
       document.getElementById('btnExportCsv')?.addEventListener('click', exportRowsToCsv);
+      document.getElementById('btnDeleteAll')?.addEventListener('click', () => {
+        if (!allFetchedRows.length) {
+          showGuruToast('Tabel Kosong', 'Tidak ada data yang perlu dihapus.', 'info');
+          return;
+        }
+        openDeleteModal(
+          'Hapus Semua Riwayat Kuis',
+          `Anda akan menghapus seluruh ${allFetchedRows.length} data pengerjaan siswa dari database Supabase secara permanen. Lanjutkan?`,
+          deleteAllRowsFromSupabase
+        );
+      });
+      document.getElementById('btnCancelDelete')?.addEventListener('click', closeDeleteModal);
+      document.getElementById('btnConfirmDelete')?.addEventListener('click', async () => {
+        const fn = pendingDeleteAction;
+        closeDeleteModal();
+        if (typeof fn === 'function') await fn();
+      });
       document.getElementById('filterSearchInput')?.addEventListener('input', applyFilters);
       document.getElementById('filterAttemptType')?.addEventListener('change', applyFilters);
 
