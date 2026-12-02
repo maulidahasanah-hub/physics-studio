@@ -205,8 +205,8 @@
       // KONFIGURASI DEFAULT SUPABASE & KODE AKSES GURU
       // Ganti nilai di bawah ini dengan kredensial project Supabase Anda sebelum deploy
       // =========================================================================
-      const DEFAULT_SUPABASE_URL = 'https://hurrltypqzrsumazkayd.supabase.co';
-      const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1cnJsdHlwcXpyc3VtYXprYXlkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjIzOTMsImV4cCI6MjExMTY5ODM5M30.b6lY912v_Cdv080KSw3ExOjAEys1fKkSbGHKFgaU3IU';
+      const DEFAULT_SUPABASE_URL = 'https://hurrltypqzrsumazkayd.supabase.co'.trim();
+      const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1cnJsdHlwcXpyc3VtYXprYXlkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjIzOTMsImV4cCI6MjExMTY5ODM5M30.b6lY912v_Cdv080KSw3ExOjAEys1fKkSbGHKFgaU3IU'.trim();
       const TEACHER_ACCESS_CODE = '12345';
 
       const SB_CFG_KEY = 'physics_studio_supabase_cfg';
@@ -217,12 +217,17 @@
       function getSupabaseConfig() {
         try {
           const saved = JSON.parse(localStorage.getItem(SB_CFG_KEY) || '{}');
+          const rawUrl = (saved.url && !saved.url.includes('YOUR_PROJECT_ID')) ? saved.url : DEFAULT_SUPABASE_URL;
+          const rawKey = (saved.anonKey && !saved.anonKey.includes('YOUR_SUPABASE') && !saved.anonKey.includes('TEMPEL_ANON_KEY')) ? saved.anonKey : DEFAULT_SUPABASE_ANON_KEY;
           return {
-            url: (saved.url || DEFAULT_SUPABASE_URL).replace(/\/$/, ''),
-            anonKey: saved.anonKey || DEFAULT_SUPABASE_ANON_KEY
+            url: (rawUrl || '').trim().replace(/\/+$/, ''),
+            anonKey: (rawKey || '').trim()
           };
         } catch (e) {
-          return { url: DEFAULT_SUPABASE_URL, anonKey: DEFAULT_SUPABASE_ANON_KEY };
+          return {
+            url: DEFAULT_SUPABASE_URL.replace(/\/+$/, ''),
+            anonKey: DEFAULT_SUPABASE_ANON_KEY
+          };
         }
       }
 
@@ -337,8 +342,8 @@
         const statusEl = document.getElementById('supabaseConnStatus');
         const dotEl = document.getElementById('supabaseConnDot');
 
-        if (!cfg.url || cfg.url.includes('YOUR_PROJECT_ID')) {
-          if (statusEl) statusEl.textContent = 'Konfigurasi Supabase belum diisi (Menampilkan data lokal cadangan)';
+        if (!cfg.url || cfg.url.includes('YOUR_PROJECT_ID') || !cfg.anonKey || cfg.anonKey.includes('TEMPEL_ANON_KEY')) {
+          if (statusEl) statusEl.textContent = 'Anon Key Supabase belum diisi (Menampilkan data lokal cadangan)';
           if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-[#FBBF24]';
 
           try {
@@ -374,7 +379,10 @@
             }
           });
 
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          if (!res.ok) {
+            const detail = await res.text().catch(() => '');
+            throw new Error(`HTTP ${res.status}${detail ? ' - ' + detail.slice(0, 80) : ''}`);
+          }
           const data = await res.json();
           allFetchedRows = Array.isArray(data) ? data : [];
 
@@ -382,7 +390,8 @@
           if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]';
           applyFilters();
         } catch (err) {
-          if (statusEl) statusEl.textContent = `Gagal terhubung ke Supabase (${err.message})`;
+          const reason = err && err.message ? err.message : 'Network error';
+          if (statusEl) statusEl.textContent = `Gagal terhubung ke Supabase (${reason}) — Cek URL, Key, atau koneksi internet`;
           if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-[#FB7185]';
         }
       }
