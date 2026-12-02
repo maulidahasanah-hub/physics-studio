@@ -33,42 +33,44 @@
       overflow-x: hidden;
     }
     .hub-card {
-      background-color: #111827;
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      border-radius: 1rem;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      background-color: #0F1623;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 0.875rem;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
     }
     .hub-readout {
       background-color: #090D16;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 0.75rem;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 0.625rem;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased bg-[#090D16] text-[#F8FAFC]">
 
   <!-- HEADER PORTAL GURU -->
-  <header class="bg-[#090D16]/90 backdrop-blur-md border-b border-slate-800">
+  <header class="bg-[#090D16]/95 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-[#111827] flex items-center justify-center border border-[#38BDF8]/40">
-          <span class="text-[#38BDF8] font-mono font-bold text-sm">GURU</span>
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-[#0F1623] flex items-center justify-center border border-slate-700/80">
+          <svg class="w-5 h-5 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-display font-bold text-lg sm:text-xl text-[#F8FAFC]">Physics Studio — Dashboard Guru</h1>
-            <span class="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-full bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/35">Supabase Cloud</span>
+          <div class="flex items-center gap-2.5">
+            <h1 class="font-display font-bold text-lg sm:text-xl text-[#F8FAFC] tracking-tight">Physics Studio — Dashboard Guru</h1>
+            <span class="px-2.5 py-0.5 text-[11px] font-mono font-medium rounded-md bg-slate-800/90 text-[#34D399] border border-slate-700">Cloud Sync</span>
           </div>
           <p class="text-xs text-[#94A3B8]">Monitoring Riwayat Pengerjaan &amp; Validasi Kode Verifikasi Kuis Siswa</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <a href="index.html" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-[#F8FAFC] border border-slate-700 transition">
-          ← Kembali ke Halaman Siswa
+        <a href="index.html" class="px-3.5 py-2 rounded-lg bg-[#0F1623] hover:bg-slate-800 text-xs font-semibold text-[#F8FAFC] border border-slate-700/80 transition">
+          ← Halaman Siswa
         </a>
-        <button type="button" id="btnLockPortal" class="hidden px-3.5 py-2 rounded-xl bg-[#FB7185]/15 hover:bg-[#FB7185]/25 text-[#FB7185] border border-[#FB7185]/35 text-xs font-semibold transition">
-          🔒 Kunci Portal
+        <button type="button" id="btnLockPortal" class="hidden px-3.5 py-2 rounded-lg bg-[#FB7185]/10 hover:bg-[#FB7185]/20 text-[#FB7185] border border-[#FB7185]/30 text-xs font-semibold transition">
+          Kunci Portal
         </button>
       </div>
     </div>
@@ -77,11 +79,11 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
     <!-- GERBANG AKSES GURU -->
-    <section id="teacherAuthGate" class="max-w-lg mx-auto hub-card p-6 sm:p-8 border-t-4 border-t-[#38BDF8] space-y-5 mt-6">
+    <section id="teacherAuthGate" class="max-w-md mx-auto hub-card p-6 sm:p-8 border-t-2 border-t-[#38BDF8] space-y-5 mt-8">
       <div>
-        <span class="px-2.5 py-0.5 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 font-mono text-xs font-semibold">Akses Terbatas • Khusus Pengajar</span>
-        <h2 class="font-display font-bold text-2xl text-[#F8FAFC] mt-2">Masuk ke Portal Rekap Guru</h2>
-        <p class="text-xs text-[#94A3B8] mt-1 leading-relaxed">
+        <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-[#38BDF8] border border-slate-700 font-mono text-[11px] font-medium">Akses Terbatas • Khusus Pengajar</span>
+        <h2 class="font-display font-bold text-2xl text-[#F8FAFC] mt-2.5">Masuk ke Portal Rekap Guru</h2>
+        <p class="text-xs text-[#94A3B8] mt-1.5 leading-relaxed">
           Masukkan <strong class="text-[#F8FAFC]">Kode Akses Guru</strong> untuk membuka seluruh data pengerjaan kuis siswa yang tersimpan di database Supabase.
         </p>
       </div>
@@ -89,10 +91,10 @@
       <form id="teacherLoginForm" class="space-y-4">
         <div>
           <label for="teacherPasscode" class="block text-xs font-semibold text-[#94A3B8] mb-1.5">Kode Akses Guru</label>
-          <input type="password" id="teacherPasscode" required placeholder="Masukkan kode akses..." class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-4 py-2.5 font-mono text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/30 focus:outline-none" />
+          <input type="password" id="teacherPasscode" required placeholder="Masukkan kode akses..." class="w-full rounded-lg border border-slate-700/90 bg-[#090D16] px-4 py-2.5 font-mono text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:ring-1 focus:ring-[#38BDF8] focus:outline-none" />
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] font-bold text-sm transition shadow-[0_0_20px_rgba(56,189,248,0.25)]">
-          🔓 Buka Rekap Nilai
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] font-bold text-sm transition">
+          Buka Rekap Nilai
         </button>
       </form>
       <p id="authErrorMsg" class="hidden text-xs font-mono text-[#FB7185]"></p>
@@ -101,11 +103,11 @@
     <!-- DASHBOARD DATA SUPABASE (TERSEMBUNYI SEBELUM VERIFIKASI) -->
     <section id="teacherDashboard" class="hidden space-y-6">
 
-      <!-- Konfigurasi Koneksi Supabase (Bisa langsung pakai konstanta di script atau isi di UI) -->
-      <div class="hub-card p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+      <!-- Konfigurasi Koneksi Supabase -->
+      <div class="hub-card p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#34D399]" id="supabaseConnDot"></span>
+            <span class="w-2 h-2 rounded-full bg-[#34D399]" id="supabaseConnDot"></span>
             <h3 class="text-sm font-bold text-[#F8FAFC]">Status Koneksi Database Supabase</h3>
           </div>
           <span class="font-mono text-xs text-[#94A3B8]" id="supabaseConnStatus">Menunggu sinkronisasi...</span>
@@ -114,14 +116,14 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
           <div class="md:col-span-5">
             <label for="sbUrlInput" class="block text-[11px] font-mono text-[#94A3B8] mb-1">Supabase Project URL</label>
-            <input type="url" id="sbUrlInput" placeholder="https://xyzcompany.supabase.co" class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none" />
+            <input type="url" id="sbUrlInput" placeholder="https://xyzcompany.supabase.co" class="w-full rounded-lg border border-slate-700/90 bg-[#090D16] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none" />
           </div>
           <div class="md:col-span-5">
             <label for="sbAnonInput" class="block text-[11px] font-mono text-[#94A3B8] mb-1">Supabase Anon Public Key</label>
-            <input type="password" id="sbAnonInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none" />
+            <input type="password" id="sbAnonInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full rounded-lg border border-slate-700/90 bg-[#090D16] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none" />
           </div>
           <div class="md:col-span-2 flex gap-2">
-            <button type="button" id="btnSaveSbConfig" class="w-full py-2 px-3 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] font-bold text-xs transition">
+            <button type="button" id="btnSaveSbConfig" class="w-full py-2 px-3 rounded-lg bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] font-bold text-xs transition">
               Hubungkan
             </button>
           </div>
@@ -150,46 +152,46 @@
 
       <!-- Filter, Refresh & Ekspor CSV -->
       <div class="hub-card p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
           <div class="flex flex-wrap items-center gap-2.5 flex-1">
-            <input type="text" id="filterSearchInput" placeholder="Cari nama siswa, kelas, atau kode RF11-..." class="w-full sm:w-72 rounded-xl border border-slate-700 bg-[#090D16] px-3.5 py-2 text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none" />
-            <select id="filterAttemptType" class="rounded-xl border border-slate-700 bg-[#090D16] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none">
+            <input type="text" id="filterSearchInput" placeholder="Cari nama siswa, kelas, atau kode RF11-..." class="w-full sm:w-72 rounded-lg border border-slate-700/90 bg-[#090D16] px-3.5 py-2 text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none" />
+            <select id="filterAttemptType" class="rounded-lg border border-slate-700/90 bg-[#090D16] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none">
               <option value="all">Semua Percobaan</option>
               <option value="first">Hanya Percobaan ke-1 (Resmi)</option>
             </select>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="btnRefreshSupabase" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[#38BDF8] border border-slate-700 text-xs font-bold transition">
-              🔄 Muat Ulang Data
+            <button type="button" id="btnRefreshSupabase" class="px-3.5 py-2 rounded-lg bg-[#090D16] hover:bg-slate-800 text-[#38BDF8] border border-slate-700 text-xs font-semibold transition">
+              Muat Ulang Data
             </button>
-            <button type="button" id="btnExportCsv" class="px-4 py-2 rounded-xl bg-[#34D399] hover:bg-emerald-300 text-[#090D16] text-xs font-bold transition">
-              📥 Unduh Rekap Excel (.CSV)
+            <button type="button" id="btnExportCsv" class="px-3.5 py-2 rounded-lg bg-[#34D399] hover:bg-emerald-300 text-[#090D16] text-xs font-bold transition">
+              Unduh Rekap (.CSV)
             </button>
-            <button type="button" id="btnDeleteAll" class="px-4 py-2 rounded-xl bg-[#FB7185]/15 hover:bg-[#FB7185]/25 text-[#FB7185] border border-[#FB7185]/35 text-xs font-bold transition">
-              🗑️ Hapus Semua Data
+            <button type="button" id="btnDeleteAll" class="px-3.5 py-2 rounded-lg bg-[#FB7185]/10 hover:bg-[#FB7185]/20 text-[#FB7185] border border-[#FB7185]/30 text-xs font-semibold transition">
+              Hapus Semua Data
             </button>
           </div>
         </div>
 
         <!-- Tabel Rekap Global -->
-        <div class="overflow-x-auto border border-slate-800 rounded-xl">
+        <div class="overflow-x-auto border border-slate-800/90 rounded-lg">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr class="bg-[#090D16] text-[#38BDF8] font-mono border-b border-slate-800">
-                <th class="p-3">Waktu Selesai</th>
-                <th class="p-3">Nama Siswa</th>
-                <th class="p-3">Kelas</th>
-                <th class="p-3">Percobaan</th>
-                <th class="p-3">Skor</th>
-                <th class="p-3">Durasi</th>
-                <th class="p-3">Pindah Tab</th>
-                <th class="p-3">Rekap Butir</th>
-                <th class="p-3">Kode Verifikasi</th>
-                <th class="p-3 text-center">Aksi</th>
+              <tr class="bg-[#090D16] text-[#94A3B8] font-mono border-b border-slate-800">
+                <th class="p-3 font-semibold">Waktu Selesai</th>
+                <th class="p-3 font-semibold">Nama Siswa</th>
+                <th class="p-3 font-semibold">Kelas</th>
+                <th class="p-3 font-semibold">Percobaan</th>
+                <th class="p-3 font-semibold">Skor</th>
+                <th class="p-3 font-semibold">Durasi</th>
+                <th class="p-3 font-semibold">Pindah Tab</th>
+                <th class="p-3 font-semibold">Rekap Butir</th>
+                <th class="p-3 font-semibold">Kode Verifikasi</th>
+                <th class="p-3 font-semibold text-center">Aksi</th>
               </tr>
             </thead>
-            <tbody id="globalHistoryBody" class="divide-y divide-slate-800/80 font-mono text-[#94A3B8]">
+            <tbody id="globalHistoryBody" class="divide-y divide-slate-800/70 font-mono text-[#94A3B8]">
               <tr>
                 <td colspan="10" class="p-6 text-center font-sans text-[#94A3B8]">Memuat data dari database...</td>
               </tr>
@@ -203,20 +205,20 @@
 
   <!-- MODAL KONFIRMASI HAPUS (PENGGANTI CONFIRM) -->
   <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm px-4">
-    <div class="hub-card max-w-md w-full p-6 border-t-4 border-t-[#FB7185] space-y-4">
+    <div class="hub-card max-w-md w-full p-6 border-t-2 border-t-[#FB7185] space-y-4">
       <div class="flex items-center gap-2.5">
-        <span class="text-lg">⚠️</span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#FB7185]"></span>
         <h3 class="font-display font-bold text-lg text-[#F8FAFC]" id="deleteModalTitle">Konfirmasi Hapus Data</h3>
       </div>
       <p class="text-xs sm:text-sm text-[#94A3B8] leading-relaxed" id="deleteModalDesc">
         Apakah Anda yakin ingin menghapus riwayat pengerjaan ini secara permanen dari database?
       </p>
       <div class="flex justify-end gap-2.5 pt-2">
-        <button type="button" id="btnCancelDelete" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[#F8FAFC] text-xs font-semibold transition">
+        <button type="button" id="btnCancelDelete" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#F8FAFC] text-xs font-semibold transition">
           Batal
         </button>
-        <button type="button" id="btnConfirmDelete" class="px-4 py-2 rounded-xl bg-[#FB7185] hover:bg-rose-400 text-[#090D16] text-xs font-bold transition">
-          🗑️ Ya, Hapus Permanen
+        <button type="button" id="btnConfirmDelete" class="px-4 py-2 rounded-lg bg-[#FB7185] hover:bg-rose-400 text-[#090D16] text-xs font-bold transition">
+          Ya, Hapus Permanen
         </button>
       </div>
     </div>
@@ -231,7 +233,6 @@
 
       // =========================================================================
       // KONFIGURASI DEFAULT SUPABASE & KODE AKSES GURU
-      // Ganti nilai di bawah ini dengan kredensial project Supabase Anda sebelum deploy
       // =========================================================================
       const DEFAULT_SUPABASE_URL = 'https://hurrltypqzrsumazkayd.supabase.co'.trim();
       const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1cnJsdHlwcXpyc3VtYXprYXlkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjIzOTMsImV4cCI6MjExMTY5ODM5M30.b6lY912v_Cdv080KSw3ExOjAEys1fKkSbGHKFgaU3IU'.trim();
@@ -243,6 +244,27 @@
       let allFetchedRows = [];
       let pendingDeleteAction = null;
 
+      function getSupabaseConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SB_CFG_KEY) || '{}');
+          return {
+            url: (saved.url || DEFAULT_SUPABASE_URL || '').trim().replace(/\/+$/, ''),
+            anonKey: (saved.anonKey || DEFAULT_SUPABASE_ANON_KEY || '').trim()
+          };
+        } catch (e) {
+          return {
+            url: (DEFAULT_SUPABASE_URL || '').trim().replace(/\/+$/, ''),
+            anonKey: (DEFAULT_SUPABASE_ANON_KEY || '').trim()
+          };
+        }
+      }
+
+      function saveSupabaseConfig(url, anonKey) {
+        try {
+          localStorage.setItem(SB_CFG_KEY, JSON.stringify({ url: url.trim(), anonKey: anonKey.trim() }));
+        } catch (e) {}
+      }
+
       function showGuruToast(title, message, type = 'info') {
         const container = document.getElementById('guruToastContainer');
         if (!container) return;
@@ -252,7 +274,7 @@
           info: 'border-[#38BDF8]'
         };
         const toast = document.createElement('div');
-        toast.className = `pointer-events-auto rounded-2xl border border-slate-700/80 border-l-4 ${borderColors[type] || borderColors.info} bg-[#111827] p-3.5 shadow-2xl transition-opacity duration-300`;
+        toast.className = `pointer-events-auto rounded-xl border border-slate-700/80 border-l-4 ${borderColors[type] || borderColors.info} bg-[#0F1623] p-3.5 shadow-xl transition-opacity duration-300`;
         const tEl = document.createElement('div');
         tEl.className = 'text-xs font-bold text-[#F8FAFC]';
         tEl.textContent = title;
@@ -287,7 +309,6 @@
       async function deleteRowFromSupabase(row) {
         const cfg = getSupabaseConfig();
         if (!cfg.url || !cfg.anonKey || cfg.anonKey.includes('TEMPEL_ANON_KEY')) {
-          // Hapus dari localStorage cadangan
           try {
             const localRaw = JSON.parse(localStorage.getItem('ruang_fisika_11_quiz_attempts') || '[]');
             const filtered = localRaw.filter((item) => item.verificationCode !== row.verification_code);
@@ -348,12 +369,6 @@
         } catch (err) {
           showGuruToast('Gagal Menghapus Semua', `Pastikan policy DELETE sudah aktif di Supabase (${err.message}).`, 'warning');
         }
-      }
-
-      function saveSupabaseConfig(url, anonKey) {
-        try {
-          localStorage.setItem(SB_CFG_KEY, JSON.stringify({ url: url.trim(), anonKey: anonKey.trim() }));
-        } catch (e) {}
       }
 
       function formatDateTime(iso) {
@@ -437,13 +452,12 @@
             tr.appendChild(td);
           });
 
-          // Kolom Tombol Hapus Per Baris
           const actionTd = document.createElement('td');
           actionTd.className = 'p-3 text-center';
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
-          delBtn.className = 'px-2.5 py-1 rounded-lg bg-[#FB7185]/15 hover:bg-[#FB7185]/30 text-[#FB7185] border border-[#FB7185]/35 font-sans text-[11px] font-semibold transition';
-          delBtn.textContent = '🗑️ Hapus';
+          delBtn.className = 'px-2.5 py-1 rounded-md bg-[#FB7185]/10 hover:bg-[#FB7185]/20 text-[#FB7185] border border-[#FB7185]/30 font-sans text-[11px] font-semibold transition';
+          delBtn.textContent = 'Hapus';
           delBtn.addEventListener('click', () => {
             openDeleteModal(
               'Hapus Riwayat Siswa',
@@ -480,7 +494,7 @@
 
         if (!cfg.url || cfg.url.includes('YOUR_PROJECT_ID') || !cfg.anonKey || cfg.anonKey.includes('TEMPEL_ANON_KEY')) {
           if (statusEl) statusEl.textContent = 'Anon Key Supabase belum diisi (Menampilkan data lokal cadangan)';
-          if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-[#FBBF24]';
+          if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-[#FBBF24]';
 
           try {
             const localRaw = JSON.parse(localStorage.getItem('ruang_fisika_11_quiz_attempts') || '[]');
@@ -523,12 +537,12 @@
           allFetchedRows = Array.isArray(data) ? data : [];
 
           if (statusEl) statusEl.textContent = `Terhubung (${allFetchedRows.length} rekaman cloud)`;
-          if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]';
+          if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-[#34D399]';
           applyFilters();
         } catch (err) {
           const reason = err && err.message ? err.message : 'Network error';
           if (statusEl) statusEl.textContent = `Gagal terhubung ke Supabase (${reason}) — Cek URL, Key, atau koneksi internet`;
-          if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-[#FB7185]';
+          if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-[#FB7185]';
         }
       }
 
