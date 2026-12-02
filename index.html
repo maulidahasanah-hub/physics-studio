@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https:; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
   <title>Physics Studio — ParaLab Gerak Parabola (Fisika Kelas 11)</title>
 
   <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & IBM Plex Mono -->
@@ -220,7 +220,7 @@
     </div>
   </header>
 
-  <!-- ==================== NAVIGASI FLOATING PILL 5 MODUL ==================== -->
+  <!-- ==================== NAVIGASI FLOATING PILL 6 MODUL ==================== -->
   <div class="sticky top-4 z-40 px-3 sm:px-6 pointer-events-none mt-2">
     <nav aria-label="Navigasi Modul Pembelajaran" class="pointer-events-auto sticky top-4 z-40 mx-auto w-fit max-w-full overflow-x-auto flex items-center gap-1.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-xl px-2 py-1.5">
       <button type="button" data-target="beranda" class="nav-tab-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 active:scale-95 bg-[#38BDF8] text-[#090D16] shadow-[0_0_16px_rgba(56,189,248,0.4)]">
@@ -901,16 +901,158 @@
               </tr>
             </thead>
             <tbody id="quizHistoryTableBody" class="divide-y divide-slate-800/80 font-mono text-[#94A3B8]">
+            <tr>
+              <td colspan="7" class="p-4 text-center text-[#94A3B8] font-sans">Belum ada riwayat percobaan kuis pada perangkat ini.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- HALAMAN 06: PORTAL GURU (DASHBOARD REKAP EVALUASI DALAM SATU TAB)         -->
+  <!-- ========================================================================= -->
+  <section id="page-guru" class="tab-page hidden space-y-6">
+    <!-- Header Modul 06 -->
+    <div class="hub-module-hero p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 font-mono text-xs font-semibold">Modul 06 • Khusus Pengajar</span>
+          <span class="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-full bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/35">Supabase Cloud</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#F8FAFC]">Portal Guru — Dashboard Rekap Evaluasi</h2>
+        <p class="text-sm text-[#94A3B8] mt-1">Monitoring riwayat pengerjaan seluruh siswa &amp; validasi kode verifikasi dalam satu tampilan.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-jump-tab="kuis" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-[#F8FAFC] border border-slate-700 transition">
+          ← Kembali ke Kuis Siswa
+        </button>
+        <button type="button" id="btnLockPortal" class="hidden px-3.5 py-2 rounded-xl bg-[#FB7185]/15 hover:bg-[#FB7185]/25 text-[#FB7185] border border-[#FB7185]/35 text-xs font-semibold transition">
+          🔒 Kunci Portal
+        </button>
+      </div>
+    </div>
+
+    <!-- GERBANG AKSES GURU -->
+    <div id="teacherAuthGate" class="max-w-lg mx-auto hub-card p-6 sm:p-8 border-t-4 border-t-[#38BDF8] space-y-5">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 font-mono text-xs font-semibold">Akses Terbatas • Khusus Pengajar</span>
+        <h3 class="font-display font-bold text-2xl text-[#F8FAFC] mt-2">Masuk ke Portal Rekap Guru</h3>
+        <p class="text-xs text-[#94A3B8] mt-1 leading-relaxed">
+          Masukkan <strong class="text-[#F8FAFC]">Kode Akses Guru</strong> untuk membuka seluruh data pengerjaan kuis siswa yang tersimpan di database Supabase maupun perangkat ini.
+        </p>
+      </div>
+
+      <form id="teacherLoginForm" class="space-y-4">
+        <div>
+          <label for="teacherPasscode" class="block text-xs font-semibold text-[#94A3B8] mb-1.5">Kode Akses Guru</label>
+          <input type="password" id="teacherPasscode" required placeholder="Masukkan kode akses (default: 12345)..." class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-4 py-2.5 font-mono text-sm text-[#F8FAFC] focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/30 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] font-bold text-sm transition shadow-[0_0_20px_rgba(56,189,248,0.25)]">
+          🔓 Buka Rekap Nilai
+        </button>
+      </form>
+      <p id="authErrorMsg" class="hidden text-xs font-mono text-[#FB7185]"></p>
+    </div>
+
+    <!-- DASHBOARD DATA SUPABASE (TERSEMBUNYI SEBELUM VERIFIKASI) -->
+    <div id="teacherDashboard" class="hidden space-y-6">
+      <!-- Konfigurasi Koneksi Supabase -->
+      <div class="hub-card p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#34D399]" id="supabaseConnDot"></span>
+            <h3 class="text-sm font-bold text-[#F8FAFC]">Status Koneksi Database Supabase</h3>
+          </div>
+          <span class="font-mono text-xs text-[#94A3B8]" id="supabaseConnStatus">Menunggu sinkronisasi...</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <div class="md:col-span-5">
+            <label for="sbUrlInput" class="block text-[11px] font-mono text-[#94A3B8] mb-1">Supabase Project URL</label>
+            <input type="url" id="sbUrlInput" placeholder="https://xyzcompany.supabase.co" class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none" />
+          </div>
+          <div class="md:col-span-5">
+            <label for="sbAnonInput" class="block text-[11px] font-mono text-[#94A3B8] mb-1">Supabase Anon Public Key</label>
+            <input type="password" id="sbAnonInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full rounded-xl border border-slate-700 bg-[#090D16] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none" />
+          </div>
+          <div class="md:col-span-2 flex gap-2">
+            <button type="button" id="btnSaveSbConfig" class="w-full py-2 px-3 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090D16] font-bold text-xs transition">
+              Hubungkan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Statistik Kelas -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
+        <div class="hub-card p-4">
+          <div class="text-xs text-[#94A3B8] font-sans">Total Pengerjaan Masuk</div>
+          <div class="text-2xl font-bold text-[#38BDF8] mt-1" id="statTotalAttempts">0</div>
+        </div>
+        <div class="hub-card p-4">
+          <div class="text-xs text-[#94A3B8] font-sans">Rata-Rata Skor Kelas</div>
+          <div class="text-2xl font-bold text-[#34D399] mt-1" id="statAvgScore">0.0</div>
+        </div>
+        <div class="hub-card p-4">
+          <div class="text-xs text-[#94A3B8] font-sans">Siswa Unik Tercatat</div>
+          <div class="text-2xl font-bold text-[#F8FAFC] mt-1" id="statUniqueStudents">0</div>
+        </div>
+        <div class="hub-card p-4">
+          <div class="text-xs text-[#94A3B8] font-sans">Indikasi Pindah Tab (&gt;0x)</div>
+          <div class="text-2xl font-bold text-[#FB7185] mt-1" id="statTabWarnings">0</div>
+        </div>
+      </div>
+
+      <!-- Filter, Refresh & Ekspor CSV -->
+      <div class="hub-card p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div class="flex flex-wrap items-center gap-2.5 flex-1">
+            <input type="text" id="filterSearchInput" placeholder="Cari nama siswa, kelas, atau kode RF11-..." class="w-full sm:w-72 rounded-xl border border-slate-700 bg-[#090D16] px-3.5 py-2 text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none" />
+            <select id="filterAttemptType" class="rounded-xl border border-slate-700 bg-[#090D16] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#38BDF8] focus:outline-none">
+              <option value="all">Semua Percobaan</option>
+              <option value="first">Hanya Percobaan ke-1 (Resmi)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnRefreshSupabase" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[#38BDF8] border border-slate-700 text-xs font-bold transition">
+              🔄 Muat Ulang Data
+            </button>
+            <button type="button" id="btnExportCsv" class="px-4 py-2 rounded-xl bg-[#34D399] hover:bg-emerald-300 text-[#090D16] text-xs font-bold transition">
+              📥 Unduh Rekap Excel (.CSV)
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabel Rekap Global -->
+        <div class="overflow-x-auto border border-slate-800 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#090D16] text-[#38BDF8] font-mono border-b border-slate-800">
+                <th class="p-3">Waktu Selesai</th>
+                <th class="p-3">Nama Siswa</th>
+                <th class="p-3">Kelas</th>
+                <th class="p-3">Percobaan</th>
+                <th class="p-3">Skor</th>
+                <th class="p-3">Durasi</th>
+                <th class="p-3">Pindah Tab</th>
+                <th class="p-3">Rekap Butir</th>
+                <th class="p-3">Kode Verifikasi</th>
+              </tr>
+            </thead>
+            <tbody id="globalHistoryBody" class="divide-y divide-slate-800/80 font-mono text-[#94A3B8]">
               <tr>
-                <td colspan="7" class="p-4 text-center text-[#94A3B8] font-sans">Belum ada riwayat percobaan kuis pada perangkat ini.</td>
+                <td colspan="9" class="p-6 text-center font-sans text-[#94A3B8]">Memuat data dari database...</td>
               </tr>
             </tbody>
           </table>
-        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-  </main>
+</main>
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="bg-[#090D16] text-[#94A3B8] border-t border-slate-800/90 mt-12 py-5">
@@ -1018,9 +1160,9 @@
       const ENDPOINT_STORAGE_KEY = 'ruang_fisika_11_quiz_endpoint';
       const PROFILE_STORAGE_KEY = 'ruang_fisika_11_student_profile';
 
-      // Konfigurasi Supabase Global (Isi dengan URL & Anon Key Supabase Anda agar otomatis tersimpan ke cloud)
-      const SUPABASE_URL = 'https://hurrltypqzrsumazkayd.supabase.co';
-      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1cnJsdHlwcXpyc3VtYXprYXlkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjIzOTMsImV4cCI6MjExMTY5ODM5M30.b6lY912v_Cdv080KSw3ExOjAEys1fKkSbGHKFgaU3IU';
+      // Konfigurasi Supabase Global (URL Project Anda sudah terpasang otomatis)
+      const SUPABASE_URL = 'https://hurrltypqzrsumazkayd.supabase.co'.trim();
+      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1cnJsdHlwcXpyc3VtYXprYXlkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjIzOTMsImV4cCI6MjExMTY5ODM5M30.b6lY912v_Cdv080KSw3ExOjAEys1fKkSbGHKFgaU3IU'.trim();
 
       function showToast(title, message, type = 'info') {
         const container = document.getElementById('toastContainer');
@@ -2680,15 +2822,18 @@
 
       async function sendAttemptToEndpoint(url, payload) {
         let supabaseSaved = false;
+        let supabaseErrorMsg = '';
 
         // 1. Kirim otomatis ke Supabase jika kredensial sudah dikonfigurasi
-        if (SUPABASE_URL && !SUPABASE_URL.includes('YOUR_PROJECT_ID') && SUPABASE_ANON_KEY) {
+        const cleanSbUrl = (SUPABASE_URL || '').trim().replace(/\/+$/, '');
+        const cleanSbKey = (SUPABASE_ANON_KEY || '').trim();
+        if (cleanSbUrl && !cleanSbUrl.includes('YOUR_PROJECT_ID') && cleanSbKey && !cleanSbKey.includes('TEMPEL_ANON_KEY')) {
           try {
-            const sbRes = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/quiz_attempts`, {
+            const sbRes = await fetch(`${cleanSbUrl}/rest/v1/quiz_attempts`, {
               method: 'POST',
               headers: {
-                apikey: SUPABASE_ANON_KEY,
-                Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                apikey: cleanSbKey,
+                Authorization: `Bearer ${cleanSbKey}`,
                 'Content-Type': 'application/json',
                 Prefer: 'return=minimal'
               },
@@ -2706,20 +2851,28 @@
                 verification_code: payload.verificationCode
               })
             });
-            if (sbRes.ok) supabaseSaved = true;
+            if (sbRes.ok) {
+              supabaseSaved = true;
+            } else {
+              const errText = await sbRes.text().catch(() => '');
+              supabaseErrorMsg = `HTTP ${sbRes.status}${errText ? ': ' + errText.slice(0, 60) : ''}`;
+            }
           } catch (e) {
             supabaseSaved = false;
+            supabaseErrorMsg = e && e.message ? e.message : 'Network/CSP Error';
           }
+        } else {
+          supabaseErrorMsg = 'URL/Key belum diisi';
         }
 
         // 2. Dukungan tambahan jika siswa/guru mengisi URL endpoint kustom
         if (!url) {
-          return supabaseSaved ? 'Tersimpan di Cloud Supabase' : 'Tersimpan Lokal';
+          return supabaseSaved ? 'Tersimpan di Cloud Supabase' : `Tersimpan Lokal (${supabaseErrorMsg})`;
         }
         try {
           const parsedUrl = new URL(url);
           if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
-            return supabaseSaved ? 'Tersimpan di Cloud Supabase' : 'URL Tidak Valid';
+            return supabaseSaved ? 'Tersimpan di Cloud Supabase' : `Tersimpan Lokal (${supabaseErrorMsg})`;
           }
           await fetch(parsedUrl.toString(), {
             method: 'POST',
@@ -2729,7 +2882,7 @@
           });
           return supabaseSaved ? 'Tersimpan di Supabase & Endpoint' : 'Terkirim ke Endpoint';
         } catch (err) {
-          return supabaseSaved ? 'Tersimpan di Cloud Supabase' : 'Gagal Kirim (Tersimpan Lokal)';
+          return supabaseSaved ? 'Tersimpan di Cloud Supabase' : `Tersimpan Lokal (${supabaseErrorMsg})`;
         }
       }
 
