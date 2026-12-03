@@ -309,8 +309,9 @@
           const saved = JSON.parse(localStorage.getItem(SB_CFG_KEY) || '{}');
           const cleanUrl = sanitizeHeaderToken(saved.url || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
           const cleanKey = sanitizeHeaderToken(saved.anonKey || DEFAULT_SUPABASE_ANON_KEY);
+          const isValidApiDomain = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(cleanUrl);
           return {
-            url: cleanUrl.startsWith('https://') ? cleanUrl : DEFAULT_SUPABASE_URL,
+            url: isValidApiDomain ? cleanUrl : DEFAULT_SUPABASE_URL,
             anonKey: cleanKey.startsWith('eyJ') ? cleanKey : DEFAULT_SUPABASE_ANON_KEY
           };
         } catch (e) {
