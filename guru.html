@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https:; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://hurrltypqzrsumazkayd.supabase.co https:; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
   <title>Portal Guru — Rekap Evaluasi Physics Studio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -110,6 +110,17 @@
             <h3 class="text-base font-bold text-[#16263A]">Status Koneksi Database Supabase</h3>
           </div>
           <span class="font-mono text-xs text-[#2A4765]" id="supabaseConnStatus">Menunggu sinkronisasi...</span>
+        </div>
+
+        <!-- Banner Diagnostik Khusus jika Koneksi Mobile Terkendala -->
+        <div id="mobileNetDiagBox" class="hidden p-3.5 rounded-xl bg-[#F5E6DF] border border-[#B85A4A]/40 text-xs text-[#8F3D31] space-y-1.5">
+          <div class="font-bold">⚠️ Koneksi ke Server Supabase Terhambat di Perangkat Ini</div>
+          <p id="mobileNetDiagDetail" class="leading-relaxed"></p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" id="btnResetDefaultSb" class="px-3 py-1 rounded-full bg-[#16263A] text-[#F4F0E6] font-semibold text-[11px]">
+              Reset Pengaturan Koneksi Bawaan
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
@@ -289,24 +300,33 @@
       let allFetchedRows = [];
       let pendingDeleteAction = null;
 
+      function sanitizeHeaderToken(str) {
+        return String(str || '').replace(/[\r\n\t\s]+/g, '').trim();
+      }
+
       function getSupabaseConfig() {
         try {
           const saved = JSON.parse(localStorage.getItem(SB_CFG_KEY) || '{}');
+          const cleanUrl = sanitizeHeaderToken(saved.url || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
+          const cleanKey = sanitizeHeaderToken(saved.anonKey || DEFAULT_SUPABASE_ANON_KEY);
           return {
-            url: (saved.url || DEFAULT_SUPABASE_URL || '').trim().replace(/\/+$/, ''),
-            anonKey: (saved.anonKey || DEFAULT_SUPABASE_ANON_KEY || '').trim()
+            url: cleanUrl.startsWith('https://') ? cleanUrl : DEFAULT_SUPABASE_URL,
+            anonKey: cleanKey.startsWith('eyJ') ? cleanKey : DEFAULT_SUPABASE_ANON_KEY
           };
         } catch (e) {
           return {
-            url: (DEFAULT_SUPABASE_URL || '').trim().replace(/\/+$/, ''),
-            anonKey: (DEFAULT_SUPABASE_ANON_KEY || '').trim()
+            url: DEFAULT_SUPABASE_URL,
+            anonKey: DEFAULT_SUPABASE_ANON_KEY
           };
         }
       }
 
       function saveSupabaseConfig(url, anonKey) {
         try {
-          localStorage.setItem(SB_CFG_KEY, JSON.stringify({ url: url.trim(), anonKey: anonKey.trim() }));
+          localStorage.setItem(SB_CFG_KEY, JSON.stringify({
+            url: sanitizeHeaderToken(url).replace(/\/+$/, ''),
+            anonKey: sanitizeHeaderToken(anonKey)
+          }));
         } catch (e) {}
       }
 
@@ -370,6 +390,8 @@
             : `verification_code=eq.${encodeURIComponent(row.verification_code)}`;
           const res = await fetch(`${cfg.url}/rest/v1/quiz_attempts?${filterQuery}`, {
             method: 'DELETE',
+            mode: 'cors',
+            credentials: 'omit',
             headers: {
               apikey: cfg.anonKey,
               Authorization: `Bearer ${cfg.anonKey}`,
@@ -399,6 +421,8 @@
         try {
           const res = await fetch(`${cfg.url}/rest/v1/quiz_attempts?verification_code=neq.NONE`, {
             method: 'DELETE',
+            mode: 'cors',
+            credentials: 'omit',
             headers: {
               apikey: cfg.anonKey,
               Authorization: `Bearer ${cfg.anonKey}`,
@@ -532,45 +556,56 @@
         updateStats(filtered);
       }
 
+      function loadLocalFallbackRows() {
+        try {
+          const localRaw = JSON.parse(localStorage.getItem('ruang_fisika_11_quiz_attempts') || '[]');
+          allFetchedRows = localRaw.map((item) => ({
+            submitted_at: item.submittedAt,
+            student_name: item.studentName,
+            student_class: item.studentClass,
+            attempt_number: item.attemptNumber,
+            score: item.score,
+            duration_sec: item.durationSec,
+            tab_switch_count: item.tabSwitchCount,
+            per_question_summary: item.perQuestionSummary,
+            verification_code: item.verificationCode
+          })).reverse();
+          applyFilters();
+        } catch (e) {
+          allFetchedRows = [];
+          applyFilters();
+        }
+      }
+
       async function fetchSupabaseAttempts() {
         const cfg = getSupabaseConfig();
         const statusEl = document.getElementById('supabaseConnStatus');
         const dotEl = document.getElementById('supabaseConnDot');
+        const diagBox = document.getElementById('mobileNetDiagBox');
+        const diagDetail = document.getElementById('mobileNetDiagDetail');
+
+        if (diagBox) diagBox.classList.add('hidden');
 
         if (!cfg.url || cfg.url.includes('YOUR_PROJECT_ID') || !cfg.anonKey || cfg.anonKey.includes('TEMPEL_ANON_KEY')) {
           if (statusEl) statusEl.textContent = 'Anon Key Supabase belum diisi (Menampilkan data lokal cadangan)';
           if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
-
-          try {
-            const localRaw = JSON.parse(localStorage.getItem('ruang_fisika_11_quiz_attempts') || '[]');
-            allFetchedRows = localRaw.map((item) => ({
-              submitted_at: item.submittedAt,
-              student_name: item.studentName,
-              student_class: item.studentClass,
-              attempt_number: item.attemptNumber,
-              score: item.score,
-              duration_sec: item.durationSec,
-              tab_switch_count: item.tabSwitchCount,
-              per_question_summary: item.perQuestionSummary,
-              verification_code: item.verificationCode
-            })).reverse();
-            applyFilters();
-          } catch (e) {
-            allFetchedRows = [];
-            applyFilters();
-          }
+          loadLocalFallbackRows();
           return;
         }
 
         if (statusEl) statusEl.textContent = 'Mengambil data dari Supabase...';
         try {
-          const endpoint = `${cfg.url}/rest/v1/quiz_attempts?select=*&order=submitted_at.desc`;
+          // Menggunakan query parameter apikey sekaligus header standar agar kompatibel dengan browser mobile & proxy
+          const endpoint = `${cfg.url}/rest/v1/quiz_attempts?select=*&order=submitted_at.desc&apikey=${encodeURIComponent(cfg.anonKey)}`;
           const res = await fetch(endpoint, {
             method: 'GET',
+            mode: 'cors',
+            credentials: 'omit',
+            cache: 'no-store',
             headers: {
               apikey: cfg.anonKey,
               Authorization: `Bearer ${cfg.anonKey}`,
-              'Content-Type': 'application/json'
+              Accept: 'application/json'
             }
           });
 
@@ -586,8 +621,17 @@
           applyFilters();
         } catch (err) {
           const reason = err && err.message ? err.message : 'Network error';
-          if (statusEl) statusEl.textContent = `Gagal terhubung ke Supabase (${reason}) — Cek URL, Key, atau koneksi internet`;
+          if (statusEl) statusEl.textContent = `Gagal terhubung (${reason}) — Menampilkan cadangan lokal`;
           if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-[#8F3D31]';
+
+          if (diagBox && diagDetail) {
+            diagBox.classList.remove('hidden');
+            diagDetail.innerHTML =
+              `Browser HP gagal menjangkau <strong>${cfg.url}</strong> (${reason}). ` +
+              `Penyebab paling umum di HP: <strong>(1)</strong> Project Supabase gratis sedang berstatus <em>Paused</em> (buka dashboard Supabase lalu klik <em>Restore Project</em>), ` +
+              `<strong>(2)</strong> AdBlocker / <em>Tracking Prevention</em> di browser HP (coba buka di Google Chrome tanpa AdBlock), atau <strong>(3)</strong> Private DNS / jaringan seluler tertentu memblokir domain <code>.supabase.co</code>.`;
+          }
+          loadLocalFallbackRows();
         }
       }
 
@@ -671,6 +715,16 @@
           saveSupabaseConfig(u, k);
           fetchSupabaseAttempts();
         }
+      });
+
+      document.getElementById('btnResetDefaultSb')?.addEventListener('click', () => {
+        try { localStorage.removeItem(SB_CFG_KEY); } catch (e) {}
+        const urlInput = document.getElementById('sbUrlInput');
+        const anonInput = document.getElementById('sbAnonInput');
+        if (urlInput) urlInput.value = DEFAULT_SUPABASE_URL;
+        if (anonInput) anonInput.value = DEFAULT_SUPABASE_ANON_KEY;
+        showGuruToast('Koneksi Direset', 'Menggunakan URL & Anon Key bawaan...', 'info');
+        fetchSupabaseAttempts();
       });
 
       document.getElementById('btnRefreshSupabase')?.addEventListener('click', fetchSupabaseAttempts);
