@@ -19,16 +19,17 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serifEditorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             mono: ['"IBM Plex Mono"', 'monospace'],
           },
           colors: {
-            brandNavy: '#16263A',
-            brandSteel: '#2A4765',
-            brandSage: '#C4D3BA',
-            brandCream: '#F4F0E6',
-            brandBlush: '#F5E6DF',
+            brandCobalt: '#3B5BDB',
+            brandIndigo: '#254EDB',
+            brandSlateBg: '#EEF2FF',
+            brandTextDark: '#1E293B',
+            brandTextMuted: '#475569',
           }
         }
       }
@@ -37,66 +38,108 @@
 
   <style>
     /* ==========================================================================
-       PALET WARNA THE BIO-DYNAMIC LAB (#16263A, #2A4765, #C4D3BA, #F4F0E6, #F5E6DF)
+       PALET WARNA LUMINOUS GLACIER AURORA MESH GRADIENT
+       (Dasar Putih Kebiruan #F8FBFF + Pantulan Kristal Es Biru, Lavender & Pink)
        ========================================================================== */
-    html, body {
-      background-color: #16263A;
-      color: #16263A;
+    @keyframes glacierAuroraFlow {
+      0% {
+        background-position: 0% 50%, 100% 0%, 50% 100%, 0% 0%, 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%, 0% 100%, 80% 20%, 100% 100%, 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%, 100% 0%, 50% 100%, 0% 0%, 0% 50%;
+      }
+    }
+
+    html {
+      overflow-x: hidden;
+      background-color: #F8FBFF;
+    }
+
+    body {
+      background-color: #F8FBFF;
+      background-image:
+        radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.45) 36%, transparent 65%),
+        radial-gradient(at 14% 16%, rgba(125, 211, 252, 0.58) 0px, rgba(186, 230, 253, 0.25) 38%, transparent 62%),
+        radial-gradient(at 86% 18%, rgba(216, 180, 254, 0.56) 0px, rgba(233, 213, 255, 0.24) 38%, transparent 62%),
+        radial-gradient(at 78% 84%, rgba(249, 168, 212, 0.52) 0px, rgba(251, 207, 232, 0.24) 40%, transparent 64%),
+        linear-gradient(125deg, #F8FBFF 0%, #E0F2FE 34%, #F3E8FF 68%, #FCE7F3 100%);
+      background-size: 160% 160%, 180% 180%, 180% 180%, 180% 180%, 200% 200%;
+      animation: glacierAuroraFlow 13s ease-in-out infinite;
+      color: #1E293B;
       overflow-x: hidden;
     }
 
-    /* Custom Scrollbar */
+    /* Custom Scrollbar Soft Periwinkle Scientific */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #16263A;
+      background: #EEF2FF;
     }
     ::-webkit-scrollbar-thumb {
-      background: #2A4765;
+      background: #C7D2FE;
       border-radius: 9999px;
-      border: 1px solid rgba(196, 211, 186, 0.35);
+      border: 1px solid #E0E7FF;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #3B5F85;
+      background: #A5B4FC;
     }
 
-    /* Kartu Glassmorphic Bio-Dynamic Lab + Hover Micro-interactions */
+    /* Kartu Editorial Bento Putih Bersih Semi-Transparan */
     .hub-card {
-      background: linear-gradient(155deg, rgba(244, 240, 230, 0.96) 0%, rgba(255, 255, 255, 0.94) 60%, rgba(245, 230, 223, 0.92) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(196, 211, 186, 0.65);
-      border-radius: 1.25rem;
-      box-shadow: 0 12px 34px rgba(10, 20, 34, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      transition: all 0.3s cubic-bezier(0, 0, 0.2, 1);
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #E0E7FF;
+      border-radius: 1rem;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.06);
+      transition: all 0.25s cubic-bezier(0, 0, 0.2, 1);
     }
     .hub-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(30, 64, 175, 0.3);
-      box-shadow: 0 12px 28px -6px rgba(10, 20, 34, 0.34), 0 4px 12px -2px rgba(30, 64, 175, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transform: translateY(-2px);
+      border-color: rgba(59, 91, 219, 0.32);
+      box-shadow: 0 12px 28px -6px rgba(99, 102, 241, 0.12), 0 4px 10px -2px rgba(30, 41, 59, 0.04);
     }
 
+    /* Kartu Aksen Gradasi Biru-Ungu Lembut */
+    .bento-gradient-card {
+      background: linear-gradient(135deg, #4361EE 0%, #6366F1 100%);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: 1rem;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -4px rgba(67, 97, 238, 0.28);
+      transition: all 0.25s cubic-bezier(0, 0, 0.2, 1);
+    }
+    .bento-gradient-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -4px rgba(99, 102, 241, 0.36);
+    }
+
+    /* Kotak Analitik Mini (KPI / Readout Dashboard) */
     .hub-readout {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(42, 71, 101, 0.16);
-      border-radius: 0.9rem;
-      transition: all 0.3s cubic-bezier(0, 0, 0.2, 1);
+      background: rgba(248, 250, 255, 0.88);
+      border: 1px solid #E0E7FF;
+      border-radius: 0.85rem;
+      transition: all 0.25s cubic-bezier(0, 0, 0.2, 1);
     }
     .hub-readout:hover {
-      transform: translateY(-4px);
-      border-color: rgba(30, 64, 175, 0.3);
-      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.14);
+      transform: translateY(-2px);
+      background: #FFFFFF;
+      border-color: rgba(59, 91, 219, 0.35);
+      box-shadow: 0 6px 14px -4px rgba(99, 102, 241, 0.1);
     }
 
-    /* Range Slider Kustom Sesuai Palet Bio-Dynamic */
+    /* Range Slider Kustom Royal Indigo-Blue */
     input[type="range"].phys-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 6px;
-      background: #D8D3C5;
+      background: #E0E7FF;
       border-radius: 999px;
       outline: none;
       cursor: pointer;
@@ -107,39 +150,52 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #16263A;
-      border: 2.5px solid #C4D3BA;
-      box-shadow: 0 2px 8px rgba(22, 38, 58, 0.35);
+      background: #3B5BDB;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(59, 91, 219, 0.42);
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
     input[type="range"].phys-slider::-webkit-slider-thumb:hover {
       transform: scale(1.15);
-      background: #2A4765;
+      background: #254EDB;
     }
     input[type="range"].phys-slider::-moz-range-thumb {
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #16263A;
-      border: 2.5px solid #C4D3BA;
-      box-shadow: 0 2px 8px rgba(22, 38, 58, 0.35);
+      background: #3B5BDB;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(59, 91, 219, 0.42);
       cursor: pointer;
     }
 
     /* Navigasi Floating Pill Aktif */
     .nav-pill-active {
-      background: #16263A !important;
-      color: #F4F0E6 !important;
-      border-color: #16263A !important;
-      box-shadow: 0 4px 14px rgba(22, 38, 58, 0.28);
+      background: #3B5BDB !important;
+      color: #FFFFFF !important;
+      border-color: #3B5BDB !important;
+      box-shadow: 0 4px 12px rgba(59, 91, 219, 0.28);
     }
 
-    /* Kanvas Simulasi Deep Laboratory Slate */
+    /* Kanvas Simulasi Putih Bersih ala Milimeter Blok Ilmiah */
     .canvas-stage {
-      background: radial-gradient(circle at 75% 20%, #2A4765 0%, #16263A 68%, #0F1B2B 100%);
-      border-radius: 1.15rem;
-      border: 1px solid rgba(196, 211, 186, 0.45);
-      box-shadow: inset 0 2px 24px rgba(8, 16, 28, 0.55);
+      background: #FFFFFF;
+      border-radius: 1rem;
+      border: 1px solid #E0E7FF;
+      box-shadow: inset 0 1px 4px rgba(99, 102, 241, 0.05);
+    }
+
+    /* Kartu Khusus Pratinjau Lintasan di Hero Section */
+    .hero-preview-card {
+      background: #FFFFFF;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(199, 210, 254, 0.85);
+      box-shadow: 0 14px 34px -8px rgba(59, 91, 219, 0.12), 0 4px 12px -2px rgba(30, 41, 59, 0.05);
+      transition: transform 0.25s cubic-bezier(0, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0, 0, 0.2, 1);
+    }
+    .hero-preview-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px -8px rgba(59, 91, 219, 0.16), 0 6px 16px -2px rgba(30, 41, 59, 0.06);
     }
 
     /* Transisi Tab Halus (fadeSlideUp 0.4s ease-out) */
@@ -158,39 +214,36 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-[#C4D3BA] selection:text-[#16263A] relative">
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-[#3B5BDB] selection:text-white relative text-[#1E293B]">
 
-  <!-- LATAR BELAKANG GRADASI & PARTIKEL BIO-DYNAMIC YANG BERGERAK HALUS -->
-  <canvas id="biodynamic-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
-
-  <!-- KONTEN UTAMA DI ATAS LATAR BELAKANG -->
+  <!-- KONTEN UTAMA DI ATAS LATAR BELAKANG GRADASI BIRU-UNGU LEMBUT -->
   <div class="relative z-10 min-h-screen flex flex-col">
 
   <!-- ==================== TOP BRAND BAR ==================== -->
-  <header class="bg-[#16263A]/85 backdrop-blur-xl border-b border-[#C4D3BA]/25 shadow-md">
+  <header class="bg-white/85 backdrop-blur-md border-b border-indigo-100 shadow-[0_4px_20px_rgba(99,102,241,0.05)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
-        <!-- Brand Identity (Gaya Editorial Bio-Dynamic Lab) -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+        <!-- Brand Identity (Gaya Editorial Scientific) -->
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#2A4765] to-[#16263A] border border-[#C4D3BA]/60 flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.3)]">
-              <svg class="w-6 h-6 text-[#C4D3BA]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#3B5BDB] to-[#6366F1] border border-indigo-200/40 flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 19c4-11 12-11 18 0" />
-                <circle cx="12" cy="10.8" r="2.2" fill="#F4F0E6" stroke="none" />
+                <circle cx="12" cy="10.8" r="2.2" fill="#FFFFFF" stroke="none" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 19h18" />
               </svg>
             </div>
             <div>
               <div class="flex items-center gap-2.5">
-                <span class="font-display font-bold text-xl sm:text-2xl tracking-wide text-[#F4F0E6]">PHYSICS STUDIO</span>
-                <span class="px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-widest rounded-full bg-[#C4D3BA]/20 text-[#C4D3BA] border border-[#C4D3BA]/40">Fase F</span>
+                <span class="font-bold text-xl sm:text-2xl tracking-tight text-[#1E293B]">PHYSICS STUDIO</span>
+                <span class="px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-widest rounded-full bg-indigo-50 text-[#3B5BDB] border border-indigo-200">Fase F</span>
               </div>
-              <p class="text-[11px] sm:text-xs text-[#C4D3BA]/85 tracking-wide">Laboratorium Virtual Kinematika 2D • Gerak Parabola</p>
+              <p class="text-[11px] sm:text-xs text-[#475569] tracking-wide">Laboratorium Virtual Kinematika 2D • Gerak Parabola</p>
             </div>
           </div>
 
           <!-- Tombol Hamburger Mobile -->
-          <button id="mobileMenuBtn" type="button" aria-label="Buka Menu Navigasi" class="md:hidden p-2.5 rounded-xl bg-[#2A4765]/70 border border-[#C4D3BA]/35 text-[#F4F0E6] hover:bg-[#2A4765] active:scale-95 transition-transform focus:outline-none">
+          <button id="mobileMenuBtn" type="button" aria-label="Buka Menu Navigasi" class="md:hidden p-2.5 rounded-xl bg-white/90 border border-indigo-100 text-[#1E293B] hover:bg-indigo-50 hover:text-[#3B5BDB] active:scale-95 transition-transform focus:outline-none">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -199,16 +252,16 @@
 
         <!-- Indikator Progres LocalStorage & Kontrol Suara -->
         <div class="flex items-center gap-2.5">
-          <button type="button" id="btnToggleAudio" title="Aktifkan/Matikan Efek Suara Simulasi" class="px-3 py-2 rounded-full bg-[#2A4765]/75 hover:bg-[#2A4765] text-xs font-mono font-semibold text-[#F4F0E6] border border-[#C4D3BA]/40 active:scale-95 transition-transform shadow-sm flex items-center gap-1.5">
+          <button type="button" id="btnToggleAudio" title="Aktifkan/Matikan Efek Suara Simulasi" class="px-3.5 py-2 rounded-full bg-white/90 hover:bg-indigo-50 text-xs font-mono font-semibold text-[#1E293B] hover:text-[#3B5BDB] border border-indigo-100 active:scale-95 transition-transform shadow-2xs flex items-center gap-1.5">
             <span id="audioIcon">🔊</span>
             <span class="hidden sm:inline" id="audioLabel">Suara: Aktif</span>
           </button>
-          <div class="flex items-center gap-3 bg-[#2A4765]/65 px-4 py-2 rounded-full border border-[#C4D3BA]/35 shadow-sm">
+          <div class="flex items-center gap-3 bg-indigo-50/90 px-4 py-2 rounded-full border border-indigo-200/80">
             <div class="text-right">
-              <div class="text-[10px] uppercase tracking-wider text-[#C4D3BA]/80 font-mono">Progres Belajar</div>
-              <div class="text-xs sm:text-sm font-mono font-semibold text-[#F4F0E6]" id="headerProgressText">Skor Kuis: Belum Ada</div>
+              <div class="text-[10px] uppercase tracking-wider text-[#475569] font-mono font-semibold">Progres Belajar</div>
+              <div class="text-xs sm:text-sm font-mono font-bold text-[#3B5BDB]" id="headerProgressText">Skor Kuis: Belum Ada</div>
             </div>
-            <div class="w-2.5 h-2.5 rounded-full bg-[#C4D3BA] shadow-[0_0_10px_#C4D3BA]" title="Tersimpan otomatis di browser"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-[#3B5BDB] shadow-[0_0_8px_rgba(59,91,219,0.5)]" title="Tersimpan otomatis di browser"></div>
           </div>
         </div>
       </div>
@@ -216,20 +269,20 @@
   </header>
 
   <!-- ==================== FLOATING PILL NAVIGATION ==================== -->
-  <nav id="mainNavBar" aria-label="Navigasi Modul Pembelajaran" class="hidden md:flex sticky top-4 z-40 mx-auto w-fit max-w-[95vw] rounded-full bg-white/85 backdrop-blur-md border border-slate-200/80 shadow-lg px-2 py-1.5 mt-4 items-center gap-1.5 overflow-x-auto">
-    <button type="button" data-tab="beranda" class="nav-tab-btn nav-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#16263A] hover:bg-slate-100/80 transition-all duration-300 active:scale-95 whitespace-nowrap">
+  <nav id="mainNavBar" aria-label="Navigasi Modul Pembelajaran" class="hidden md:flex sticky top-4 z-40 mx-auto w-fit max-w-[95vw] rounded-full bg-white/85 backdrop-blur-md border border-indigo-100 shadow-sm px-2 py-1.5 mt-4 items-center gap-1.5 overflow-x-auto">
+    <button type="button" data-tab="beranda" class="nav-tab-btn nav-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#475569] hover:text-[#3B5BDB] hover:bg-indigo-50/80 transition-all duration-300 active:scale-95 whitespace-nowrap">
       01. Beranda
     </button>
-    <button type="button" data-tab="konsep" class="nav-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#16263A] hover:bg-slate-100/80 transition-all duration-300 active:scale-95 whitespace-nowrap">
+    <button type="button" data-tab="konsep" class="nav-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#475569] hover:text-[#3B5BDB] hover:bg-indigo-50/80 transition-all duration-300 active:scale-95 whitespace-nowrap">
       02. Konsep, Rumus &amp; Kalkulator
     </button>
-    <button type="button" data-tab="lab" class="nav-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#16263A] hover:bg-slate-100/80 transition-all duration-300 active:scale-95 whitespace-nowrap">
+    <button type="button" data-tab="lab" class="nav-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#475569] hover:text-[#3B5BDB] hover:bg-indigo-50/80 transition-all duration-300 active:scale-95 whitespace-nowrap">
       03. Virtual Lab Utama
     </button>
-    <button type="button" data-tab="koin" class="nav-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#16263A] hover:bg-slate-100/80 transition-all duration-300 active:scale-95 whitespace-nowrap">
+    <button type="button" data-tab="koin" class="nav-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#475569] hover:text-[#3B5BDB] hover:bg-indigo-50/80 transition-all duration-300 active:scale-95 whitespace-nowrap">
       04. Eksperimen Koin Jatuh
     </button>
-    <button type="button" data-tab="kuis" class="nav-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#16263A] hover:bg-slate-100/80 transition-all duration-300 active:scale-95 whitespace-nowrap">
+    <button type="button" data-tab="kuis" class="nav-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#475569] hover:text-[#3B5BDB] hover:bg-indigo-50/80 transition-all duration-300 active:scale-95 whitespace-nowrap">
       05. Kuis Evaluasi Mandiri
     </button>
   </nav>
@@ -241,34 +294,30 @@
          TAB 1: BERANDA (HERO SECTION, IDENTITAS PEMBUAT & TUJUAN PEMBELAJARAN)
          ======================================================================== -->
     <section id="tab-beranda" class="tab-panel space-y-6">
-      <div class="hub-card p-6 sm:p-10 relative overflow-hidden">
-        <!-- Dekorasi Ambient Botanical & Steel Blue -->
-        <div class="absolute -top-24 -right-24 w-80 h-80 bg-[#C4D3BA]/35 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-[#F5E6DF]/55 rounded-full blur-3xl pointer-events-none"></div>
-
+      <div class="py-2 sm:py-6 px-1 sm:px-2 relative">
         <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C4D3BA]/45 border border-[#16263A]/15 text-[#16263A] text-xs font-mono font-semibold">
-              <span class="w-2 h-2 rounded-full bg-[#2A4765] animate-pulse"></span>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-xs border border-indigo-200/90 text-[#3B5BDB] text-xs font-mono font-semibold shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-[#3B5BDB] animate-pulse"></span>
               FISIKA KELAS XI • KURIKULUM MERDEKA FASE F
             </div>
 
-            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.4rem] text-[#16263A] leading-[1.12] tracking-tight">
-              Visualisasikan Lintasan <span class="italic text-[#2A4765]">Gerak Parabola</span> secara Real-Time.
+            <h1 class="font-bold text-3xl sm:text-5xl lg:text-[3.2rem] text-[#1E293B] leading-[1.15] tracking-tight">
+              Visualisasikan Lintasan <span class="text-[#3B5BDB]">Gerak Parabola</span> secara Real-Time.
             </h1>
 
-            <p class="text-[#364B63] text-sm sm:text-base leading-relaxed max-w-2xl">
-              Eksplorasi perpaduan <strong class="text-[#16263A]">Gerak Lurus Beraturan (GLB)</strong> pada sumbu horizontal dan <strong class="text-[#16263A]">Gerak Lurus Berubah Beraturan (GLBB)</strong> pada sumbu vertikal. Ubah sudut elevasi, kecepatan awal, dan gravitasi secara langsung di laboratorium fisika interaktif.
+            <p class="text-[#334155] text-sm sm:text-base leading-relaxed max-w-2xl">
+              Eksplorasi perpaduan <strong class="text-[#1E293B]">Gerak Lurus Beraturan (GLB)</strong> pada sumbu horizontal dan <strong class="text-[#1E293B]">Gerak Lurus Berubah Beraturan (GLBB)</strong> pada sumbu vertikal. Ubah sudut elevasi, kecepatan awal, dan gravitasi secara langsung di laboratorium fisika interaktif.
             </p>
 
             <div class="flex flex-wrap items-center gap-3.5 pt-1">
-              <button type="button" data-jump-tab="lab" class="px-6 py-3.5 rounded-full bg-[#16263A] hover:bg-[#2A4765] text-[#F4F0E6] font-bold text-sm transition active:scale-95 transition-transform shadow-[0_8px_22px_rgba(22,38,58,0.28)]">
+              <button type="button" data-jump-tab="lab" class="px-6 py-3.5 rounded-full bg-[#3B5BDB] hover:bg-[#254EDB] text-white font-bold text-sm transition active:scale-95 transition-transform shadow-md shadow-[#3B5BDB]/25">
                 Buka Virtual Lab →
               </button>
-              <button type="button" data-jump-tab="konsep" class="px-6 py-3.5 rounded-full bg-white hover:bg-[#F5E6DF]/60 text-[#16263A] border border-[#16263A]/30 font-semibold text-sm transition active:scale-95 transition-transform">
+              <button type="button" data-jump-tab="konsep" class="px-6 py-3.5 rounded-full bg-white/90 hover:bg-white text-[#1E293B] border border-indigo-200/80 hover:border-[#3B5BDB]/40 font-semibold text-sm transition active:scale-95 transition-transform shadow-2xs">
                 Lihat Rumus &amp; Konsep
               </button>
-              <button type="button" id="btnOpenUserGuide" class="px-5 py-3.5 rounded-full bg-[#C4D3BA]/65 hover:bg-[#C4D3BA] text-[#16263A] border border-[#16263A]/20 font-semibold text-sm transition active:scale-95 transition-transform">
+              <button type="button" id="btnOpenUserGuide" class="px-5 py-3.5 rounded-full bg-white/75 hover:bg-white text-[#3B5BDB] border border-indigo-200 font-semibold text-sm transition active:scale-95 transition-transform shadow-2xs">
                 📘 Panduan Penggunaan
               </button>
             </div>
@@ -276,51 +325,51 @@
 
           <!-- Hero Preview Canvas Interaktif -->
           <div class="lg:col-span-5">
-            <div class="canvas-stage p-4 relative">
-              <div class="flex items-center justify-between text-xs font-mono text-[#C4D3BA] mb-2">
-                <span>PRATINJAU LINTASAN (30°, 45°, 60°)</span>
-                <span class="text-[#F4F0E6]">g = 10 m/s²</span>
+            <div class="hero-preview-card p-4 sm:p-5 relative">
+              <div class="flex items-center justify-between text-xs font-mono text-[#475569] mb-2.5">
+                <span class="font-semibold text-[#1E293B]">PRATINJAU LINTASAN (30°, 45°, 60°)</span>
+                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-[#3B5BDB] font-semibold">g = 10 m/s²</span>
               </div>
-              <canvas id="heroPreviewCanvas" class="w-full h-56 sm:h-64 rounded-xl block"></canvas>
-              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono text-[#C4D3BA]/90">
+              <canvas id="heroPreviewCanvas" class="w-full h-56 sm:h-64 rounded-xl block border border-indigo-100 bg-white"></canvas>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono text-[#475569]">
                 <span>v₀ = 25 m/s konstan</span>
-                <span class="text-[#F5E6DF]">Maksimum R pada θ = 45°</span>
+                <span class="text-[#3B5BDB] font-semibold">Maksimum R pada θ = 45°</span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Identitas Pembuat & Tujuan Pembelajaran -->
+      <!-- Identitas Pembuat & Tujuan Pembelajaran (Bento Layout) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Kartu Identitas Pembuat -->
         <div class="lg:col-span-5 hub-card p-6 space-y-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-[#16263A] text-[#C4D3BA] flex items-center justify-center font-mono text-sm font-bold shrink-0 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-[#3B5BDB] text-white flex items-center justify-center font-mono text-sm font-bold shrink-0 shadow-xs">
               ID
             </div>
             <div>
-              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2A4765]">Profil Pembuat</div>
-              <h2 class="font-display font-bold text-2xl text-[#16263A]">Identitas Pembuat</h2>
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#3B5BDB]">Profil Pembuat</div>
+              <h2 class="font-bold text-xl sm:text-2xl text-[#1E293B]">Identitas Pembuat</h2>
             </div>
           </div>
 
           <div class="space-y-2.5 text-xs sm:text-sm">
             <div class="hub-readout px-4 py-3 flex items-center justify-between gap-2">
-              <span class="text-[#364B63]">Nama Pembuat</span>
-              <span class="font-semibold text-[#16263A] text-right">Maulida Hasanah</span>
+              <span class="text-[#475569]">Nama Pembuat</span>
+              <span class="font-bold text-[#1E293B] text-right">Maulida Hasanah</span>
             </div>
             <div class="hub-readout px-4 py-3 flex items-center justify-between gap-2">
-              <span class="text-[#364B63]">Instansi / Sekolah</span>
-              <span class="font-semibold text-[#16263A] text-right">Universitas Samudra</span>
+              <span class="text-[#475569]">Instansi / Sekolah</span>
+              <span class="font-bold text-[#1E293B] text-right">Universitas Samudra</span>
             </div>
             <div class="hub-readout px-4 py-3 flex items-center justify-between gap-2">
-              <span class="text-[#364B63]">Mata Pelajaran</span>
-              <span class="font-mono text-xs font-semibold text-[#2A4765] text-right">Fisika SMA Kelas XI (Fase F)</span>
+              <span class="text-[#475569]">Mata Pelajaran</span>
+              <span class="font-mono text-xs font-semibold text-[#3B5BDB] text-right">Fisika SMA Kelas XI (Fase F)</span>
             </div>
             <div class="hub-readout px-4 py-3 flex items-center justify-between gap-2">
-              <span class="text-[#364B63]">Topik Materi</span>
-              <span class="font-mono text-xs font-semibold text-[#2E6B4E] text-right">Kinematika 2D: Gerak Parabola</span>
+              <span class="text-[#475569]">Topik Materi</span>
+              <span class="font-mono text-xs font-semibold text-[#059669] text-right">Kinematika 2D: Gerak Parabola</span>
             </div>
           </div>
         </div>
@@ -328,30 +377,30 @@
         <!-- Kartu Tujuan Pembelajaran -->
         <div class="lg:col-span-7 hub-card p-6 space-y-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-[#C4D3BA] text-[#16263A] border border-[#16263A]/20 flex items-center justify-center font-mono text-sm font-bold shrink-0 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#3B5BDB] border border-indigo-200 flex items-center justify-center font-mono text-sm font-bold shrink-0">
               TP
             </div>
             <div>
-              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2E6B4E]">Capaian Kurikulum Merdeka Fase F</div>
-              <h2 class="font-display font-bold text-2xl text-[#16263A]">Tujuan Pembelajaran</h2>
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#3B5BDB]">Capaian Kurikulum Merdeka Fase F</div>
+              <h2 class="font-bold text-xl sm:text-2xl text-[#1E293B]">Tujuan Pembelajaran</h2>
             </div>
           </div>
 
-          <p class="text-xs sm:text-sm text-[#364B63] leading-relaxed">
-            Setelah mempelajari modul dan melakukan percobaan pada laboratorium virtual <strong class="text-[#16263A]">Physics Studio</strong>, peserta didik diharapkan mampu:
+          <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            Setelah mempelajari modul dan melakukan percobaan pada laboratorium virtual <strong class="text-[#1E293B]">Physics Studio</strong>, peserta didik diharapkan mampu:
           </p>
 
-          <ul class="space-y-2.5 text-xs sm:text-sm text-[#16263A]">
+          <ul class="space-y-2.5 text-xs sm:text-sm text-[#1E293B]">
             <li class="hub-readout p-3.5 flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-[#16263A] text-[#F4F0E6] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-              <span>Menganalisis gerak parabola sebagai perpaduan antara <strong class="text-[#2A4765]">Gerak Lurus Beraturan (GLB)</strong> pada sumbu horizontal dan <strong class="text-[#8F3D31]">Gerak Lurus Berubah Beraturan (GLBB)</strong> pada sumbu vertikal secara vektoris.</span>
+              <span class="w-6 h-6 rounded-full bg-[#3B5BDB] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Menganalisis gerak parabola sebagai perpaduan antara <strong class="text-[#059669]">Gerak Lurus Beraturan (GLB)</strong> pada sumbu horizontal dan <strong class="text-[#DC2626]">Gerak Lurus Berubah Beraturan (GLBB)</strong> pada sumbu vertikal secara vektoris.</span>
             </li>
             <li class="hub-readout p-3.5 flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-[#16263A] text-[#F4F0E6] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-              <span>Menentukan besaran-besaran fisis gerak parabola meliputi komponen kecepatan awal (<span class="font-mono font-semibold text-[#16263A]">v₀ₓ, v₀ᵧ</span>), waktu mencapai puncak (<span class="font-mono font-semibold text-[#16263A]">tₚ</span>), tinggi maksimum (<span class="font-mono font-semibold text-[#16263A]">Hₘₐₓ</span>), dan jangkauan mendatar (<span class="font-mono font-semibold text-[#16263A]">R</span>).</span>
+              <span class="w-6 h-6 rounded-full bg-[#3B5BDB] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Menentukan besaran-besaran fisis gerak parabola meliputi komponen kecepatan awal (<span class="font-mono font-semibold text-[#3B5BDB]">v₀ₓ, v₀ᵧ</span>), waktu mencapai puncak (<span class="font-mono font-semibold text-[#3B5BDB]">tₚ</span>), tinggi maksimum (<span class="font-mono font-semibold text-[#3B5BDB]">Hₘₐₓ</span>), dan jangkauan mendatar (<span class="font-mono font-semibold text-[#3B5BDB]">R</span>).</span>
             </li>
             <li class="hub-readout p-3.5 flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-[#16263A] text-[#F4F0E6] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span class="w-6 h-6 rounded-full bg-[#3B5BDB] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
               <span>Menyelidiki pengaruh sudut elevasi, kecepatan awal, dan percepatan gravitasi terhadap lintasan proyektil melalui simulasi interaktif serta membuktikan independensi gerak vertikal dan horizontal pada percobaan koin jatuh.</span>
             </li>
           </ul>
@@ -364,49 +413,49 @@
          ======================================================================== -->
     <section id="tab-konsep" class="tab-panel hidden space-y-6">
       <div class="hub-card p-6 sm:p-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#16263A]/15">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-indigo-100">
           <div>
-            <span class="font-mono text-xs font-semibold text-[#2A4765]">MODUL 02 • Ringkasan Materi &amp; Alat Hitung</span>
-            <h2 class="font-display font-bold text-3xl text-[#16263A] mt-0.5">Konsep Dasar, Bank Rumus &amp; Kalkulator Gerak Parabola</h2>
+            <span class="font-mono text-xs font-semibold text-[#3B5BDB]">MODUL 02 • Ringkasan Materi &amp; Alat Hitung</span>
+            <h2 class="font-bold text-2xl sm:text-3xl text-[#1E293B] mt-0.5">Konsep Dasar, Bank Rumus &amp; Kalkulator Gerak Parabola</h2>
           </div>
-          <span class="px-3 py-1 rounded-full bg-[#C4D3BA]/50 border border-[#16263A]/15 font-mono text-xs font-semibold text-[#16263A]">Gesekan Udara Diabaikan</span>
+          <span class="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 font-mono text-xs font-semibold text-[#3B5BDB]">Gesekan Udara Diabaikan</span>
         </div>
 
-        <p class="mt-4 text-sm text-[#364B63] leading-relaxed">
-          Ketika sebuah benda dilemparkan dengan kecepatan awal <span class="font-mono font-semibold text-[#16263A]">v₀</span> membentuk sudut elevasi <span class="font-mono font-semibold text-[#16263A]">θ</span> terhadap bidang datar, geraknya dapat diuraikan menjadi dua komponen yang saling tegak lurus dan <strong>saling bebas (independen)</strong>:
+        <p class="mt-4 text-sm text-[#475569] leading-relaxed">
+          Ketika sebuah benda dilemparkan dengan kecepatan awal <span class="font-mono font-semibold text-[#1E293B]">v₀</span> membentuk sudut elevasi <span class="font-mono font-semibold text-[#1E293B]">θ</span> terhadap bidang datar, geraknya dapat diuraikan menjadi dua komponen yang saling tegak lurus dan <strong>saling bebas (independen)</strong>:
         </p>
 
         <!-- Dua Kolom Konsep GLB vs GLBB -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
           <!-- Sumbu X (GLB) -->
-          <div class="hub-readout p-5 border-t-4 border-t-[#4E7A5B] space-y-3">
+          <div class="hub-readout p-5 border-t-4 border-t-[#059669] space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="font-bold text-base text-[#16263A]">Komponen Horizontal (Sumbu-X)</h3>
-              <span class="px-2.5 py-0.5 text-xs font-mono font-semibold rounded-full bg-[#C4D3BA]/60 text-[#16263A]">GLB (aₓ = 0)</span>
+              <h3 class="font-bold text-base text-[#1E293B]">Komponen Horizontal (Sumbu-X)</h3>
+              <span class="px-2.5 py-0.5 text-xs font-mono font-semibold rounded-full bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]">GLB (aₓ = 0)</span>
             </div>
-            <p class="text-xs text-[#364B63] leading-relaxed">
+            <p class="text-xs text-[#475569] leading-relaxed">
               Tidak ada percepatan pada arah mendatar, sehingga komponen kecepatan horizontal selalu <strong>konstan</strong> sepanjang lintasan.
             </p>
-            <div class="bg-[#16263A] text-[#F4F0E6] rounded-xl p-3.5 font-mono text-xs sm:text-sm space-y-1.5 shadow-inner">
-              <div class="text-[#C4D3BA]">v₀ₓ = v₀ · cos(θ)</div>
+            <div class="bg-[#F1F5F9] border border-indigo-100 text-[#1E293B] rounded-xl p-3.5 font-mono text-xs sm:text-sm space-y-1.5">
+              <div class="text-[#059669] font-semibold">v₀ₓ = v₀ · cos(θ)</div>
               <div>vₓ(t) = v₀ₓ = konstan</div>
-              <div class="text-[#F5E6DF]">x(t) = v₀ · cos(θ) · t</div>
+              <div class="text-[#3B5BDB] font-semibold">x(t) = v₀ · cos(θ) · t</div>
             </div>
           </div>
 
           <!-- Sumbu Y (GLBB) -->
-          <div class="hub-readout p-5 border-t-4 border-t-[#B85A4A] space-y-3">
+          <div class="hub-readout p-5 border-t-4 border-t-[#DC2626] space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="font-bold text-base text-[#16263A]">Komponen Vertikal (Sumbu-Y)</h3>
-              <span class="px-2.5 py-0.5 text-xs font-mono font-semibold rounded-full bg-[#F5E6DF] text-[#8F3D31]">GLBB (aᵧ = -g)</span>
+              <h3 class="font-bold text-base text-[#1E293B]">Komponen Vertikal (Sumbu-Y)</h3>
+              <span class="px-2.5 py-0.5 text-xs font-mono font-semibold rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]">GLBB (aᵧ = -g)</span>
             </div>
-            <p class="text-xs text-[#364B63] leading-relaxed">
-              Dipengaruhi percepatan gravitasi ke bawah (<span class="font-mono font-semibold text-[#16263A]">g</span>). Di titik tertinggi lintasan, kecepatan vertikal sesaat bernilai nol (<span class="font-mono font-semibold text-[#8F3D31]">vᵧ = 0</span>).
+            <p class="text-xs text-[#475569] leading-relaxed">
+              Dipengaruhi percepatan gravitasi ke bawah (<span class="font-mono font-semibold text-[#1E293B]">g</span>). Di titik tertinggi lintasan, kecepatan vertikal sesaat bernilai nol (<span class="font-mono font-semibold text-[#DC2626]">vᵧ = 0</span>).
             </p>
-            <div class="bg-[#16263A] text-[#F4F0E6] rounded-xl p-3.5 font-mono text-xs sm:text-sm space-y-1.5 shadow-inner">
-              <div class="text-[#F5E6DF]">v₀ᵧ = v₀ · sin(θ)</div>
+            <div class="bg-[#F1F5F9] border border-indigo-100 text-[#1E293B] rounded-xl p-3.5 font-mono text-xs sm:text-sm space-y-1.5">
+              <div class="text-[#DC2626] font-semibold">v₀ᵧ = v₀ · sin(θ)</div>
               <div>vᵧ(t) = v₀ · sin(θ) − g · t</div>
-              <div class="text-[#C4D3BA]">y(t) = v₀ · sin(θ) · t − ½ · g · t²</div>
+              <div class="text-[#3B5BDB] font-semibold">y(t) = v₀ · sin(θ) · t − ½ · g · t²</div>
             </div>
           </div>
         </div>
@@ -414,24 +463,24 @@
         <!-- 4 Kartu Rumus Turunan Penting -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
           <div class="hub-readout p-4">
-            <div class="text-xs font-semibold text-[#2A4765]">1. Waktu Titik Puncak</div>
-            <div class="font-mono text-sm font-bold text-[#16263A] mt-2">tₚ = (v₀ · sin θ) / g</div>
-            <p class="text-[11px] text-[#364B63] mt-1.5">Syarat: vᵧ = 0 saat benda mencapai tinggi maksimum.</p>
+            <div class="text-xs font-semibold text-[#3B5BDB]">1. Waktu Titik Puncak</div>
+            <div class="font-mono text-sm font-bold text-[#1E293B] mt-2">tₚ = (v₀ · sin θ) / g</div>
+            <p class="text-[11px] text-[#475569] mt-1.5">Syarat: vᵧ = 0 saat benda mencapai tinggi maksimum.</p>
           </div>
           <div class="hub-readout p-4">
-            <div class="text-xs font-semibold text-[#2A4765]">2. Tinggi Maksimum</div>
-            <div class="font-mono text-sm font-bold text-[#16263A] mt-2">Hₘₐₓ = (v₀² · sin² θ) / 2g</div>
-            <p class="text-[11px] text-[#364B63] mt-1.5">Ketinggian vertikal tertinggi yang dicapai proyektil.</p>
+            <div class="text-xs font-semibold text-[#3B5BDB]">2. Tinggi Maksimum</div>
+            <div class="font-mono text-sm font-bold text-[#1E293B] mt-2">Hₘₐₓ = (v₀² · sin² θ) / 2g</div>
+            <p class="text-[11px] text-[#475569] mt-1.5">Ketinggian vertikal tertinggi yang dicapai proyektil.</p>
           </div>
           <div class="hub-readout p-4">
-            <div class="text-xs font-semibold text-[#2A4765]">3. Waktu Total di Udara</div>
-            <div class="font-mono text-sm font-bold text-[#16263A] mt-2">tₜₒₜₐₗ = 2 · tₚ = (2v₀ sin θ)/g</div>
-            <p class="text-[11px] text-[#364B63] mt-1.5">Berlaku simetris jika titik awal &amp; jatuh sejajar (y = 0).</p>
+            <div class="text-xs font-semibold text-[#3B5BDB]">3. Waktu Total di Udara</div>
+            <div class="font-mono text-sm font-bold text-[#1E293B] mt-2">tₜₒₜₐₗ = 2 · tₚ = (2v₀ sin θ)/g</div>
+            <p class="text-[11px] text-[#475569] mt-1.5">Berlaku simetris jika titik awal &amp; jatuh sejajar (y = 0).</p>
           </div>
           <div class="hub-readout p-4">
-            <div class="text-xs font-semibold text-[#2A4765]">4. Jangkauan Mendatar</div>
-            <div class="font-mono text-sm font-bold text-[#16263A] mt-2">R = (v₀² · sin 2θ) / g</div>
-            <p class="text-[11px] text-[#364B63] mt-1.5">Jarak mendatar maksimum tercapai saat θ = 45°.</p>
+            <div class="text-xs font-semibold text-[#3B5BDB]">4. Jangkauan Mendatar</div>
+            <div class="font-mono text-sm font-bold text-[#1E293B] mt-2">R = (v₀² · sin 2θ) / g</div>
+            <p class="text-[11px] text-[#475569] mt-1.5">Jarak mendatar maksimum tercapai saat θ = 45°.</p>
           </div>
         </div>
       </div>
@@ -441,22 +490,22 @@
         <!-- Contoh Soal Pembahasan -->
         <div class="lg:col-span-5 hub-card p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-semibold text-[#2E6B4E]">CONTOH SOAL &amp; PEMBAHASAN</span>
-            <span class="text-xs font-mono text-[#364B63]">sin 37° = 0,6</span>
+            <span class="font-mono text-xs font-semibold text-[#059669]">CONTOH SOAL &amp; PEMBAHASAN</span>
+            <span class="text-xs font-mono text-[#475569]">sin 37° = 0,6</span>
           </div>
-          <h3 class="font-display font-bold text-2xl text-[#16263A]">Tendangan Bola Sudut 37°</h3>
-          <p class="text-xs sm:text-sm text-[#364B63] leading-relaxed">
-            Sebuah bola ditendang dengan kecepatan awal <span class="font-mono font-semibold text-[#16263A]">v₀ = 20 m/s</span> pada sudut elevasi <span class="font-mono font-semibold text-[#16263A]">θ = 37°</span> (<span class="font-mono">g = 10 m/s²</span>). Hitunglah tinggi maksimum dan jarak mendatar terjauh bola!
+          <h3 class="font-bold text-xl sm:text-2xl text-[#1E293B]">Tendangan Bola Sudut 37°</h3>
+          <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            Sebuah bola ditendang dengan kecepatan awal <span class="font-mono font-semibold text-[#1E293B]">v₀ = 20 m/s</span> pada sudut elevasi <span class="font-mono font-semibold text-[#1E293B]">θ = 37°</span> (<span class="font-mono">g = 10 m/s²</span>). Hitunglah tinggi maksimum dan jarak mendatar terjauh bola!
           </p>
-          <div class="bg-[#16263A] text-[#F4F0E6] rounded-xl p-4 font-mono text-xs space-y-2 leading-relaxed">
-            <div class="text-[#C4D3BA]">Diketahui: v₀ = 20 m/s, θ = 37°, sin 37° = 0,6, cos 37° = 0,8</div>
-            <div>• v₀ₓ = 20 × 0,8 = <span class="text-white font-semibold">16 m/s</span></div>
-            <div>• v₀ᵧ = 20 × 0,6 = <span class="text-white font-semibold">12 m/s</span></div>
-            <div>• tₚ = v₀ᵧ / g = 12 / 10 = <span class="text-[#C4D3BA] font-semibold">1,2 s</span> (tₜₒₜₐₗ = 2,4 s)</div>
-            <div>• Hₘₐₓ = v₀ᵧ² / (2g) = 144 / 20 = <span class="text-[#F5E6DF] font-semibold">7,2 meter</span></div>
-            <div>• R = v₀ₓ × tₜₒₜₐₗ = 16 × 2,4 = <span class="text-[#F5E6DF] font-semibold">38,4 meter</span></div>
+          <div class="bg-[#F8FAFF] border border-indigo-100 text-[#1E293B] rounded-xl p-4 font-mono text-xs space-y-2 leading-relaxed">
+            <div class="text-[#3B5BDB] font-semibold">Diketahui: v₀ = 20 m/s, θ = 37°, sin 37° = 0,6, cos 37° = 0,8</div>
+            <div>• v₀ₓ = 20 × 0,8 = <span class="text-[#1E293B] font-bold">16 m/s</span></div>
+            <div>• v₀ᵧ = 20 × 0,6 = <span class="text-[#1E293B] font-bold">12 m/s</span></div>
+            <div>• tₚ = v₀ᵧ / g = 12 / 10 = <span class="text-[#059669] font-bold">1,2 s</span> (tₜₒₜₐₗ = 2,4 s)</div>
+            <div>• Hₘₐₓ = v₀ᵧ² / (2g) = 144 / 20 = <span class="text-[#3B5BDB] font-bold">7,2 meter</span></div>
+            <div>• R = v₀ₓ × tₜₒₜₐₗ = 16 × 2,4 = <span class="text-[#3B5BDB] font-bold">38,4 meter</span></div>
           </div>
-          <button type="button" id="loadExampleToCalcBtn" class="w-full py-2.5 px-4 rounded-full bg-[#C4D3BA]/65 hover:bg-[#C4D3BA] text-[#16263A] border border-[#16263A]/20 font-semibold text-xs transition active:scale-95 transition-transform">
+          <button type="button" id="loadExampleToCalcBtn" class="w-full py-2.5 px-4 rounded-full bg-indigo-50 hover:bg-indigo-100/80 text-[#3B5BDB] border border-indigo-200 font-semibold text-xs transition active:scale-95 transition-transform">
             Uji Angka Contoh Soal Ini ke Kalkulator →
           </button>
         </div>
@@ -465,65 +514,65 @@
         <div class="lg:col-span-7 hub-card p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="font-mono text-xs font-semibold text-[#2A4765]">KALKULATOR GERAK PARABOLA</span>
-              <h3 class="font-display font-bold text-2xl text-[#16263A]">Hitung Parameter Gerak Parabola</h3>
+              <span class="font-mono text-xs font-semibold text-[#3B5BDB]">KALKULATOR GERAK PARABOLA</span>
+              <h3 class="font-bold text-xl sm:text-2xl text-[#1E293B]">Hitung Parameter Gerak Parabola</h3>
             </div>
-            <button type="button" id="saveCalcLogBtn" class="px-4 py-2 rounded-full bg-[#16263A] hover:bg-[#2A4765] text-[#F4F0E6] text-xs font-semibold transition active:scale-95 transition-transform shadow-sm">
+            <button type="button" id="saveCalcLogBtn" class="px-4 py-2 rounded-full bg-[#3B5BDB] hover:bg-[#254EDB] text-white text-xs font-semibold transition active:scale-95 transition-transform shadow-sm">
               + Simpan ke Catatan
             </button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label for="calcV0" class="block text-xs font-semibold text-[#2A4765] mb-1">Kecepatan Awal v₀ (m/s)</label>
-              <input type="number" id="calcV0" value="25" min="1" max="500" step="0.5" class="w-full rounded-xl border border-[#16263A]/25 bg-white px-3.5 py-2.5 font-mono text-sm font-semibold text-[#16263A] focus:border-[#16263A] focus:ring-2 focus:ring-[#C4D3BA] focus:outline-none" />
+              <label for="calcV0" class="block text-xs font-semibold text-[#475569] mb-1">Kecepatan Awal v₀ (m/s)</label>
+              <input type="number" id="calcV0" value="25" min="1" max="500" step="0.5" class="w-full rounded-xl border border-indigo-100 bg-[#F8FAFF] focus:bg-white px-3.5 py-2.5 font-mono text-sm font-semibold text-[#1E293B] focus:border-[#3B5BDB] focus:ring-2 focus:ring-[#3B5BDB]/20 focus:outline-none" />
             </div>
             <div>
-              <label for="calcTheta" class="block text-xs font-semibold text-[#2A4765] mb-1">Sudut Elevasi θ (derajat)</label>
-              <input type="number" id="calcTheta" value="45" min="0" max="90" step="1" class="w-full rounded-xl border border-[#16263A]/25 bg-white px-3.5 py-2.5 font-mono text-sm font-semibold text-[#16263A] focus:border-[#16263A] focus:ring-2 focus:ring-[#C4D3BA] focus:outline-none" />
+              <label for="calcTheta" class="block text-xs font-semibold text-[#475569] mb-1">Sudut Elevasi θ (derajat)</label>
+              <input type="number" id="calcTheta" value="45" min="0" max="90" step="1" class="w-full rounded-xl border border-indigo-100 bg-[#F8FAFF] focus:bg-white px-3.5 py-2.5 font-mono text-sm font-semibold text-[#1E293B] focus:border-[#3B5BDB] focus:ring-2 focus:ring-[#3B5BDB]/20 focus:outline-none" />
             </div>
             <div>
-              <label for="calcG" class="block text-xs font-semibold text-[#2A4765] mb-1">Gravitasi g (m/s²)</label>
-              <input type="number" id="calcG" value="9.8" min="0.5" max="50" step="0.1" class="w-full rounded-xl border border-[#16263A]/25 bg-white px-3.5 py-2.5 font-mono text-sm font-semibold text-[#16263A] focus:border-[#16263A] focus:ring-2 focus:ring-[#C4D3BA] focus:outline-none" />
+              <label for="calcG" class="block text-xs font-semibold text-[#475569] mb-1">Gravitasi g (m/s²)</label>
+              <input type="number" id="calcG" value="9.8" min="0.5" max="50" step="0.1" class="w-full rounded-xl border border-indigo-100 bg-[#F8FAFF] focus:bg-white px-3.5 py-2.5 font-mono text-sm font-semibold text-[#1E293B] focus:border-[#3B5BDB] focus:ring-2 focus:ring-[#3B5BDB]/20 focus:outline-none" />
             </div>
           </div>
 
-          <!-- Readout Hasil Kalkulator -->
+          <!-- Readout Hasil Kalkulator (Kotak KPI Analitik) -->
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono">
             <div class="hub-readout p-3.5">
-              <div class="text-[11px] text-[#364B63]">Komponen v₀ₓ</div>
-              <div class="text-base font-bold text-[#2E6B4E] mt-0.5" id="resV0x">17.68 m/s</div>
+              <div class="text-[11px] text-[#475569]">Komponen v₀ₓ</div>
+              <div class="text-base font-bold text-[#059669] mt-0.5" id="resV0x">17.68 m/s</div>
             </div>
             <div class="hub-readout p-3.5">
-              <div class="text-[11px] text-[#364B63]">Komponen v₀ᵧ</div>
-              <div class="text-base font-bold text-[#8F3D31] mt-0.5" id="resV0y">17.68 m/s</div>
+              <div class="text-[11px] text-[#475569]">Komponen v₀ᵧ</div>
+              <div class="text-base font-bold text-[#DC2626] mt-0.5" id="resV0y">17.68 m/s</div>
             </div>
             <div class="hub-readout p-3.5">
-              <div class="text-[11px] text-[#364B63]">Waktu Puncak (tₚ)</div>
-              <div class="text-base font-bold text-[#16263A] mt-0.5" id="resTp">1.80 s</div>
+              <div class="text-[11px] text-[#475569]">Waktu Puncak (tₚ)</div>
+              <div class="text-base font-bold text-[#1E293B] mt-0.5" id="resTp">1.80 s</div>
             </div>
             <div class="hub-readout p-3.5">
-              <div class="text-[11px] text-[#364B63]">Tinggi Maksimum (Hₘₐₓ)</div>
-              <div class="text-base font-bold text-[#2A4765] mt-0.5" id="resHmax">15.94 m</div>
+              <div class="text-[11px] text-[#475569]">Tinggi Maksimum (Hₘₐₓ)</div>
+              <div class="text-base font-bold text-[#3B5BDB] mt-0.5" id="resHmax">15.94 m</div>
             </div>
             <div class="hub-readout p-3.5">
-              <div class="text-[11px] text-[#364B63]">Waktu Total (tₜₒₜₐₗ)</div>
-              <div class="text-base font-bold text-[#16263A] mt-0.5" id="resTtotal">3.61 s</div>
+              <div class="text-[11px] text-[#475569]">Waktu Total (tₜₒₜₐₗ)</div>
+              <div class="text-base font-bold text-[#1E293B] mt-0.5" id="resTtotal">3.61 s</div>
             </div>
-            <div class="hub-readout p-3.5">
-              <div class="text-[11px] text-[#364B63]">Jangkauan Jauh (R)</div>
-              <div class="text-base font-bold text-[#2E6B4E] mt-0.5" id="resRange">63.78 m</div>
+            <div class="bento-gradient-card p-3.5">
+              <div class="text-[11px] text-white/90">Jangkauan Jauh (R)</div>
+              <div class="text-base font-bold text-white mt-0.5" id="resRange">63.78 m</div>
             </div>
           </div>
 
           <!-- Log Catatan Eksperimen LocalStorage -->
           <div class="pt-1">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold text-[#2A4765]">Catatan Perhitungan Tersimpan</span>
-              <button type="button" id="clearCalcLogBtn" class="text-[11px] font-mono text-[#8F3D31] hover:underline">Hapus Riwayat</button>
+              <span class="text-xs font-semibold text-[#475569]">Catatan Perhitungan Tersimpan</span>
+              <button type="button" id="clearCalcLogBtn" class="text-[11px] font-mono text-[#DC2626] hover:underline">Hapus Riwayat</button>
             </div>
-            <div id="calcHistoryList" class="space-y-1.5 max-h-28 overflow-y-auto text-xs font-mono text-[#364B63]">
-              <div class="text-[#364B63]/70 italic">Belum ada catatan tersimpan. Klik "+ Simpan ke Catatan".</div>
+            <div id="calcHistoryList" class="space-y-1.5 max-h-28 overflow-y-auto text-xs font-mono text-[#475569]">
+              <div class="text-[#475569]/75 italic">Belum ada catatan tersimpan. Klik "+ Simpan ke Catatan".</div>
             </div>
           </div>
         </div>
@@ -540,14 +589,14 @@
           <div class="hub-card p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <span class="font-mono text-[11px] font-semibold text-[#2A4765]">MODUL 03 • SIMULASI PROYEKTIL 2D</span>
-                <h2 class="font-display font-bold text-2xl text-[#16263A]">Kanvas Eksperimen Gerak Parabola</h2>
+                <span class="font-mono text-[11px] font-semibold text-[#3B5BDB]">MODUL 03 • SIMULASI PROYEKTIL 2D</span>
+                <h2 class="font-bold text-xl sm:text-2xl text-[#1E293B]">Kanvas Eksperimen Gerak Parabola</h2>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="btnMissionTarget90" class="px-3.5 py-1.5 rounded-full bg-[#F5E6DF] hover:bg-[#edd4c8] text-[#8F3D31] border border-[#B85A4A]/35 text-xs font-semibold transition active:scale-95 transition-transform">
+                <button type="button" id="btnMissionTarget90" class="px-3.5 py-1.5 rounded-full bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] border border-[#FECACA] text-xs font-semibold transition active:scale-95 transition-transform">
                   🎯 Misi 1: Tembak 90m
                 </button>
-                <button type="button" id="btnMissionPeak" class="px-3.5 py-1.5 rounded-full bg-[#C4D3BA]/55 hover:bg-[#C4D3BA] text-[#16263A] border border-[#16263A]/20 text-xs font-semibold transition active:scale-95 transition-transform">
+                <button type="button" id="btnMissionPeak" class="px-3.5 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100/80 text-[#3B5BDB] border border-indigo-200 text-xs font-semibold transition active:scale-95 transition-transform">
                   ⛰️ Misi 2: Jeda di Puncak
                 </button>
               </div>
@@ -555,81 +604,81 @@
 
             <!-- Stage Kanvas Responsif -->
             <div class="canvas-stage p-2 sm:p-3 relative">
-              <div id="labCaseBanner" class="hidden mb-2 px-3.5 py-2 rounded-xl bg-[#F4F0E6] text-[#16263A] text-xs font-medium shadow-md flex items-center justify-between gap-2">
+              <div id="labCaseBanner" class="hidden mb-2 px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-[#1E293B] text-xs font-medium flex items-center justify-between gap-2">
                 <span id="labCaseBannerText"></span>
-                <button type="button" id="btnCloseCaseBanner" class="text-[#8F3D31] font-bold hover:underline shrink-0">✕</button>
+                <button type="button" id="btnCloseCaseBanner" class="text-[#DC2626] font-bold hover:underline shrink-0">✕</button>
               </div>
-              <canvas id="mainLabCanvas" class="w-full h-[310px] sm:h-[390px] rounded-xl block"></canvas>
+              <canvas id="mainLabCanvas" class="w-full h-[310px] sm:h-[390px] rounded-xl block border border-indigo-100"></canvas>
             </div>
 
             <!-- Baris Kontrol Pemutaran Animasi -->
             <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="btnLabLaunch" class="px-5 py-2.5 rounded-full bg-[#16263A] hover:bg-[#2A4765] text-[#F4F0E6] font-bold text-xs sm:text-sm transition active:scale-95 transition-transform shadow-md">
+                <button type="button" id="btnLabLaunch" class="px-5 py-2.5 rounded-full bg-[#3B5BDB] hover:bg-[#254EDB] text-white font-bold text-xs sm:text-sm transition active:scale-95 transition-transform shadow-md shadow-[#3B5BDB]/20">
                   ▶ Luncurkan
                 </button>
-                <button type="button" id="btnLabPause" class="px-4 py-2.5 rounded-full bg-white hover:bg-[#F5E6DF]/60 text-[#16263A] border border-[#16263A]/25 font-semibold text-xs sm:text-sm transition active:scale-95 transition-transform">
+                <button type="button" id="btnLabPause" class="px-4 py-2.5 rounded-full bg-white hover:bg-indigo-50/60 text-[#1E293B] border border-indigo-100 hover:border-[#3B5BDB]/40 font-semibold text-xs sm:text-sm transition active:scale-95 transition-transform">
                   ⏸ Jeda / Lanjut
                 </button>
-                <button type="button" id="btnLabReset" class="px-4 py-2.5 rounded-full bg-white hover:bg-[#F5E6DF]/60 text-[#16263A] border border-[#16263A]/25 font-semibold text-xs sm:text-sm transition active:scale-95 transition-transform">
+                <button type="button" id="btnLabReset" class="px-4 py-2.5 rounded-full bg-white hover:bg-indigo-50/60 text-[#1E293B] border border-indigo-100 hover:border-[#3B5BDB]/40 font-semibold text-xs sm:text-sm transition active:scale-95 transition-transform">
                   ↺ Reset
                 </button>
               </div>
 
               <!-- Toggle Slow-Motion & Jejak Stroboskopik -->
               <div class="flex items-center gap-4 text-xs">
-                <label class="inline-flex items-center gap-2 cursor-pointer text-[#16263A] font-medium select-none">
-                  <input type="checkbox" id="chkSlowMo" class="rounded border-[#16263A]/30 text-[#16263A] focus:ring-[#C4D3BA]" />
+                <label class="inline-flex items-center gap-2 cursor-pointer text-[#1E293B] font-medium select-none">
+                  <input type="checkbox" id="chkSlowMo" class="rounded border-indigo-200 text-[#3B5BDB] focus:ring-[#3B5BDB]" />
                   <span>Slow-Motion (0.3x)</span>
                 </label>
-                <label class="inline-flex items-center gap-2 cursor-pointer text-[#16263A] font-medium select-none">
-                  <input type="checkbox" id="chkStrobe" checked class="rounded border-[#16263A]/30 text-[#16263A] focus:ring-[#C4D3BA]" />
+                <label class="inline-flex items-center gap-2 cursor-pointer text-[#1E293B] font-medium select-none">
+                  <input type="checkbox" id="chkStrobe" checked class="rounded border-indigo-200 text-[#3B5BDB] focus:ring-[#3B5BDB]" />
                   <span>Jejak Titik (0.2s)</span>
                 </label>
               </div>
             </div>
 
             <!-- Preset Uji Contoh Soal 2 & Contoh Soal 3 -->
-            <div class="mt-4 pt-3.5 border-t border-[#16263A]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div class="text-xs font-semibold text-[#2A4765]"> Uji Kasus :</div>
+            <div class="mt-4 pt-3.5 border-t border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="text-xs font-semibold text-[#475569]"> Uji Kasus :</div>
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="btnCaseExample2" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-[#F5E6DF] text-[#16263A] border border-[#16263A]/20 text-xs font-semibold transition active:scale-95 transition-transform">
+                <button type="button" id="btnCaseExample2" class="px-3.5 py-1.5 rounded-full bg-[#F8FAFF] hover:bg-indigo-50 text-[#1E293B] hover:text-[#3B5BDB] border border-indigo-100 text-xs font-semibold transition active:scale-95 transition-transform">
                   📘 Contoh Soal 2: Bola 37° (v₀=20 m/s)
                 </button>
-                <button type="button" id="btnCaseExample3" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-[#C4D3BA]/55 text-[#16263A] border border-[#16263A]/20 text-xs font-semibold transition active:scale-95 transition-transform">
+                <button type="button" id="btnCaseExample3" class="px-3.5 py-1.5 rounded-full bg-[#F8FAFF] hover:bg-indigo-50 text-[#1E293B] hover:text-[#3B5BDB] border border-indigo-100 text-xs font-semibold transition active:scale-95 transition-transform">
                   🎯 Contoh Soal 3: Simetri 30° vs 60° (v₀=30 m/s)
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Panel Telemetri Real-Time -->
+          <!-- Panel Telemetri Real-Time (KPI Analitik & Kartu Highlight Biru-Ungu) -->
           <div class="hub-card p-4">
-            <div class="text-xs font-mono font-semibold text-[#2A4765] mb-2.5">TELEMETRI REAL-TIME (SAAT TERBANG)</div>
+            <div class="text-xs font-mono font-semibold text-[#3B5BDB] mb-2.5">TELEMETRI REAL-TIME (SAAT TERBANG)</div>
             <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 font-mono">
               <div class="hub-readout p-2.5">
-                <div class="text-[10px] text-[#364B63]">Waktu (t)</div>
-                <div class="text-sm font-bold text-[#16263A]" id="telTime">0.00 s</div>
+                <div class="text-[10px] text-[#475569]">Waktu (t)</div>
+                <div class="text-sm font-bold text-[#1E293B]" id="telTime">0.00 s</div>
               </div>
               <div class="hub-readout p-2.5">
-                <div class="text-[10px] text-[#364B63]">Posisi X</div>
-                <div class="text-sm font-bold text-[#2E6B4E]" id="telX">0.00 m</div>
+                <div class="text-[10px] text-[#475569]">Posisi X</div>
+                <div class="text-sm font-bold text-[#059669]" id="telX">0.00 m</div>
               </div>
               <div class="hub-readout p-2.5">
-                <div class="text-[10px] text-[#364B63]">Tinggi Y</div>
-                <div class="text-sm font-bold text-[#2A4765]" id="telY">0.00 m</div>
+                <div class="text-[10px] text-[#475569]">Tinggi Y</div>
+                <div class="text-sm font-bold text-[#3B5BDB]" id="telY">0.00 m</div>
               </div>
               <div class="hub-readout p-2.5">
-                <div class="text-[10px] text-[#364B63]">Kecepatan vₓ</div>
-                <div class="text-sm font-bold text-[#2E6B4E]" id="telVx">0.00 m/s</div>
+                <div class="text-[10px] text-[#475569]">Kecepatan vₓ</div>
+                <div class="text-sm font-bold text-[#059669]" id="telVx">0.00 m/s</div>
               </div>
               <div class="hub-readout p-2.5">
-                <div class="text-[10px] text-[#364B63]">Kecepatan vᵧ</div>
-                <div class="text-sm font-bold text-[#8F3D31]" id="telVy">0.00 m/s</div>
+                <div class="text-[10px] text-[#475569]">Kecepatan vᵧ</div>
+                <div class="text-sm font-bold text-[#DC2626]" id="telVy">0.00 m/s</div>
               </div>
-              <div class="hub-readout p-2.5">
-                <div class="text-[10px] text-[#364B63]">Resultan |v|</div>
-                <div class="text-sm font-bold text-[#16263A]" id="telVtotal">0.00 m/s</div>
+              <div class="bento-gradient-card p-2.5">
+                <div class="text-[10px] text-white/90">Resultan |v|</div>
+                <div class="text-sm font-bold text-white" id="telVtotal">0.00 m/s</div>
               </div>
             </div>
           </div>
@@ -638,13 +687,13 @@
         <!-- Panel Kontrol Parameter (4 Kolom) -->
         <div class="lg:col-span-4 space-y-4">
           <div class="hub-card p-5 space-y-5">
-            <h3 class="font-display font-bold text-xl text-[#16263A] border-b border-[#16263A]/15 pb-2.5">Parameter Peluncuran</h3>
+            <h3 class="font-bold text-lg text-[#1E293B] border-b border-indigo-100 pb-2.5">Parameter Peluncuran</h3>
 
             <!-- Slider Kecepatan Awal -->
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs font-mono">
-                <span class="text-[#364B63] font-sans font-medium">Kecepatan Awal (v₀)</span>
-                <span class="text-[#16263A] font-bold" id="lblLabV0">30 m/s</span>
+                <span class="text-[#475569] font-sans font-medium">Kecepatan Awal (v₀)</span>
+                <span class="text-[#3B5BDB] font-bold" id="lblLabV0">30 m/s</span>
               </div>
               <input type="range" id="sldLabV0" min="5" max="60" step="1" value="30" class="phys-slider" />
             </div>
@@ -652,8 +701,8 @@
             <!-- Slider Sudut Elevasi -->
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs font-mono">
-                <span class="text-[#364B63] font-sans font-medium">Sudut Elevasi (θ)</span>
-                <span class="text-[#16263A] font-bold" id="lblLabAngle">45°</span>
+                <span class="text-[#475569] font-sans font-medium">Sudut Elevasi (θ)</span>
+                <span class="text-[#3B5BDB] font-bold" id="lblLabAngle">45°</span>
               </div>
               <input type="range" id="sldLabAngle" min="0" max="90" step="1" value="45" class="phys-slider" />
             </div>
@@ -661,25 +710,25 @@
             <!-- Slider Gravitasi & Preset Planet -->
             <div class="space-y-2">
               <div class="flex justify-between text-xs font-mono">
-                <span class="text-[#364B63] font-sans font-medium">Gravitasi (g)</span>
-                <span class="text-[#2A4765] font-bold" id="lblLabGravity">9.8 m/s²</span>
+                <span class="text-[#475569] font-sans font-medium">Gravitasi (g)</span>
+                <span class="text-[#3B5BDB] font-bold" id="lblLabGravity">9.8 m/s²</span>
               </div>
               <input type="range" id="sldLabGravity" min="1.6" max="20" step="0.1" value="9.8" class="phys-slider" />
               <div class="grid grid-cols-3 gap-1.5 pt-1">
-                <button type="button" data-gravity="9.8" class="preset-g-btn py-1.5 px-2 rounded-full bg-[#16263A] text-xs font-mono font-semibold text-[#F4F0E6] border border-[#16263A] active:scale-95 transition-transform">Bumi 9.8</button>
-                <button type="button" data-gravity="10.0" class="preset-g-btn py-1.5 px-2 rounded-full bg-white hover:bg-[#F5E6DF] text-xs font-mono text-[#16263A] border border-[#16263A]/20 active:scale-95 transition-transform">Ideal 10</button>
-                <button type="button" data-gravity="1.6" class="preset-g-btn py-1.5 px-2 rounded-full bg-white hover:bg-[#F5E6DF] text-xs font-mono text-[#16263A] border border-[#16263A]/20 active:scale-95 transition-transform">Bulan 1.6</button>
+                <button type="button" data-gravity="9.8" class="preset-g-btn py-1.5 px-2 rounded-full bg-[#3B5BDB] text-xs font-mono font-semibold text-white border border-[#3B5BDB] active:scale-95 transition-transform">Bumi 9.8</button>
+                <button type="button" data-gravity="10.0" class="preset-g-btn py-1.5 px-2 rounded-full bg-[#F8FAFF] hover:bg-indigo-50 text-xs font-mono text-[#1E293B] border border-indigo-100 active:scale-95 transition-transform">Ideal 10</button>
+                <button type="button" data-gravity="1.6" class="preset-g-btn py-1.5 px-2 rounded-full bg-[#F8FAFF] hover:bg-indigo-50 text-xs font-mono text-[#1E293B] border border-indigo-100 active:scale-95 transition-transform">Bulan 1.6</button>
               </div>
             </div>
 
             <!-- Target Sasaran Kustom -->
-            <div class="pt-3 border-t border-[#16263A]/15 space-y-2">
+            <div class="pt-3 border-t border-indigo-100 space-y-2">
               <div class="flex items-center justify-between">
-                <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#16263A] cursor-pointer">
-                  <input type="checkbox" id="chkTargetMode" checked class="rounded border-[#16263A]/30 text-[#16263A]" />
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#1E293B] cursor-pointer">
+                  <input type="checkbox" id="chkTargetMode" checked class="rounded border-indigo-200 text-[#3B5BDB]" />
                   <span>Aktifkan Sasaran Target</span>
                 </label>
-                <span class="font-mono text-xs font-bold text-[#8F3D31]" id="lblTargetDist">90 m</span>
+                <span class="font-mono text-xs font-bold text-[#DC2626]" id="lblTargetDist">90 m</span>
               </div>
               <input type="range" id="sldTargetDist" min="10" max="250" step="2" value="90" class="phys-slider" />
             </div>
@@ -687,31 +736,31 @@
 
           <!-- Legenda Visual Vektor -->
           <div class="hub-card p-4 text-xs space-y-2.5">
-            <div class="font-bold text-[#16263A] border-b border-[#16263A]/12 pb-1.5">Panduan Visual Kanvas</div>
-            <div class="flex items-center gap-2.5 text-[#364B63]">
-              <span class="w-3 h-3 rounded-full bg-[#F4F0E6] border border-[#16263A] inline-block shrink-0"></span>
-              <span>Kurva Warm Cream: Lintasan Parabola</span>
+            <div class="font-bold text-[#1E293B] border-b border-indigo-100 pb-1.5">Panduan Visual Kanvas</div>
+            <div class="flex items-center gap-2.5 text-[#475569]">
+              <span class="w-3 h-3 rounded-full bg-[#254EDB] inline-block shrink-0"></span>
+              <span>Kurva Royal Cobalt: Lintasan Parabola</span>
             </div>
-            <div class="flex items-center gap-2.5 text-[#364B63]">
-              <span class="w-3 h-3 rounded-full bg-[#C4D3BA] border border-[#16263A] inline-block shrink-0"></span>
-              <span>Panah Botanical Sage: Kecepatan Horizontal (v<sub>x</sub>)</span>
+            <div class="flex items-center gap-2.5 text-[#475569]">
+              <span class="w-3 h-3 rounded-full bg-[#059669] inline-block shrink-0"></span>
+              <span>Panah Emerald Green: Kecepatan Horizontal (v<sub>x</sub>)</span>
             </div>
-            <div class="flex items-center gap-2.5 text-[#364B63]">
-              <span class="w-3 h-3 rounded-full bg-[#E07A6B] inline-block shrink-0"></span>
-              <span>Panah &amp; Sasaran Blush Coral: Kecepatan (v<sub>y</sub>) &amp; Target</span>
+            <div class="flex items-center gap-2.5 text-[#475569]">
+              <span class="w-3 h-3 rounded-full bg-[#DC2626] inline-block shrink-0"></span>
+              <span>Panah &amp; Sasaran Crimson Red: Kecepatan (v<sub>y</sub>) &amp; Target</span>
             </div>
-            <div class="flex items-center gap-2.5 text-[#364B63]">
-              <span class="w-3 h-3 rounded-full bg-[#F6D365] inline-block shrink-0"></span>
-              <span>Panah Emas &amp; Titik Puncak: Resultan (v) &amp; H<sub>max</sub></span>
+            <div class="flex items-center gap-2.5 text-[#475569]">
+              <span class="w-3 h-3 rounded-full bg-[#D97706] inline-block shrink-0"></span>
+              <span>Panah Amber &amp; Titik Puncak: Resultan (v) &amp; H<sub>max</sub></span>
             </div>
           </div>
 
           <!-- Lembar Refleksi & Observasi Terpandu (Aspek Afektif & Psikomotorik) -->
-          <div class="hub-card p-4 text-xs space-y-2.5 border-l-4 border-l-[#4E7A5B]">
-            <div class="font-bold text-[#16263A]">📝 Pertanyaan Refleksi Eksperimen</div>
-            <ol class="list-decimal list-inside text-[#364B63] space-y-1.5 leading-relaxed">
-              <li>Bandingkan panjang panah <strong class="text-[#16263A]">v<sub>x</sub></strong> saat naik, di puncak, dan saat turun. Mengapa nilainya tidak berubah?</li>
-              <li>Pada sudut elevasi berapa jangkauan mendatar (<strong class="text-[#16263A]">R</strong>) mencapai nilai maksimum untuk v<sub>0</sub> yang sama?</li>
+          <div class="hub-card p-4 text-xs space-y-2.5 border-l-4 border-l-[#3B5BDB]">
+            <div class="font-bold text-[#1E293B]">📝 Pertanyaan Refleksi Eksperimen</div>
+            <ol class="list-decimal list-inside text-[#475569] space-y-1.5 leading-relaxed">
+              <li>Bandingkan panjang panah <strong class="text-[#1E293B]">v<sub>x</sub></strong> saat naik, di puncak, dan saat turun. Mengapa nilainya tidak berubah?</li>
+              <li>Pada sudut elevasi berapa jangkauan mendatar (<strong class="text-[#1E293B]">R</strong>) mencapai nilai maksimum untuk v<sub>0</sub> yang sama?</li>
             </ol>
           </div>
         </div>
@@ -723,35 +772,35 @@
          ======================================================================== -->
     <section id="tab-koin" class="tab-panel hidden space-y-5">
       <div class="hub-card p-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[#16263A]/15">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-indigo-100">
           <div>
-            <span class="font-mono text-xs font-semibold text-[#2E6B4E]">MODUL 04 • EKSPERIMEN KOIN JATUH</span>
-            <h2 class="font-display font-bold text-3xl text-[#16263A] mt-0.5">Pembuktian Independensi Gerak: Koin Jatuh Bebas vs Terlontar Mendatar</h2>
+            <span class="font-mono text-xs font-semibold text-[#3B5BDB]">MODUL 04 • EKSPERIMEN KOIN JATUH</span>
+            <h2 class="font-bold text-2xl sm:text-3xl text-[#1E293B] mt-0.5">Pembuktian Independensi Gerak: Koin Jatuh Bebas vs Terlontar Mendatar</h2>
           </div>
-          <span class="px-3 py-1 rounded-full bg-[#F5E6DF] border border-[#B85A4A]/30 font-mono text-xs font-semibold text-[#8F3D31]">t_jatuh = √(2h / g)</span>
+          <span class="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 font-mono text-xs font-semibold text-[#3B5BDB]">t_jatuh = √(2h / g)</span>
         </div>
 
-        <p class="mt-3 text-xs sm:text-sm text-[#364B63] leading-relaxed">
-          Dua koin identik dilepaskan secara bersamaan dari ketinggian meja <span class="font-mono font-semibold text-[#16263A]">h</span>. <strong>Koin A</strong> dijatuhkan vertikal tanpa kecepatan awal (<span class="font-mono font-semibold text-[#2A4765]">v₀ₓ = 0</span>), sedangkan <strong>Koin B</strong> disentil mendatar dengan kecepatan horizontal <span class="font-mono font-semibold text-[#2E6B4E]">v₀ₓ</span>. Perhatikan garis hubung putus-putus horizontal di antara kedua koin!
+        <p class="mt-3 text-xs sm:text-sm text-[#475569] leading-relaxed">
+          Dua koin identik dilepaskan secara bersamaan dari ketinggian meja <span class="font-mono font-semibold text-[#1E293B]">h</span>. <strong>Koin A</strong> dijatuhkan vertikal tanpa kecepatan awal (<span class="font-mono font-semibold text-[#3B5BDB]">v₀ₓ = 0</span>), sedangkan <strong>Koin B</strong> disentil mendatar dengan kecepatan horizontal <span class="font-mono font-semibold text-[#059669]">v₀ₓ</span>. Perhatikan garis hubung putus-putus horizontal di antara kedua koin!
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-8 hub-card p-4 sm:p-5 space-y-4">
           <div class="canvas-stage p-2 sm:p-3">
-            <canvas id="coinExpCanvas" class="w-full h-[300px] sm:h-[360px] rounded-xl block"></canvas>
+            <canvas id="coinExpCanvas" class="w-full h-[300px] sm:h-[360px] rounded-xl block border border-indigo-100"></canvas>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
-              <button type="button" id="btnCoinDrop" class="px-5 py-2.5 rounded-full bg-[#16263A] hover:bg-[#2A4765] text-[#F4F0E6] font-bold text-xs sm:text-sm transition active:scale-95 transition-transform shadow-md">
+              <button type="button" id="btnCoinDrop" class="px-5 py-2.5 rounded-full bg-[#3B5BDB] hover:bg-[#254EDB] text-white font-bold text-xs sm:text-sm transition active:scale-95 transition-transform shadow-md shadow-[#3B5BDB]/20">
                 ▶ Jatuhkan Kedua Koin
               </button>
-              <button type="button" id="btnCoinReset" class="px-4 py-2.5 rounded-full bg-white hover:bg-[#F5E6DF]/60 text-[#16263A] border border-[#16263A]/25 font-semibold text-xs sm:text-sm transition active:scale-95 transition-transform">
+              <button type="button" id="btnCoinReset" class="px-4 py-2.5 rounded-full bg-white hover:bg-indigo-50/60 text-[#1E293B] border border-indigo-100 hover:border-[#3B5BDB]/40 font-semibold text-xs sm:text-sm transition active:scale-95 transition-transform">
                 ↺ Ulangi
               </button>
             </div>
-            <div class="font-mono text-xs sm:text-sm text-[#16263A] font-semibold bg-white px-4 py-2 rounded-full border border-[#16263A]/15" id="coinStatusText">
+            <div class="font-mono text-xs sm:text-sm text-[#1E293B] font-semibold bg-[#F8FAFF] px-4 py-2 rounded-full border border-indigo-100" id="coinStatusText">
               Status: Siap Dijatuhkan
             </div>
           </div>
@@ -759,46 +808,46 @@
 
         <div class="lg:col-span-4 space-y-4">
           <div class="hub-card p-5 space-y-4">
-            <h3 class="font-display font-bold text-xl text-[#16263A] border-b border-[#16263A]/15 pb-2">Pengaturan Meja Percobaan</h3>
+            <h3 class="font-bold text-lg text-[#1E293B] border-b border-indigo-100 pb-2">Pengaturan Meja Percobaan</h3>
 
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs font-mono">
-                <span class="text-[#364B63] font-sans font-medium">Tinggi Meja (h)</span>
-                <span class="text-[#16263A] font-bold" id="lblCoinHeight">20 m</span>
+                <span class="text-[#475569] font-sans font-medium">Tinggi Meja (h)</span>
+                <span class="text-[#3B5BDB] font-bold" id="lblCoinHeight">20 m</span>
               </div>
               <input type="range" id="sldCoinHeight" min="5" max="45" step="1" value="20" class="phys-slider" />
             </div>
 
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs font-mono">
-                <span class="text-[#364B63] font-sans font-medium">Kecepatan Dorong Koin B (v₀ₓ)</span>
-                <span class="text-[#2E6B4E] font-bold" id="lblCoinVx">12 m/s</span>
+                <span class="text-[#475569] font-sans font-medium">Kecepatan Dorong Koin B (v₀ₓ)</span>
+                <span class="text-[#059669] font-bold" id="lblCoinVx">12 m/s</span>
               </div>
               <input type="range" id="sldCoinVx" min="2" max="25" step="1" value="12" class="phys-slider" />
             </div>
 
             <div class="hub-readout p-3.5 font-mono text-xs space-y-2">
               <div class="flex justify-between">
-                <span class="text-[#364B63]">Waktu Jatuh Koin A:</span>
-                <span class="text-[#2A4765] font-bold" id="valCoinTimeA">2.02 s</span>
+                <span class="text-[#475569]">Waktu Jatuh Koin A:</span>
+                <span class="text-[#3B5BDB] font-bold" id="valCoinTimeA">2.02 s</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-[#364B63]">Waktu Jatuh Koin B:</span>
-                <span class="text-[#2E6B4E] font-bold" id="valCoinTimeB">2.02 s</span>
+                <span class="text-[#475569]">Waktu Jatuh Koin B:</span>
+                <span class="text-[#059669] font-bold" id="valCoinTimeB">2.02 s</span>
               </div>
-              <div class="flex justify-between border-t border-[#16263A]/12 pt-1.5">
-                <span class="text-[#364B63]">Jarak Mendatar Koin B:</span>
-                <span class="text-[#16263A] font-bold" id="valCoinRangeB">24.24 m</span>
+              <div class="flex justify-between border-t border-indigo-100 pt-1.5">
+                <span class="text-[#475569]">Jarak Mendatar Koin B:</span>
+                <span class="text-[#1E293B] font-bold" id="valCoinRangeB">24.24 m</span>
               </div>
             </div>
           </div>
 
-          <div class="hub-card p-5 text-xs space-y-2 leading-relaxed">
-            <div class="font-bold text-[#16263A] text-sm">💡 Kesimpulan</div>
-            <p class="text-[#364B63]">
-              Kedua koin menyentuh lantai pada <strong class="text-[#16263A]">waktu yang persis sama</strong> (<span class="font-mono font-semibold text-[#2E6B4E]">t = √(2h/g)</span>) dan menghasilkan satu bunyi <em>"KLIK!"</em> bersamaan. Ini membuktikan bahwa gerak horizontal tidak memengaruhi percepatan gravitasi vertikal.
+          <div class="bento-gradient-card p-5 text-xs space-y-2 leading-relaxed">
+            <div class="font-bold text-white text-sm">💡 Kesimpulan</div>
+            <p class="text-white/95">
+              Kedua koin menyentuh lantai pada <strong class="text-white">waktu yang persis sama</strong> (<span class="font-mono font-semibold bg-white/15 px-1.5 py-0.5 rounded">t = √(2h/g)</span>) dan menghasilkan satu bunyi <em>"KLIK!"</em> bersamaan. Ini membuktikan bahwa gerak horizontal tidak memengaruhi percepatan gravitasi vertikal.
             </p>
-            <div class="pt-2 border-t border-[#16263A]/12 text-[#2A4765] font-medium">
+            <div class="pt-2 border-t border-white/20 text-white/90 font-medium">
               <strong>Refleksi Kritis:</strong> Jika kecepatan dorong Koin B diperbesar hingga 10 m/s, apakah Koin B mendarat lebih lambat atau tetap bersamaan dengan Koin A? Uji dengan slider di atas!
             </div>
           </div>
@@ -814,53 +863,53 @@
       <div class="hub-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="font-mono text-xs font-semibold text-[#2A4765]">MODUL 05 • KUIS EVALUASI</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-[#C4D3BA]/55 text-[#16263A] border border-[#16263A]/20 font-mono text-[11px] font-semibold">Soal &amp; Opsi Diacak</span>
+            <span class="font-mono text-xs font-semibold text-[#3B5BDB]">MODUL 05 • KUIS EVALUASI</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-[#3B5BDB] border border-indigo-200 font-mono text-[11px] font-semibold">Soal &amp; Opsi Diacak</span>
           </div>
-          <h2 class="font-display font-bold text-3xl text-[#16263A] mt-1">Kuis Evaluasi Gerak Parabola </h2>
-          <p class="text-xs sm:text-sm text-[#364B63] mt-1">
+          <h2 class="font-bold text-2xl sm:text-3xl text-[#1E293B] mt-1">Kuis Evaluasi Gerak Parabola </h2>
+          <p class="text-xs sm:text-sm text-[#475569] mt-1">
             Isi identitas lengkap sebelum memulai. Sistem mencatat durasi pengerjaan, percobaan ke-<em>n</em>, perpindahan tab, serta menerbitkan <strong>Kode Verifikasi Unik</strong> untuk rekap guru.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <div class="hub-readout px-3.5 py-2 text-right font-mono">
-            <div class="text-[10px] text-[#364B63]">DURASI SESI</div>
-            <div class="text-sm font-bold text-[#16263A]" id="quizTimerDisplay">00:00</div>
+          <div class="hub-readout px-4 py-2.5 text-right font-mono">
+            <div class="text-[10px] text-[#475569] font-semibold">DURASI SESI</div>
+            <div class="text-sm font-bold text-[#3B5BDB]" id="quizTimerDisplay">00:00</div>
           </div>
-          <div class="hub-readout px-3.5 py-2 text-right font-mono">
-            <div class="text-[10px] text-[#364B63]">PINDAH TAB</div>
-            <div class="text-sm font-bold text-[#2E6B4E]" id="quizTabSwitchDisplay">0x</div>
+          <div class="hub-readout px-4 py-2.5 text-right font-mono">
+            <div class="text-[10px] text-[#475569] font-semibold">PINDAH TAB</div>
+            <div class="text-sm font-bold text-[#059669]" id="quizTabSwitchDisplay">0x</div>
           </div>
         </div>
       </div>
 
       <!-- STEP 1: IDENTITAS PESERTA DIDIK -->
-      <div id="quizIdentityGate" class="hub-card p-6 sm:p-8 border-t-4 border-t-[#16263A] space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#16263A]/12 pb-3">
+      <div id="quizIdentityGate" class="hub-card p-6 sm:p-8 border-t-4 border-t-[#3B5BDB] space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-100 pb-3">
           <div>
-            <h3 class="font-display font-bold text-2xl text-[#16263A]">Registrasi Sesi Kuis Siswa</h3>
-            <p class="text-xs text-[#364B63] mt-0.5">Identitas akan dikunci selama sesi pengerjaan dan dicetak pada bukti hasil evaluasi.</p>
+            <h3 class="font-bold text-xl sm:text-2xl text-[#1E293B]">Registrasi Sesi Kuis Siswa</h3>
+            <p class="text-xs text-[#475569] mt-0.5">Identitas akan dikunci selama sesi pengerjaan dan dicetak pada bukti hasil evaluasi.</p>
           </div>
-          <span class="font-mono text-xs text-[#2A4765] font-semibold" id="deviceIdBadge">ID Perangkat: -</span>
+          <span class="font-mono text-xs text-[#3B5BDB] font-semibold bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200" id="deviceIdBadge">ID Perangkat: -</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label for="quizStudentName" class="block text-xs font-semibold text-[#2A4765] mb-1.5">Nama Lengkap Siswa <span class="text-[#8F3D31]">*</span></label>
-            <input type="text" id="quizStudentName" maxlength="60" placeholder="Contoh: Ahmad Fauzan" class="w-full rounded-xl border border-[#16263A]/25 bg-white px-3.5 py-2.5 text-sm font-semibold text-[#16263A] placeholder-slate-400 focus:border-[#16263A] focus:ring-2 focus:ring-[#C4D3BA] focus:outline-none" />
+            <label for="quizStudentName" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Nama Lengkap Siswa <span class="text-[#DC2626]">*</span></label>
+            <input type="text" id="quizStudentName" maxlength="60" placeholder="Contoh: Ahmad Fauzan" class="w-full rounded-xl border border-indigo-100 bg-[#F8FAFF] focus:bg-white px-3.5 py-2.5 text-sm font-semibold text-[#1E293B] placeholder-slate-400 focus:border-[#3B5BDB] focus:ring-2 focus:ring-[#3B5BDB]/20 focus:outline-none" />
           </div>
           <div>
-            <label for="quizStudentClass" class="block text-xs font-semibold text-[#2A4765] mb-1.5">Kelas <span class="text-[#8F3D31]">*</span></label>
-            <input type="text" id="quizStudentClass" maxlength="25" placeholder="Contoh: XI-F1 / XI IPA 2" class="w-full rounded-xl border border-[#16263A]/25 bg-white px-3.5 py-2.5 text-sm font-semibold text-[#16263A] placeholder-slate-400 focus:border-[#16263A] focus:ring-2 focus:ring-[#C4D3BA] focus:outline-none" />
+            <label for="quizStudentClass" class="block text-xs font-semibold text-[#1E293B] mb-1.5">Kelas <span class="text-[#DC2626]">*</span></label>
+            <input type="text" id="quizStudentClass" maxlength="25" placeholder="Contoh: XI-F1 / XI IPA 2" class="w-full rounded-xl border border-indigo-100 bg-[#F8FAFF] focus:bg-white px-3.5 py-2.5 text-sm font-semibold text-[#1E293B] placeholder-slate-400 focus:border-[#3B5BDB] focus:ring-2 focus:ring-[#3B5BDB]/20 focus:outline-none" />
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div class="text-xs text-[#364B63]">
+          <div class="text-xs text-[#475569]">
             ⚠️ Urutan soal &amp; opsi A–D diacak otomatis. Jangan berpindah tab/aplikasi saat kuis berlangsung.
           </div>
-          <button type="button" id="startQuizSessionBtn" class="px-6 py-3 rounded-full bg-[#16263A] hover:bg-[#2A4765] text-[#F4F0E6] font-bold text-sm transition active:scale-95 transition-transform shadow-md">
+          <button type="button" id="startQuizSessionBtn" class="px-6 py-3 rounded-full bg-[#3B5BDB] hover:bg-[#254EDB] text-white font-bold text-sm transition active:scale-95 transition-transform shadow-md shadow-[#3B5BDB]/20">
             Mulai Kerjakan Kuis →
           </button>
         </div>
@@ -869,12 +918,12 @@
       <!-- STEP 2: AREA PENGERJAAN KUIS -->
       <div id="quizActiveSessionPanel" class="hidden space-y-5">
         <!-- Banner Identitas Aktif -->
-        <div class="hub-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-[#2A4765]">
+        <div class="hub-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-[#3B5BDB]">
           <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
-            <span class="px-3 py-1 rounded-full bg-[#16263A] text-[#F4F0E6] font-mono text-xs font-semibold" id="activeSessionBadge">Sesi #1</span>
-            <span class="text-[#16263A] font-bold" id="activeStudentSummary">-</span>
+            <span class="px-3 py-1 rounded-full bg-[#3B5BDB] text-white font-mono text-xs font-semibold" id="activeSessionBadge">Sesi #1</span>
+            <span class="text-[#1E293B] font-bold" id="activeStudentSummary">-</span>
           </div>
-          <span class="font-mono text-xs text-[#2E6B4E] font-semibold">Status: Sesi Aktif &amp; Terpantau</span>
+          <span class="font-mono text-xs text-[#059669] font-semibold">Status: Sesi Aktif &amp; Terpantau</span>
         </div>
 
         <!-- Kontainer 5 Soal Kuis -->
@@ -883,14 +932,14 @@
 
           <!-- Tombol Aksi Kuis -->
           <div class="hub-card p-5 flex flex-wrap items-center justify-between gap-4">
-            <div class="text-xs text-[#364B63]" id="quizProgressHint">
+            <div class="text-xs text-[#475569]" id="quizProgressHint">
               Pilih satu jawaban terbaik pada setiap nomor, lalu klik <strong>Selesai &amp; Nilai</strong>.
             </div>
             <div class="flex flex-wrap items-center gap-3">
-              <button type="button" id="resetQuizBtn" class="px-4 py-2.5 rounded-full bg-white hover:bg-[#F5E6DF]/60 text-[#16263A] border border-[#16263A]/25 text-xs sm:text-sm font-semibold transition active:scale-95 transition-transform">
+              <button type="button" id="resetQuizBtn" class="px-4 py-2.5 rounded-full bg-white hover:bg-indigo-50/60 text-[#1E293B] border border-indigo-100 text-xs sm:text-sm font-semibold transition active:scale-95 transition-transform">
                 Buat Sesi Baru (Soal Acak)
               </button>
-              <button type="submit" id="submitQuizBtn" class="px-6 py-2.5 rounded-full bg-[#16263A] hover:bg-[#2A4765] text-[#F4F0E6] font-bold text-xs sm:text-sm transition active:scale-95 transition-transform shadow-md">
+              <button type="submit" id="submitQuizBtn" class="px-6 py-2.5 rounded-full bg-[#3B5BDB] hover:bg-[#254EDB] text-white font-bold text-xs sm:text-sm transition active:scale-95 transition-transform shadow-md shadow-[#3B5BDB]/20">
                 Selesai &amp; Nilai
               </button>
             </div>
@@ -899,21 +948,21 @@
       </div>
 
       <!-- STEP 3: BUKTI HASIL RESMI & RINGKASAN EVALUASI -->
-      <div id="quizResultBanner" class="hidden hub-card p-6 border-2 border-[#4E7A5B] space-y-5">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#16263A]/12 pb-4">
+      <div id="quizResultBanner" class="hidden hub-card p-6 border-2 border-[#3B5BDB] space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-indigo-100 pb-4">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-mono text-xs text-[#2E6B4E] font-bold">BUKTI HASIL EVALUASI RESMI</span>
-              <span class="px-3 py-0.5 rounded-full bg-[#C4D3BA]/60 text-[#16263A] border border-[#16263A]/20 font-mono text-xs font-bold" id="quizVerificationBadge">KODE: -</span>
+              <span class="font-mono text-xs text-[#059669] font-bold">BUKTI HASIL EVALUASI RESMI</span>
+              <span class="px-3 py-0.5 rounded-full bg-indigo-50 text-[#3B5BDB] border border-indigo-200 font-mono text-xs font-bold" id="quizVerificationBadge">KODE: -</span>
             </div>
-            <h3 class="font-display font-bold text-3xl text-[#16263A] mt-1" id="quizScoreHeadline">Skor Anda: 100 / 100</h3>
-            <p class="text-xs sm:text-sm text-[#364B63] mt-1" id="quizScoreFeedback">Luar biasa! Pemahaman konsep GLB dan GLBB pada gerak parabola sangat matang.</p>
+            <h3 class="font-bold text-2xl sm:text-3xl text-[#1E293B] mt-1" id="quizScoreHeadline">Skor Anda: 100 / 100</h3>
+            <p class="text-xs sm:text-sm text-[#475569] mt-1" id="quizScoreFeedback">Luar biasa! Pemahaman konsep GLB dan GLBB pada gerak parabola sangat matang.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button type="button" id="copyResultSlipBtn" class="px-4 py-2.5 rounded-full bg-[#16263A] hover:bg-[#2A4765] text-[#F4F0E6] text-xs font-bold transition active:scale-95 transition-transform shadow-sm">
+            <button type="button" id="copyResultSlipBtn" class="px-4 py-2.5 rounded-full bg-[#3B5BDB] hover:bg-[#254EDB] text-white text-xs font-bold transition active:scale-95 transition-transform shadow-sm">
               📋 Salin Bukti Hasil (Untuk Guru)
             </button>
-            <button type="button" id="retakeQuizBtn" class="px-4 py-2.5 rounded-full bg-white hover:bg-[#F5E6DF]/60 text-[#16263A] border border-[#16263A]/25 text-xs font-semibold transition active:scale-95 transition-transform">
+            <button type="button" id="retakeQuizBtn" class="px-4 py-2.5 rounded-full bg-white hover:bg-indigo-50/60 text-[#1E293B] border border-indigo-100 text-xs font-semibold transition active:scale-95 transition-transform">
               Kerjakan Ulang (Percobaan Berikutnya)
             </button>
           </div>
@@ -922,28 +971,28 @@
         <!-- Metadata Bukti Hasil -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-xs">
           <div class="hub-readout p-3">
-            <div class="text-[10px] text-[#364B63]">NAMA SISWA</div>
-            <div class="font-bold text-[#16263A] mt-0.5 truncate" id="slipName">-</div>
+            <div class="text-[10px] text-[#475569]">NAMA SISWA</div>
+            <div class="font-bold text-[#1E293B] mt-0.5 truncate" id="slipName">-</div>
           </div>
           <div class="hub-readout p-3">
-            <div class="text-[10px] text-[#364B63]">KELAS</div>
-            <div class="font-bold text-[#16263A] mt-0.5" id="slipClass">-</div>
+            <div class="text-[10px] text-[#475569]">KELAS</div>
+            <div class="font-bold text-[#1E293B] mt-0.5" id="slipClass">-</div>
           </div>
           <div class="hub-readout p-3">
-            <div class="text-[10px] text-[#364B63]">PERCOBAAN KE-</div>
-            <div class="font-bold text-[#2A4765] mt-0.5" id="slipAttempt">1</div>
+            <div class="text-[10px] text-[#475569]">PERCOBAAN KE-</div>
+            <div class="font-bold text-[#3B5BDB] mt-0.5" id="slipAttempt">1</div>
           </div>
           <div class="hub-readout p-3">
-            <div class="text-[10px] text-[#364B63]">DURASI PENGERJAAN</div>
-            <div class="font-bold text-[#16263A] mt-0.5" id="slipDuration">00:00</div>
+            <div class="text-[10px] text-[#475569]">DURASI PENGERJAAN</div>
+            <div class="font-bold text-[#1E293B] mt-0.5" id="slipDuration">00:00</div>
           </div>
           <div class="hub-readout p-3">
-            <div class="text-[10px] text-[#364B63]">PERPINDAHAN TAB</div>
-            <div class="font-bold text-[#2E6B4E] mt-0.5" id="slipTabSwitches">0x</div>
+            <div class="text-[10px] text-[#475569]">PERPINDAHAN TAB</div>
+            <div class="font-bold text-[#059669] mt-0.5" id="slipTabSwitches">0x</div>
           </div>
           <div class="hub-readout p-3">
-            <div class="text-[10px] text-[#364B63]">STATUS SINKRONISASI</div>
-            <div class="font-bold text-[#2E6B4E] mt-0.5" id="slipSyncStatus">Tersimpan Lokal</div>
+            <div class="text-[10px] text-[#475569]">STATUS SINKRONISASI</div>
+            <div class="font-bold text-[#059669] mt-0.5" id="slipSyncStatus">Tersimpan Lokal</div>
           </div>
         </div>
       </div>
@@ -952,15 +1001,15 @@
       <div class="hub-card p-6 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="font-display font-bold text-xl text-[#16263A]">Riwayat Pengerjaan Kuis di Perangkat Ini</h3>
-            <p class="text-xs text-[#364B63]">Setiap percobaan dicatat berurutan beserta stempel waktu dan kode verifikasi untuk mencegah klaim nilai ganda.</p>
+            <h3 class="font-bold text-lg sm:text-xl text-[#1E293B]">Riwayat Pengerjaan Kuis di Perangkat Ini</h3>
+            <p class="text-xs text-[#475569]">Setiap percobaan dicatat berurutan beserta stempel waktu dan kode verifikasi untuk mencegah klaim nilai ganda.</p>
           </div>
-          <span class="font-mono text-xs text-[#2A4765] font-semibold" id="attemptCounterSummary">Total Percobaan: 0</span>
+          <span class="font-mono text-xs text-[#3B5BDB] font-semibold bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200" id="attemptCounterSummary">Total Percobaan: 0</span>
         </div>
-        <div class="overflow-x-auto border border-[#16263A]/15 rounded-xl bg-white/85">
+        <div class="overflow-x-auto border border-indigo-100 rounded-xl bg-white/95">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr class="bg-[#16263A] text-[#F4F0E6] font-mono">
+              <tr class="bg-indigo-50/80 text-[#1E293B] border-b border-indigo-100 font-mono">
                 <th class="p-3 font-semibold">Percobaan</th>
                 <th class="p-3 font-semibold">Nama &amp; Kelas</th>
                 <th class="p-3 font-semibold">Skor</th>
@@ -970,9 +1019,9 @@
                 <th class="p-3 font-semibold">Kode Verifikasi</th>
               </tr>
             </thead>
-            <tbody id="quizAttemptHistoryBody" class="divide-y divide-[#16263A]/10 font-mono text-[#364B63]">
+            <tbody id="quizAttemptHistoryBody" class="divide-y divide-indigo-100 font-mono text-[#475569]">
               <tr>
-                <td colspan="7" class="p-4 text-center font-sans text-[#364B63]">Belum ada riwayat pengerjaan kuis pada perangkat ini.</td>
+                <td colspan="7" class="p-4 text-center font-sans text-[#475569]">Belum ada riwayat pengerjaan kuis pada perangkat ini.</td>
               </tr>
             </tbody>
           </table>
@@ -983,10 +1032,10 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t border-[#C4D3BA]/25 bg-[#16263A]/90 backdrop-blur-md py-5 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#C4D3BA]/85">
-      <div class="font-medium text-[#F4F0E6]">Physics Studio — Media Pembelajaran Interaktif Fisika SMA Kelas XI (Kurikulum Merdeka)</div>
-      <div class="font-mono text-[11px] text-[#C4D3BA]">Kinematika 2D</div>
+  <footer class="border-t border-indigo-100 bg-white/85 backdrop-blur-md py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#475569]">
+      <div class="font-semibold text-[#1E293B]">Physics Studio — Media Pembelajaran Interaktif Fisika SMA Kelas XI (Kurikulum Merdeka)</div>
+      <div class="font-mono text-[11px] text-[#3B5BDB] font-semibold">Kinematika 2D</div>
     </div>
   </footer>
 
@@ -994,31 +1043,31 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- ==================== MODAL PANDUAN PENGGUNAAN RINGKAS ==================== -->
-  <div id="userGuideModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#16263A]/65 backdrop-blur-sm px-4">
-    <div class="hub-card max-w-lg w-full p-6 border-t-4 border-t-[#16263A] space-y-4">
-      <div class="flex items-center justify-between border-b border-[#16263A]/12 pb-3">
+  <div id="userGuideModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1E293B]/45 backdrop-blur-xs px-4">
+    <div class="hub-card max-w-lg w-full p-6 border-t-4 border-t-[#3B5BDB] space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-indigo-100 pb-3">
         <div class="flex items-center gap-2">
           <span class="text-lg">📘</span>
-          <h3 class="font-display font-bold text-xl text-[#16263A]">Panduan Penggunaan Physics Studio</h3>
+          <h3 class="font-bold text-lg sm:text-xl text-[#1E293B]">Panduan Penggunaan Physics Studio</h3>
         </div>
-        <button type="button" id="btnCloseUserGuideTop" class="w-8 h-8 rounded-full bg-white hover:bg-[#F5E6DF] text-[#16263A] font-bold text-sm border border-[#16263A]/15 active:scale-95 transition-transform">✕</button>
+        <button type="button" id="btnCloseUserGuideTop" class="w-8 h-8 rounded-full bg-[#F8FAFF] hover:bg-indigo-50 text-[#1E293B] hover:text-[#3B5BDB] font-bold text-sm border border-indigo-100 active:scale-95 transition-transform">✕</button>
       </div>
-      <div class="space-y-3 text-xs sm:text-sm text-[#364B63] leading-relaxed">
+      <div class="space-y-3 text-xs sm:text-sm text-[#475569] leading-relaxed">
         <div class="hub-readout p-3">
-          <strong class="text-[#16263A]">1. Pahami Konsep &amp; Hitung Cepat (Modul 02):</strong>
+          <strong class="text-[#1E293B]">1. Pahami Konsep &amp; Hitung Cepat (Modul 02):</strong>
           <p class="mt-0.5 text-xs">Pelajari pemisahan vektor GLB (sumbu-X) dan GLBB (sumbu-Y) lalu gunakan kalkulator auto-hitung untuk memeriksa jawaban.</p>
         </div>
         <div class="hub-readout p-3">
-          <strong class="text-[#16263A]">2. Eksperimen Virtual Lab &amp; Koin Jatuh (Modul 03 &amp; 04):</strong>
+          <strong class="text-[#1E293B]">2. Eksperimen Virtual Lab &amp; Koin Jatuh (Modul 03 &amp; 04):</strong>
           <p class="mt-0.5 text-xs">Atur kecepatan awal (v<sub>0</sub>), sudut elevasi (θ), dan aktifkan <em>Slow-Motion</em> untuk mengamati titik puncak (v<sub>y</sub> = 0) serta uji ketepatan tembakan ke target kustom.</p>
         </div>
         <div class="hub-readout p-3">
-          <strong class="text-[#16263A]">3. Evaluasi Mandiri &amp; Rekap Guru (Modul 05):</strong>
-          <p class="mt-0.5 text-xs">Isi Nama &amp; Kelas untuk memulai kuis acak terverifikasi. Guru dapat memantau rekap seluruh siswa melalui rute <span class="font-mono font-semibold text-[#2A4765]">/guru</span>.</p>
+          <strong class="text-[#1E293B]">3. Evaluasi Mandiri &amp; Rekap Guru (Modul 05):</strong>
+          <p class="mt-0.5 text-xs">Isi Nama &amp; Kelas untuk memulai kuis acak terverifikasi. Guru dapat memantau rekap seluruh siswa melalui rute <span class="font-mono font-semibold text-[#3B5BDB]">/guru</span>.</p>
         </div>
       </div>
       <div class="flex justify-end pt-1">
-        <button type="button" id="btnCloseUserGuide" class="px-5 py-2 rounded-full bg-[#16263A] hover:bg-[#2A4765] text-[#F4F0E6] text-xs font-bold transition active:scale-95 transition-transform">
+        <button type="button" id="btnCloseUserGuide" class="px-5 py-2 rounded-full bg-[#3B5BDB] hover:bg-[#254EDB] text-white text-xs font-bold transition active:scale-95 transition-transform">
           Mengerti, Mulai Belajar
         </button>
       </div>
@@ -1030,102 +1079,6 @@
   <script>
     (function () {
       'use strict';
-
-      /* --------------------------------------------------------------------------
-         0. ANIMASI LATAR BELAKANG GRADASI & PARTIKEL BIO-DYNAMIC LAB
-      -------------------------------------------------------------------------- */
-      (function initBioDynamicBackground() {
-        const bgCanvas = document.getElementById('biodynamic-bg-canvas');
-        if (!bgCanvas) return;
-        const ctx = bgCanvas.getContext('2d');
-        if (!ctx) return;
-
-        let width = window.innerWidth;
-        let height = window.innerHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-        function resizeBg() {
-          width = window.innerWidth;
-          height = window.innerHeight;
-          bgCanvas.width = width * dpr;
-          bgCanvas.height = height * dpr;
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        resizeBg();
-        window.addEventListener('resize', resizeBg);
-
-        // Gelombang orb gradasi sesuai palet (#16263A, #2A4765, #C4D3BA, #F5E6DF)
-        const orbs = [
-          { xRatio: 0.18, yRatio: 0.22, r: 380, speedX: 0.00028, speedY: 0.00022, phase: 0.0, color: 'rgba(42, 71, 101, 0.52)' },
-          { xRatio: 0.82, yRatio: 0.28, r: 340, speedX: -0.00022, speedY: 0.00026, phase: 1.7, color: 'rgba(196, 211, 186, 0.18)' },
-          { xRatio: 0.52, yRatio: 0.82, r: 400, speedX: 0.00020, speedY: -0.00024, phase: 3.1, color: 'rgba(245, 230, 223, 0.12)' },
-          { xRatio: 0.25, yRatio: 0.72, r: 300, speedX: -0.00025, speedY: -0.00018, phase: 4.5, color: 'rgba(42, 71, 101, 0.42)' }
-        ];
-
-        // Partikel embun botani lembut yang mengambang perlahan
-        const motes = [];
-        const moteCount = Math.min(48, Math.floor((width * height) / 28000));
-        for (let i = 0; i < moteCount; i++) {
-          motes.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: Math.random() * 1.8 + 0.6,
-            vx: (Math.random() - 0.5) * 0.22,
-            vy: -(Math.random() * 0.25 + 0.08),
-            alpha: Math.random() * 0.45 + 0.15,
-            isSage: Math.random() > 0.35
-          });
-        }
-
-        let t = 0;
-        function animateBioBg() {
-          t += 1;
-
-          // Gradasi dasar yang bergeser perlahan antara Deep Midnight Navy (#16263A) & Steel Lab Blue (#2A4765)
-          const shift = Math.sin(t * 0.004) * (width * 0.18);
-          const baseGrad = ctx.createLinearGradient(shift, 0, width - shift, height);
-          baseGrad.addColorStop(0, '#122031');
-          baseGrad.addColorStop(0.5, '#16263A');
-          baseGrad.addColorStop(1, '#233C56');
-          ctx.fillStyle = baseGrad;
-          ctx.fillRect(0, 0, width, height);
-
-          // Render soft moving ambient orbs
-          orbs.forEach((orb) => {
-            const cx = width * orb.xRatio + Math.sin(t * orb.speedX * 60 + orb.phase) * 90;
-            const cy = height * orb.yRatio + Math.cos(t * orb.speedY * 60 + orb.phase) * 70;
-            const radGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, orb.r);
-            radGrad.addColorStop(0, orb.color);
-            radGrad.addColorStop(1, 'rgba(22, 38, 58, 0)');
-            ctx.fillStyle = radGrad;
-            ctx.beginPath();
-            ctx.arc(cx, cy, orb.r, 0, Math.PI * 2);
-            ctx.fill();
-          });
-
-          // Render floating botanical dew motes
-          motes.forEach((m) => {
-            m.x += m.vx;
-            m.y += m.vy;
-            if (m.y < -10) {
-              m.y = height + 10;
-              m.x = Math.random() * width;
-            }
-            if (m.x < -10) m.x = width + 10;
-            if (m.x > width + 10) m.x = -10;
-
-            ctx.fillStyle = m.isSage
-              ? `rgba(196, 211, 186, ${m.alpha})`
-              : `rgba(244, 240, 230, ${m.alpha * 0.85})`;
-            ctx.beginPath();
-            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-            ctx.fill();
-          });
-
-          requestAnimationFrame(animateBioBg);
-        }
-        requestAnimationFrame(animateBioBg);
-      })();
 
       /* --------------------------------------------------------------------------
          1. STATE GLOBAL, KONFIGURASI SUPABASE & SISTEM NOTIFIKASI TOAST
@@ -1209,20 +1162,20 @@
         if (!container) return;
 
         const borderColors = {
-          success: 'border-[#4E7A5B]',
-          warning: 'border-[#8F3D31]',
-          info: 'border-[#2A4765]'
+          success: 'border-l-[#059669]',
+          warning: 'border-l-[#DC2626]',
+          info: 'border-l-[#3B5BDB]'
         };
 
         const toast = document.createElement('div');
-        toast.className = `pointer-events-auto rounded-2xl border border-[#16263A]/15 border-l-4 ${borderColors[type] || borderColors.info} bg-[#F4F0E6]/95 backdrop-blur-md p-3.5 shadow-xl transition-all duration-300`;
+        toast.className = `pointer-events-auto rounded-2xl border border-indigo-100 border-l-4 ${borderColors[type] || borderColors.info} bg-white/95 backdrop-blur-md p-3.5 shadow-lg transition-all duration-300`;
 
         const titleEl = document.createElement('div');
-        titleEl.className = 'text-xs font-bold text-[#16263A]';
+        titleEl.className = 'text-xs font-bold text-[#1E293B]';
         titleEl.textContent = title;
 
         const msgEl = document.createElement('div');
-        msgEl.className = 'text-xs text-[#364B63] mt-1 leading-relaxed';
+        msgEl.className = 'text-xs text-[#475569] mt-1 leading-relaxed';
         msgEl.textContent = message;
 
         toast.appendChild(titleEl);
@@ -1275,10 +1228,10 @@
           const isTarget = btn.getAttribute('data-tab') === tabId;
           if (isTarget) {
             btn.classList.add('nav-pill-active');
-            btn.classList.remove('text-[#16263A]', 'hover:bg-slate-100/80');
+            btn.classList.remove('text-[#475569]', 'hover:text-[#3B5BDB]', 'hover:bg-indigo-50/80');
           } else {
             btn.classList.remove('nav-pill-active');
-            btn.classList.add('text-[#16263A]', 'hover:bg-slate-100/80');
+            btn.classList.add('text-[#475569]', 'hover:text-[#3B5BDB]', 'hover:bg-indigo-50/80');
           }
         });
 
@@ -1321,7 +1274,7 @@
       }
 
       /* --------------------------------------------------------------------------
-         3. HERO PREVIEW CANVAS (ANIMASI 3 SUDUT: 30°, 45°, 60°)
+         3. HERO PREVIEW CANVAS (ANIMASI 3 SUDUT: 30°, 45°, 60° - LIGHT SCIENTIFIC)
       -------------------------------------------------------------------------- */
       const heroCanvas = document.getElementById('heroPreviewCanvas');
       const heroCtx = heroCanvas ? heroCanvas.getContext('2d') : null;
@@ -1349,10 +1302,11 @@
           const h = rect.height;
 
           if (w > 0 && h > 0) {
-            heroCtx.clearRect(0, 0, w, h);
+            heroCtx.fillStyle = '#FFFFFF';
+            heroCtx.fillRect(0, 0, w, h);
 
-            // Grid Latar Belakang Laboratory Blue
-            heroCtx.strokeStyle = 'rgba(196, 211, 186, 0.12)';
+            // Grid Milimeter Blok Biru-Ungu Tipis
+            heroCtx.strokeStyle = 'rgba(79, 70, 229, 0.08)';
             heroCtx.lineWidth = 1;
             const step = 28;
             for (let gx = 0; gx < w; gx += step) {
@@ -1372,9 +1326,9 @@
             const padBottom = 26;
             const groundY = h - padBottom;
 
-            // Garis Tanah
-            heroCtx.strokeStyle = 'rgba(196, 211, 186, 0.45)';
-            heroCtx.lineWidth = 2;
+            // Garis Tanah Presisi
+            heroCtx.strokeStyle = '#94A3B8';
+            heroCtx.lineWidth = 1.8;
             heroCtx.beginPath();
             heroCtx.moveTo(14, groundY);
             heroCtx.lineTo(w - 14, groundY);
@@ -1389,9 +1343,9 @@
             const scaleY = (groundY - 26) / maxHeight;
 
             const trajectories = [
-              { deg: 30, color: '#9CC2E5', label: '30°' },
-              { deg: 45, color: '#C4D3BA', label: '45° (Max R)' },
-              { deg: 60, color: '#F5E6DF', label: '60°' }
+              { deg: 30, color: '#059669', label: '30°' },
+              { deg: 45, color: '#254EDB', label: '45° (Max R)' },
+              { deg: 60, color: '#DC2626', label: '60°' }
             ];
 
             const cycleDuration = 4.6;
@@ -1406,7 +1360,7 @@
               heroCtx.setLineDash([4, 4]);
               heroCtx.strokeStyle = item.color;
               heroCtx.globalAlpha = 0.55;
-              heroCtx.lineWidth = 1.6;
+              heroCtx.lineWidth = 1.8;
               heroCtx.beginPath();
               for (let s = 0; s <= 50; s++) {
                 const t = (s / 50) * tTotal;
@@ -1498,7 +1452,7 @@
         listEl.textContent = '';
         if (items.length === 0) {
           const empty = document.createElement('div');
-          empty.className = 'text-[#364B63]/70 italic';
+          empty.className = 'text-[#475569]/75 italic';
           empty.textContent = 'Belum ada catatan tersimpan. Klik "+ Simpan ke Catatan".';
           listEl.appendChild(empty);
           return;
@@ -1506,7 +1460,7 @@
 
         items.forEach((entry, idx) => {
           const row = document.createElement('div');
-          row.className = 'flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-[#16263A]/15 text-[#16263A]';
+          row.className = 'flex items-center justify-between bg-[#F8FAFF] px-3 py-2 rounded-xl border border-indigo-100 text-[#1E293B]';
           row.textContent = `#${items.length - idx} | v₀=${entry.v0}m/s, θ=${entry.theta}°, g=${entry.g} → Hₘₐₓ=${entry.hMax}m, R=${entry.range}m`;
           listEl.appendChild(row);
         });
@@ -1643,7 +1597,8 @@
         const h = rect.height;
         if (w === 0 || h === 0) return;
 
-        labCtx.clearRect(0, 0, w, h);
+        labCtx.fillStyle = '#FFFFFF';
+        labCtx.fillRect(0, 0, w, h);
 
         const padLeft = 48;
         const padRight = 32;
@@ -1660,10 +1615,10 @@
 
         const scale = Math.min(plotW / worldMaxX, plotH / worldMaxY);
 
-        // Grid Koordinat Metrik
+        // Grid Koordinat Metrik (Milimeter Blok Biru-Ungu Tipis)
         const gridStepM = worldMaxX > 220 ? 50 : worldMaxX > 110 ? 20 : 10;
-        labCtx.strokeStyle = 'rgba(196, 211, 186, 0.14)';
-        labCtx.fillStyle = 'rgba(244, 240, 230, 0.65)';
+        labCtx.strokeStyle = 'rgba(79, 70, 229, 0.08)';
+        labCtx.fillStyle = '#64748B';
         labCtx.font = '10px "IBM Plex Mono", monospace';
         labCtx.lineWidth = 1;
 
@@ -1686,7 +1641,7 @@
         }
 
         // Garis Permukaan Tanah & Sumbu Y
-        labCtx.strokeStyle = 'rgba(196, 211, 186, 0.55)';
+        labCtx.strokeStyle = '#94A3B8';
         labCtx.lineWidth = 2;
         labCtx.beginPath();
         labCtx.moveTo(originX, padTop);
@@ -1694,24 +1649,24 @@
         labCtx.lineTo(w - padRight, originY);
         labCtx.stroke();
 
-        // Sasaran Target Kustom (#F5E6DF / Coral Blush)
+        // Sasaran Target Kustom (Crimson Red #DC2626)
         if (labState.targetEnabled) {
           const tx = originX + labState.targetDist * scale;
           if (tx <= w - padRight + 10) {
             labCtx.save();
-            labCtx.fillStyle = '#F29A8E';
+            labCtx.fillStyle = '#DC2626';
             labCtx.beginPath();
             labCtx.ellipse(tx, originY, 13, 4.5, 0, 0, Math.PI * 2);
             labCtx.fill();
 
-            labCtx.strokeStyle = '#F4F0E6';
+            labCtx.strokeStyle = '#1E293B';
             labCtx.lineWidth = 1.6;
             labCtx.beginPath();
             labCtx.moveTo(tx, originY);
             labCtx.lineTo(tx, originY - 26);
             labCtx.stroke();
 
-            labCtx.fillStyle = '#F29A8E';
+            labCtx.fillStyle = '#DC2626';
             labCtx.beginPath();
             labCtx.moveTo(tx, originY - 26);
             labCtx.lineTo(tx + 16, originY - 20);
@@ -1719,18 +1674,18 @@
             labCtx.closePath();
             labCtx.fill();
 
-            labCtx.fillStyle = '#F5E6DF';
+            labCtx.fillStyle = '#DC2626';
             labCtx.font = '600 10px "IBM Plex Mono", monospace';
             labCtx.fillText(`Target ${labState.targetDist}m`, tx - 24, originY + 28);
             labCtx.restore();
           }
         }
 
-        // Kurva Prediksi Lintasan (Putus-Putus Sage)
+        // Kurva Prediksi Lintasan (Putus-Putus Biru Halus)
         if (metrics.tTotal > 0) {
           labCtx.save();
           labCtx.setLineDash([5, 5]);
-          labCtx.strokeStyle = 'rgba(196, 211, 186, 0.42)';
+          labCtx.strokeStyle = 'rgba(37, 78, 219, 0.28)';
           labCtx.lineWidth = 1.6;
           labCtx.beginPath();
           for (let i = 0; i <= 70; i++) {
@@ -1745,10 +1700,10 @@
           labCtx.restore();
         }
 
-        // Jejak Lintasan Aktif (Warm Cream #F4F0E6)
+        // Jejak Lintasan Aktif (Royal Blue #254EDB)
         if (labState.t > 0) {
           labCtx.save();
-          labCtx.strokeStyle = '#F4F0E6';
+          labCtx.strokeStyle = '#254EDB';
           labCtx.lineWidth = 2.8;
           labCtx.beginPath();
           const steps = Math.max(20, Math.ceil(labState.t * 35));
@@ -1766,7 +1721,7 @@
 
         // Titik Stroboskopik setiap 0.2 detik
         if (labState.showStrobe && labState.t > 0) {
-          labCtx.fillStyle = '#C4D3BA';
+          labCtx.fillStyle = '#3B5BDB';
           for (let st = 0.2; st <= labState.t; st += 0.2) {
             const p = getInstantaneousState(st);
             const px = originX + p.x * scale;
@@ -1777,16 +1732,16 @@
           }
         }
 
-        // Meriam Peluncur
+        // Laras Peluncur (#1E293B)
         const cannonRad = (labState.angleDeg * Math.PI) / 180;
         labCtx.save();
         labCtx.translate(originX, originY);
         labCtx.rotate(-cannonRad);
-        labCtx.fillStyle = '#C4D3BA';
+        labCtx.fillStyle = '#1E293B';
         labCtx.fillRect(0, -5, 26, 10);
         labCtx.restore();
 
-        // Posisi Proyektil Saat Ini & Panah Vektor vx (#C4D3BA), vy (#F29A8E), dan Resultan v (#F6D365)
+        // Posisi Proyektil Saat Ini & Panah Vektor vx (#059669), vy (#DC2626), dan Resultan v (#D97706)
         const inst = getInstantaneousState(labState.t);
         const projX = originX + inst.x * scale;
         const projY = originY - inst.y * scale;
@@ -1797,7 +1752,7 @@
           const peakY = originY - metrics.hMax * scale;
           labCtx.save();
           labCtx.setLineDash([3, 3]);
-          labCtx.strokeStyle = 'rgba(246, 211, 101, 0.55)';
+          labCtx.strokeStyle = 'rgba(217, 119, 6, 0.55)';
           labCtx.lineWidth = 1.2;
           labCtx.beginPath();
           labCtx.moveTo(peakX, peakY);
@@ -1805,7 +1760,7 @@
           labCtx.stroke();
           labCtx.setLineDash([]);
 
-          labCtx.fillStyle = '#F6D365';
+          labCtx.fillStyle = '#D97706';
           labCtx.beginPath();
           labCtx.arc(peakX, peakY, 4, 0, Math.PI * 2);
           labCtx.fill();
@@ -1816,18 +1771,21 @@
         }
 
         const vecScale = 1.35;
-        drawArrow(labCtx, projX, projY, projX + inst.vx * vecScale, projY, '#C4D3BA', `vx=${inst.vx.toFixed(1)}`);
-        drawArrow(labCtx, projX, projY, projX, projY - inst.vy * vecScale, '#F29A8E', `vy=${inst.vy.toFixed(1)}`);
-        drawArrow(labCtx, projX, projY, projX + inst.vx * vecScale, projY - inst.vy * vecScale, '#F6D365', `v=${inst.vTotal.toFixed(1)}`);
+        drawArrow(labCtx, projX, projY, projX + inst.vx * vecScale, projY, '#059669', `vx=${inst.vx.toFixed(1)}`);
+        drawArrow(labCtx, projX, projY, projX, projY - inst.vy * vecScale, '#DC2626', `vy=${inst.vy.toFixed(1)}`);
+        drawArrow(labCtx, projX, projY, projX + inst.vx * vecScale, projY - inst.vy * vecScale, '#D97706', `v=${inst.vTotal.toFixed(1)}`);
 
-        // Bola Proyektil Bercahaya
+        // Bola Proyektil Royal Blue
         labCtx.save();
-        labCtx.shadowColor = '#F4F0E6';
-        labCtx.shadowBlur = 12;
-        labCtx.fillStyle = '#F4F0E6';
+        labCtx.shadowColor = 'rgba(37, 78, 219, 0.35)';
+        labCtx.shadowBlur = 8;
+        labCtx.fillStyle = '#254EDB';
         labCtx.beginPath();
         labCtx.arc(projX, projY, 6.5, 0, Math.PI * 2);
         labCtx.fill();
+        labCtx.strokeStyle = '#FFFFFF';
+        labCtx.lineWidth = 1.5;
+        labCtx.stroke();
         labCtx.restore();
 
         updateTelemetryUI();
@@ -2121,12 +2079,13 @@
         const h = rect.height;
         if (w === 0 || h === 0) return;
 
-        coinCtx.clearRect(0, 0, w, h);
+        coinCtx.fillStyle = '#FFFFFF';
+        coinCtx.fillRect(0, 0, w, h);
 
         const floorY = h - 38;
         const minTopY = 44;
         const maxDropArea = floorY - minTopY;
-        const maxSliderH = 45; // Skala tetap berdasarkan tinggi maksimum slider (45 m) agar meja membesar/mengecil secara visual
+        const maxSliderH = 45;
 
         const tTotal = Math.sqrt((2 * coinState.h) / coinState.g);
         const maxDistB = Math.max(30, coinState.vx * tTotal * 1.25);
@@ -2136,12 +2095,12 @@
         const originX = tableEdgeX + 14;
         const scaleX = (w - originX - 36) / maxDistB;
 
-        // Grid Koordinat Metrik Sumbu X (Jarak Mendatar) & Sumbu Y (Ketinggian h)
+        // Grid Koordinat Metrik Sumbu X & Sumbu Y (Milimeter Blok Biru-Ungu Tipis)
         const stepXM = maxDistB > 60 ? 10 : 5;
         const stepYM = 5;
         coinCtx.save();
-        coinCtx.strokeStyle = 'rgba(196, 211, 186, 0.14)';
-        coinCtx.fillStyle = 'rgba(244, 240, 230, 0.65)';
+        coinCtx.strokeStyle = 'rgba(79, 70, 229, 0.08)';
+        coinCtx.fillStyle = '#64748B';
         coinCtx.font = '10px "IBM Plex Mono", monospace';
         coinCtx.lineWidth = 1;
 
@@ -2166,8 +2125,8 @@
         }
         coinCtx.restore();
 
-        // Lantai Dasar & Sumbu Vertikal Tepi Meja
-        coinCtx.strokeStyle = 'rgba(196, 211, 186, 0.55)';
+        // Lantai Dasar
+        coinCtx.strokeStyle = '#94A3B8';
         coinCtx.lineWidth = 2;
         coinCtx.beginPath();
         coinCtx.moveTo(16, floorY);
@@ -2181,19 +2140,19 @@
         const legWidth = 10;
 
         // Kaki Meja Kiri & Kanan
-        coinCtx.fillStyle = '#1E354D';
+        coinCtx.fillStyle = '#CBD5E1';
         coinCtx.fillRect(tableLeft + 8, topY + tableTopThickness, legWidth, Math.max(0, floorY - (topY + tableTopThickness)));
         coinCtx.fillRect(tableEdgeX - 18, topY + tableTopThickness, legWidth, Math.max(0, floorY - (topY + tableTopThickness)));
 
         // Daun Meja Atas
-        coinCtx.fillStyle = '#2A4765';
+        coinCtx.fillStyle = '#1E293B';
         coinCtx.fillRect(tableLeft, topY, tableWidth, tableTopThickness);
-        coinCtx.strokeStyle = '#C4D3BA';
-        coinCtx.lineWidth = 1.5;
+        coinCtx.strokeStyle = '#1E293B';
+        coinCtx.lineWidth = 1;
         coinCtx.strokeRect(tableLeft, topY, tableWidth, tableTopThickness);
 
         // Penanda Garis Ukur Tinggi Meja (h)
-        coinCtx.fillStyle = '#F4F0E6';
+        coinCtx.fillStyle = '#1E293B';
         coinCtx.font = '600 11px "IBM Plex Mono", monospace';
         coinCtx.fillText(`h = ${coinState.h} m`, tableLeft + 24, topY + Math.max(26, (floorY - topY) * 0.5));
 
@@ -2207,7 +2166,7 @@
         // Garis Referensi Horizontal Kesejajaran Koin A & Koin B
         coinCtx.save();
         coinCtx.setLineDash([4, 4]);
-        coinCtx.strokeStyle = 'rgba(244, 240, 230, 0.55)';
+        coinCtx.strokeStyle = '#94A3B8';
         coinCtx.lineWidth = 1.4;
         coinCtx.beginPath();
         coinCtx.moveTo(coinAX, currentY);
@@ -2215,10 +2174,11 @@
         coinCtx.stroke();
         coinCtx.restore();
 
-        // Lintasan Lengkung Setengah Parabola Koin B
+        // Lintasan Lengkung Setengah Parabola Koin B (Royal Blue)
         coinCtx.save();
         coinCtx.setLineDash([3, 3]);
-        coinCtx.strokeStyle = 'rgba(196, 211, 186, 0.5)';
+        coinCtx.strokeStyle = '#254EDB';
+        coinCtx.lineWidth = 1.6;
         coinCtx.beginPath();
         for (let i = 0; i <= 40; i++) {
           const st = (i / 40) * tTotal;
@@ -2230,26 +2190,26 @@
         coinCtx.stroke();
         coinCtx.restore();
 
-        // Gambar Koin A (Soft Steel Blue - Jatuh Bebas)
-        coinCtx.fillStyle = '#9CC2E5';
+        // Gambar Koin A (Royal Blue - Jatuh Bebas)
+        coinCtx.fillStyle = '#254EDB';
         coinCtx.beginPath();
         coinCtx.arc(coinAX, currentY - 9, 9, 0, Math.PI * 2);
         coinCtx.fill();
-        coinCtx.fillStyle = '#16263A';
+        coinCtx.fillStyle = '#FFFFFF';
         coinCtx.font = 'bold 10px "IBM Plex Mono", monospace';
         coinCtx.fillText('A', coinAX - 3.5, currentY - 5.5);
 
-        // Gambar Koin B (Botanical Sage - Terlontar Mendatar)
-        coinCtx.fillStyle = '#C4D3BA';
+        // Gambar Koin B (Emerald Green - Terlontar Mendatar)
+        coinCtx.fillStyle = '#059669';
         coinCtx.beginPath();
         coinCtx.arc(coinBX, currentY - 9, 9, 0, Math.PI * 2);
         coinCtx.fill();
-        coinCtx.fillStyle = '#16263A';
+        coinCtx.fillStyle = '#FFFFFF';
         coinCtx.fillText('B', coinBX - 3.5, currentY - 5.5);
 
         // Efek Tumbukan Bersamaan di Lantai
         if (coinState.landed) {
-          coinCtx.fillStyle = '#F5E6DF';
+          coinCtx.fillStyle = '#DC2626';
           coinCtx.font = 'bold 12px "IBM Plex Mono", monospace';
           coinCtx.fillText('💥 KLIK! (Mendarat Bersamaan)', tableEdgeX + 20, floorY + 22);
         }
@@ -2506,7 +2466,7 @@
           const disp = document.getElementById('quizTabSwitchDisplay');
           if (disp) {
             disp.textContent = `${quizSessionState.tabSwitchCount}x`;
-            disp.className = 'text-sm font-bold text-[#8F3D31]';
+            disp.className = 'text-sm font-bold text-[#DC2626]';
           }
           showToast(
             '⚠️ Peringatan Integritas Sesi',
@@ -2551,11 +2511,11 @@
           headerRow.className = 'flex items-start justify-between gap-2';
 
           const qTitle = document.createElement('h4');
-          qTitle.className = 'text-sm sm:text-base font-bold text-[#16263A] leading-snug';
+          qTitle.className = 'text-sm sm:text-base font-bold text-[#1E293B] leading-snug';
           qTitle.textContent = `${qIdx + 1}. ${item.question}`;
 
           const qCodeTag = document.createElement('span');
-          qCodeTag.className = 'text-[10px] font-mono text-[#2A4765] shrink-0 bg-white px-2 py-0.5 rounded-full border border-[#16263A]/15';
+          qCodeTag.className = 'text-[10px] font-mono text-[#3B5BDB] font-semibold shrink-0 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200';
           qCodeTag.textContent = `Butir ${item.id}`;
 
           headerRow.appendChild(qTitle);
@@ -2567,7 +2527,7 @@
 
           item.options.forEach((optText, optIdx) => {
             const label = document.createElement('label');
-            label.className = 'quiz-opt-label flex items-start gap-2.5 p-3 rounded-xl border border-[#16263A]/15 bg-white hover:bg-[#F5E6DF]/50 cursor-pointer transition active:scale-95 transition-transform text-xs sm:text-sm text-[#16263A]';
+            label.className = 'quiz-opt-label flex items-start gap-2.5 p-3 rounded-xl border border-indigo-100 bg-[#F8FAFF] hover:bg-indigo-50/60 hover:border-[#3B5BDB]/40 cursor-pointer transition active:scale-95 transition-transform text-xs sm:text-sm text-[#1E293B]';
             label.setAttribute('data-qidx', String(qIdx));
             label.setAttribute('data-oidx', String(optIdx));
 
@@ -2575,7 +2535,7 @@
             radio.type = 'radio';
             radio.name = `q_${qIdx}`;
             radio.value = String(optIdx);
-            radio.className = 'mt-0.5 text-[#16263A] focus:ring-[#C4D3BA]';
+            radio.className = 'mt-0.5 text-[#3B5BDB] focus:ring-[#3B5BDB]';
 
             const span = document.createElement('span');
             span.textContent = `${letters[optIdx]}. ${optText}`;
@@ -2611,7 +2571,7 @@
           const tr = document.createElement('tr');
           const td = document.createElement('td');
           td.colSpan = 7;
-          td.className = 'p-4 text-center font-sans text-[#364B63]';
+          td.className = 'p-4 text-center font-sans text-[#475569]';
           td.textContent = 'Belum ada riwayat pengerjaan kuis pada perangkat ini.';
           tr.appendChild(td);
           tbody.appendChild(tr);
@@ -2620,16 +2580,16 @@
 
         attempts.slice().reverse().forEach((att) => {
           const tr = document.createElement('tr');
-          tr.className = 'hover:bg-[#F5E6DF]/40';
+          tr.className = 'hover:bg-[#F8FAFF]';
 
           const cols = [
-            { text: `Ke-${att.attemptNumber}`, cls: 'p-3 font-bold text-[#2A4765]' },
-            { text: `${att.studentName} (${att.studentClass})`, cls: 'p-3 font-sans font-bold text-[#16263A]' },
-            { text: `${att.score}/100`, cls: 'p-3 font-bold text-[#16263A]' },
-            { text: formatDurationClock(att.durationSec), cls: 'p-3 text-[#364B63]' },
-            { text: `${att.tabSwitchCount}x`, cls: att.tabSwitchCount > 0 ? 'p-3 text-[#8F3D31] font-bold' : 'p-3 text-[#2E6B4E] font-semibold' },
-            { text: att.submittedAtLocal, cls: 'p-3 text-[#364B63]' },
-            { text: att.verificationCode, cls: 'p-3 text-[#2E6B4E] font-semibold' }
+            { text: `Ke-${att.attemptNumber}`, cls: 'p-3 font-bold text-[#3B5BDB]' },
+            { text: `${att.studentName} (${att.studentClass})`, cls: 'p-3 font-sans font-bold text-[#1E293B]' },
+            { text: `${att.score}/100`, cls: 'p-3 font-bold text-[#1E293B]' },
+            { text: formatDurationClock(att.durationSec), cls: 'p-3 text-[#475569]' },
+            { text: `${att.tabSwitchCount}x`, cls: att.tabSwitchCount > 0 ? 'p-3 text-[#DC2626] font-bold' : 'p-3 text-[#059669] font-semibold' },
+            { text: att.submittedAtLocal, cls: 'p-3 text-[#475569]' },
+            { text: att.verificationCode, cls: 'p-3 text-[#059669] font-semibold' }
           ];
 
           cols.forEach((c) => {
@@ -2688,7 +2648,7 @@
         const tabDisp = document.getElementById('quizTabSwitchDisplay');
         if (tabDisp) {
           tabDisp.textContent = '0x';
-          tabDisp.className = 'text-sm font-bold text-[#2E6B4E]';
+          tabDisp.className = 'text-sm font-bold text-[#059669]';
         }
 
         const submitBtn = document.getElementById('submitQuizBtn');
@@ -2736,7 +2696,7 @@
             if (res.ok) {
               if (statusEl) {
                 statusEl.textContent = 'Tersimpan di Cloud Supabase';
-                statusEl.className = 'font-bold text-[#2E6B4E] mt-0.5';
+                statusEl.className = 'font-bold text-[#059669] mt-0.5';
               }
               return;
             }
@@ -2747,7 +2707,7 @@
 
         if (statusEl) {
           statusEl.textContent = 'Tersimpan Lokal';
-          statusEl.className = 'font-bold text-[#2A4765] mt-0.5';
+          statusEl.className = 'font-bold text-[#3B5BDB] mt-0.5';
         }
       }
 
@@ -2807,13 +2767,13 @@
             const labels = document.querySelectorAll(`.quiz-opt-label[data-qidx="${idx}"]`);
             labels.forEach((lbl) => {
               const oIdx = parseInt(lbl.getAttribute('data-oidx'), 10);
-              lbl.classList.remove('border-[#16263A]/15', 'hover:bg-[#F5E6DF]/50');
+              lbl.classList.remove('border-indigo-100', 'bg-[#F8FAFF]', 'hover:bg-indigo-50/60');
               if (oIdx === item.correctIndex) {
-                lbl.classList.add('border-[#4E7A5B]', 'bg-[#C4D3BA]/45', 'text-[#16263A]', 'font-semibold');
+                lbl.classList.add('border-[#059669]', 'bg-[#ECFDF5]', 'text-[#065F46]', 'font-semibold');
               } else if (oIdx === chosen && !isRight) {
-                lbl.classList.add('border-[#B85A4A]', 'bg-[#F5E6DF]', 'text-[#8F3D31]');
+                lbl.classList.add('border-[#DC2626]', 'bg-[#FEF2F2]', 'text-[#991B1B]');
               } else {
-                lbl.classList.add('border-[#16263A]/10', 'opacity-65');
+                lbl.classList.add('border-indigo-100', 'bg-[#F8FAFF]', 'opacity-65');
               }
             });
 
@@ -2821,8 +2781,8 @@
             if (expBox) {
               expBox.classList.remove('hidden');
               expBox.className = isRight
-                ? 'mt-2 p-3 rounded-xl text-xs leading-relaxed border border-[#4E7A5B]/45 bg-[#C4D3BA]/35 text-[#16263A]'
-                : 'mt-2 p-3 rounded-xl text-xs leading-relaxed border border-[#B85A4A]/45 bg-[#F5E6DF]/85 text-[#8F3D31]';
+                ? 'mt-2 p-3 rounded-xl text-xs leading-relaxed border border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]'
+                : 'mt-2 p-3 rounded-xl text-xs leading-relaxed border border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]';
               expBox.textContent = `${isRight ? '✔ Benar!' : '✘ Kurang Tepat.'} Pembahasan: ${item.explanation}`;
             }
           });
@@ -2906,7 +2866,7 @@
 
             const tabSlipEl = document.getElementById('slipTabSwitches');
             tabSlipEl.textContent = `${attemptRecord.tabSwitchCount}x`;
-            tabSlipEl.className = attemptRecord.tabSwitchCount > 0 ? 'font-bold text-[#8F3D31] mt-0.5' : 'font-bold text-[#2E6B4E] mt-0.5';
+            tabSlipEl.className = attemptRecord.tabSwitchCount > 0 ? 'font-bold text-[#DC2626] mt-0.5' : 'font-bold text-[#059669] mt-0.5';
 
             if (score >= 80) {
               feedback.textContent = 'Sangat Baik! Anda menguasai konsep perpaduan GLB & GLBB pada gerak parabola.';
